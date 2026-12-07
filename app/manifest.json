@@ -1,12 +1,12 @@
 {
-  "name": "Plaza UNIKORA \u2014 Todo tu negocio. En un solo lugar.",
+  "name": "Plaza UNIKORA — Todo tu negocio. En un solo lugar.",
   "short_name": "Plaza UNIKORA",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#060911",
-  "theme_color": "#060911",
+  "background_color": "#070D19",
+  "theme_color": "#070D19",
   "icons": [
     {
       "src": "./apple-touch-icon.png",

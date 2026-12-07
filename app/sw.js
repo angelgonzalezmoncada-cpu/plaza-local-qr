@@ -1,5 +1,5 @@
-// Service Worker UNIKORA v7.0.31 — App Shell Offline + Cache de Assets JS/CSS Versionados + Web Push
-const SW_VERSION = 'v7.0.31';
+// Service Worker UNIKORA v8.2.76 — App Shell Offline + Cache de Assets JS/CSS Versionados + Web Push
+const SW_VERSION = 'v8.2.76';
 const SHELL_CACHE = 'unikora-clientes-shell-' + SW_VERSION;
 const RUNTIME_CACHE = 'unikora-clientes-assets-' + SW_VERSION;
 const ALLOWED_CACHES = [SHELL_CACHE, RUNTIME_CACHE];
@@ -24,7 +24,7 @@ const BYPASS_HOSTS = [
 
 const isBypassUrl = (urlStr) => {
   const u = String(urlStr || '').toLowerCase();
-  return BYPASS_HOSTS.some((h) => u.includes(h));
+  return BYPASS_HOSTS.some((h) => u.includes(h)) || u.endsWith('/sse') || u.includes('/sse?') || u.includes('/json?poll=') || u.includes('/v1/health');
 };
 
 const isCacheableStaticAsset = (req, urlObj) => {
