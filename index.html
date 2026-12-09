@@ -244,6 +244,12 @@
       background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #22d3ee 100%);
       box-shadow: 0 12px 30px rgba(16, 185, 129, 0.38);
     }
+    .cta-harmony {
+      background: linear-gradient(135deg, #e11d48 0%, #f97316 100%);
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(225, 29, 72, 0.35);
+      display: none;
+    }
     .cta-ios {
       color: #041320;
       background: linear-gradient(135deg, #f8fafc 0%, #7dd3fc 60%, #38bdf8 100%);
@@ -451,6 +457,10 @@
         <span>⬇️</span>
         <span>Descargar App Android (.APK)</span>
       </a>
+      <a id="btnDownloadHarmony" href="#" class="cta-btn cta-harmony" style="margin-top:8px;">
+        <span>🔴</span>
+        <span>Descargar HarmonyOS / Huawei</span>
+      </a>
       <div class="cta-sub">Descarga directa • Compatible con Android 7 a 15 (~12 MB)</div>
 
       <div class="steps-title">Instalación rápida en 3 pasos (30 segundos)</div>
@@ -554,7 +564,7 @@
       whatsappNumber: "526361161832",
 
       cityName: "Tu Ciudad • Plaza UNIKORA",
-      appVersion: "v8.2.109"
+      appVersion: "v8.2.110"
     };
 
     (function initBridgePage() {
@@ -678,6 +688,12 @@
               const liveExe = appKey === "pos" ? String((appData && appData.exeUrl) || "").trim() : "";
               const liveApk = appKey === "pos" ? "" : normalizeApkUrl((appData && appData.apkUrl) || j.androidApkUrl || "");
               const liveIos = String((appData && appData.iosUrl) || j.iosAppUrl || "").trim();
+              const liveHmy = String((appData && appData.harmonyUrl) || j.harmonyAppUrl || "").trim();
+              const btnHmy = document.getElementById("btnDownloadHarmony");
+              if (btnHmy && liveHmy && liveHmy.startsWith("https://")) {
+                btnHmy.href = liveHmy;
+                btnHmy.style.display = "flex";
+              }
               const liveVer = (appData && appData.version) || j.version || "";
               const liveMb = (appData && appData.sizeMb) ? (" (~" + appData.sizeMb + " MB)") : "";
               if (liveVer) {
