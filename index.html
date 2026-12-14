@@ -563,14 +563,15 @@
       //    Dejalo vacio "" si no quieres mostrar el boton de WhatsApp.
       whatsappNumber: "526361161832",
 
-      cityName: "Tu Ciudad • Plaza UNIKORA",
-      appVersion: "v8.2.110"
+      cityName: "Nuevo Casas Grandes, Chih. • Plaza UNIKORA",
+      appVersion: "v8.2.111"
     };
 
     (function initBridgePage() {
       const ua = navigator.userAgent || "";
-      const isIos = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1);
-      const isAndroid = /Android/i.test(ua);
+      const isHarmony = /HarmonyOS|OpenHarmony|HMOS|ArkWeb|Huawei|HMSCore|Honor/i.test(ua);
+      const isIos = !isHarmony && (/iPhone|iPad|iPod/i.test(ua) || (navigator.platform === "MacIntel" && (navigator.maxTouchPoints || 0) > 1));
+      const isAndroid = !isHarmony && /Android/i.test(ua);
       const isInAppBrowser = /(FBAN|FBAV|Instagram|TikTok|Line|Snapchat|Twitter|MicroMessenger)/i.test(ua);
 
       const tabAndroid = document.getElementById("tabAndroid");
@@ -653,7 +654,15 @@
       tabAndroid.addEventListener("click", () => selectTab("android"));
       tabIos.addEventListener("click", () => selectTab("ios"));
 
-      if (isIos) {
+      if (isHarmony) {
+        selectTab("android");
+        detectText.textContent = "Huawei / HarmonyOS detectado — descarga compatible lista";
+        detectTag.textContent = "HARMONYOS";
+        if (isInAppBrowser && inAppIosWarn) {
+          inAppIosWarn.innerHTML = "⚠️ Estás dentro de una app social. Toca <strong>•••</strong> arriba y elige <strong>Abrir en Navegador</strong> para descargar sin bloqueos.";
+          inAppIosWarn.style.display = "block";
+        }
+      } else if (isIos) {
         selectTab("ios");
         detectText.textContent = "iPhone / iPad detectado — versión iOS lista";
         detectTag.textContent = "iOS";
@@ -678,7 +687,7 @@
           const qs = new URLSearchParams(window.location.search || "");
           if (qs.get("store") || qs.get("tienda")) return;
           const reqApp = (qs.get("app") || "clientes").toLowerCase();
-          const appKey = reqApp === "negocio" ? "negocios" : (reqApp === "reparto" || reqApp === "fleet") ? "flotilla" : (reqApp === "caja" || reqApp === "cajapos") ? "pos" : reqApp;
+          const appKey = (reqApp === "plaza" || reqApp === "superapp" || reqApp === "cliente") ? "clientes" : reqApp === "negocio" ? "negocios" : (reqApp === "reparto" || reqApp === "fleet") ? "flotilla" : (reqApp === "caja" || reqApp === "cajapos") ? "pos" : reqApp;
           const LIVE_QR_BASE = "https://ccjlqodmnqvdqlsciexl.supabase.co";
           fetch(LIVE_QR_BASE.replace(/\/+$/, "") + "/functions/v1/plaza-qr?format=json&_t=" + Date.now(), { cache: "no-store" })
             .then((r) => (r.ok ? r.json() : null))
