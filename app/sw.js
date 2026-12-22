@@ -19,6 +19,9 @@ const BYPASS_HOSTS = [
   'mercadopago.com',
   'api.mercadopago.com',
   'router.project-osrm.org',
+  'routing.openstreetmap.de',
+  'tiles.openfreemap.org',
+  'basemaps.cartocdn.com',
   'fcm.googleapis.com'
 ];
 
