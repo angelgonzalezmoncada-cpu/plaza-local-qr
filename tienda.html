@@ -4,55 +4,289 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070D19" />
-  <title>Tienda Web Pública — UNIKORA</title>
+  <title>Tienda Web Oficial — UNIKORA</title>
   <style>
-    :root { color-scheme: dark; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-    body { min-height: 100vh; padding: 16px 14px 110px; background: radial-gradient(circle at 12% 0%, rgba(16,185,129,.22), transparent 50%), radial-gradient(circle at 88% 100%, rgba(14,165,233,.18), transparent 50%), #070D19; color: #f8fafc; }
-    .wrap { max-width: 860px; margin: 0 auto; }
-    .hero { background: rgba(15,27,48,.92); border: 1px solid rgba(255,255,255,.16); border-radius: 24px; padding: 18px; display: flex; gap: 14px; align-items: center; margin-bottom: 14px; box-shadow: 0 16px 36px rgba(0,0,0,.45); }
-    .logo { width: 66px; height: 66px; border-radius: 16px; object-fit: cover; border: 2px solid rgba(16,185,129,.6); background: #0b1326; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 30px; }
-    h1 { font-size: 21px; font-weight: 900; line-height: 1.2; }
-    .meta { font-size: 12px; color: #94a3b8; margin-top: 4px; }
-    .pill { display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; margin-top: 7px; }
-    .open { background: rgba(16,185,129,.2); border: 1px solid #10b981; color: #6ee7b7; }
-    .closed { background: rgba(239,68,68,.2); border: 1px solid #ef4444; color: #fca5a5; }
-    .search { width: 100%; background: rgba(15,27,48,.9); border: 1px solid rgba(56,189,248,.4); border-radius: 16px; padding: 11px 14px; color: #fff; font-size: 13px; margin-bottom: 12px; outline: none; }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 12px; }
-    .cat { padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.16); background: rgba(15,27,48,.85); color: #cbd5e1; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; }
-    .cat.act { background: #10b981; color: #052e16; border-color: #6ee7b7; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 11px; }
-    .card { background: rgba(15,27,48,.88); border: 1px solid rgba(255,255,255,.13); border-radius: 20px; padding: 13px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
-    .card.in-cart { border-color: #10b981; box-shadow: 0 0 0 1px rgba(16,185,129,.35); }
-    .pimg { width: 100%; height: 130px; object-fit: cover; border-radius: 14px; border: 1px solid rgba(255,255,255,.1); }
-    .pname { font-size: 14.5px; font-weight: 900; color: #fff; }
-    .pdesc { font-size: 11.5px; color: #94a3b8; line-height: 1.38; margin-top: 3px; }
-    .prow { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .price { font-family: ui-monospace, Consolas, monospace; font-size: 16.5px; font-weight: 900; color: #fbbf24; }
+    :root {
+      color-scheme: dark;
+      --bg: #070D19;
+      --surface: rgba(15, 27, 48, 0.90);
+      --surface2: rgba(20, 36, 62, 0.95);
+      --accent: #10B981;
+      --accent2: #38BDF8;
+      --accentText: #6EE7B7;
+      --amber: #F59E0B;
+      --border: rgba(56, 189, 248, 0.24);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    body {
+      min-height: 100vh;
+      padding: 14px 14px 128px;
+      background:
+        radial-gradient(circle at 10% 0%, rgba(16, 185, 129, 0.20), transparent 46%),
+        radial-gradient(circle at 92% 100%, rgba(56, 189, 248, 0.16), transparent 48%),
+        var(--bg);
+      color: #f8fafc;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px; padding: 8px 12px; border-radius: 16px;
+      background: rgba(11, 20, 38, 0.85); border: 1px solid rgba(148, 163, 184, 0.18);
+      backdrop-filter: blur(12px);
+    }
+    .brand-tag { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 900; letter-spacing: .04em; color: #7dd3fc; text-transform: uppercase; }
+    .brand-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .top-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .tbtn {
+      padding: 6px 11px; border-radius: 999px; border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 27, 48, 0.9); color: #e2e8f0; font-size: 11px; font-weight: 800;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: transform .12s ease, border-color .15s ease;
+    }
+    .tbtn:active { transform: scale(0.96); }
+    .tbtn.pri { border-color: rgba(16, 185, 129, 0.55); color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+
+    /* HERO EDITORIAL */
+    .hero {
+      position: relative; overflow: hidden; border-radius: 26px; margin-bottom: 14px;
+      background: linear-gradient(155deg, rgba(17, 30, 54, 0.96), rgba(9, 16, 30, 0.96));
+      border: 1px solid var(--border); box-shadow: 0 22px 50px rgba(0, 0, 0, 0.52);
+    }
+    .hero-cover {
+      height: 126px; width: 100%; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.30), rgba(56, 189, 248, 0.22), rgba(7, 13, 25, 0.95));
+    }
+    .hero-cover img { width: 100%; height: 100%; object-fit: cover; opacity: 0.72; }
+    .hero-cover::after {
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(7, 13, 25, 0.15) 0%, rgba(11, 20, 38, 0.96) 100%);
+    }
+    .hero-body { padding: 0 18px 18px; margin-top: -36px; position: relative; z-index: 2; }
+    .hero-row { display: flex; gap: 14px; align-items: flex-end; flex-wrap: wrap; }
+    .logo {
+      width: 78px; height: 78px; border-radius: 20px; object-fit: cover; flex-shrink: 0;
+      border: 2.5px solid var(--accent); background: #091224;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.55);
+      display: flex; align-items: center; justify-content: center; font-size: 36px;
+    }
+    .hero-info { flex: 1; min-width: 210px; }
+    .giro-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc; font-size: 10.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em;
+      margin-bottom: 5px;
+    }
+    h1 { font-size: 23px; font-weight: 900; line-height: 1.15; letter-spacing: -0.02em; color: #fff; }
+    .meta { font-size: 12px; color: #94a3b8; margin-top: 5px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 4px 11px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .open { background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981; color: #6ee7b7; }
+    .closed { background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444; color: #fca5a5; }
+    .pill-info { background: rgba(15, 27, 48, 0.9); border: 1px solid rgba(148, 163, 184, 0.28); color: #cbd5e1; }
+    .pill-gold { background: rgba(245, 158, 11, 0.16); border: 1px solid rgba(245, 158, 11, 0.5); color: #fde68a; }
+
+    /* STORIES & PROMOS STRIPS */
+    .strip { margin-bottom: 14px; }
+    .strip-title { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: #7dd3fc; margin-bottom: 7px; display: flex; align-items: center; gap: 6px; }
+    .hscroll { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+    .story-card {
+      flex: 0 0 112px; height: 152px; border-radius: 18px; overflow: hidden; position: relative;
+      border: 2px solid #ec4899; background: #0b1326; cursor: pointer; text-align: left; padding: 0;
+    }
+    .story-card img { width: 100%; height: 100%; object-fit: cover; }
+    .story-card .st-ov {
+      position: absolute; inset: 0; padding: 8px; display: flex; flex-direction: column; justify-content: space-between;
+      background: linear-gradient(180deg, rgba(7,13,25,0.2) 0%, rgba(7,13,25,0.88) 100%);
+    }
+    .st-badge { font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 999px; background: #ec4899; color: #fff; align-self: flex-start; }
+    .st-title { font-size: 11px; font-weight: 900; color: #fff; line-height: 1.2; }
+    .promo-card {
+      flex: 0 0 auto; min-width: 230px; max-width: 300px; border-radius: 18px; padding: 11px 13px;
+      background: linear-gradient(145deg, rgba(168, 85, 247, 0.22), rgba(15, 27, 48, 0.94));
+      border: 1px solid rgba(192, 132, 252, 0.45); display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    }
+    .promo-code {
+      padding: 4px 9px; border-radius: 10px; background: rgba(245, 158, 11, 0.2); border: 1px dashed #fbbf24;
+      color: #fde68a; font-family: ui-monospace, monospace; font-weight: 900; font-size: 11px; cursor: pointer;
+    }
+
+    /* CONTROLS & CATALOG */
+    .controls { position: sticky; top: 8px; z-index: 20; background: rgba(7, 13, 25, 0.88); backdrop-filter: blur(12px); padding: 8px 0 4px; margin-bottom: 10px; border-radius: 18px; }
+    .search-row { display: flex; gap: 8px; align-items: center; margin-bottom: 9px; }
+    .search {
+      flex: 1; background: rgba(15, 27, 48, 0.95); border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 16px; padding: 11px 14px; color: #fff; font-size: 13px; outline: none;
+    }
+    .search:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.22); }
+    .count-badge { font-size: 11px; font-weight: 800; color: #94a3b8; white-space: nowrap; padding: 0 6px; }
+    .cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; }
+    .cat {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(15, 27, 48, 0.9); color: #cbd5e1; font-weight: 800; font-size: 12px;
+      cursor: pointer; white-space: nowrap; transition: all .15s ease;
+    }
+    .cat.act { background: var(--accent); color: #041911; border-color: var(--accentText); box-shadow: 0 6px 18px rgba(16, 185, 129, 0.28); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 12px; }
+    .card {
+      background: linear-gradient(160deg, rgba(17, 28, 51, 0.94), rgba(11, 19, 36, 0.95));
+      border: 1px solid rgba(148, 163, 184, 0.18); border-radius: 22px; padding: 13px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+    }
+    .card:hover { border-color: rgba(56, 189, 248, 0.42); transform: translateY(-1px); }
+    .card.in-cart { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4), 0 12px 26px rgba(16, 185, 129, 0.12); }
+    .pimg-wrap { position: relative; border-radius: 15px; overflow: hidden; background: #081020; cursor: pointer; }
+    .pimg { width: 100%; height: 148px; object-fit: cover; display: block; }
+    .pcat-tag {
+      display: inline-block; font-size: 9.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .04em;
+      color: #7dd3fc; background: rgba(56, 189, 248, 0.12); border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 2px 8px; border-radius: 999px; margin-bottom: 5px;
+    }
+    .pname { font-size: 15px; font-weight: 900; color: #fff; line-height: 1.25; cursor: pointer; }
+    .pdesc { font-size: 12px; color: #94a3b8; line-height: 1.4; margin-top: 4px; }
+    .pmeta-line { font-size: 10.5px; color: #6ee7b7; margin-top: 5px; font-weight: 700; }
+    .prow { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding-top: 6px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+    .price-box { display: flex; align-items: baseline; gap: 4px; }
+    .price { font-family: ui-monospace, Consolas, monospace; font-size: 17px; font-weight: 900; color: #fbbf24; }
+    .unit { font-size: 10.5px; color: #94a3b8; font-weight: 700; }
     .qty-ctrl { display: inline-flex; align-items: center; gap: 6px; }
-    .btn-add { padding: 7px 14px; border-radius: 999px; border: none; background: #10b981; color: #052e16; font-weight: 900; font-size: 12px; cursor: pointer; }
-    .btn-q { width: 28px; height: 28px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); background: #0f172a; color: #fff; font-weight: 900; font-size: 14px; cursor: pointer; }
-    .btn-q.plus { background: #10b981; color: #052e16; border-color: #34d399; }
-    .bar { position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 860px; margin: 0 auto; background: rgba(9,16,30,.97); border: 1.5px solid #10b981; border-radius: 22px; padding: 12px 16px; display: none; justify-content: space-between; align-items: center; gap: 10px; box-shadow: 0 18px 40px rgba(0,0,0,.65); }
-    .bar-btn { padding: 11px 18px; border-radius: 999px; border: none; background: linear-gradient(135deg, #10b981, #06b6d4); color: #04101b; font-weight: 900; font-size: 13px; cursor: pointer; }
-    .app-cta { text-align: center; margin-top: 18px; font-size: 12px; }
-    .app-cta a { color: #7dd3fc; font-weight: 800; text-decoration: none; }
-    .loader { text-align: center; padding: 60px 16px; color: #94a3b8; font-size: 14px; }
+    .btn-add {
+      padding: 8px 15px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #041410; font-weight: 900; font-size: 12px; cursor: pointer;
+    }
+    .btn-q {
+      width: 30px; height: 30px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.22);
+      background: #0f172a; color: #fff; font-weight: 900; font-size: 15px; cursor: pointer;
+    }
+    .btn-q.plus { background: var(--accent); color: #052e16; border-color: #34d399; }
+
+    /* FLOATING CART BAR */
+    .bar {
+      position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 960px; margin: 0 auto; z-index: 40;
+      background: rgba(8, 15, 29, 0.97); border: 1.5px solid var(--accent); border-radius: 22px;
+      padding: 12px 16px; display: none; justify-content: space-between; align-items: center; gap: 10px;
+      flex-wrap: wrap; box-shadow: 0 20px 44px rgba(0, 0, 0, 0.72); backdrop-filter: blur(14px);
+    }
+    .bar-btn {
+      padding: 11px 20px; border-radius: 999px; border: none;
+      background: linear-gradient(135deg, #10b981, #06b6d4); color: #04101b;
+      font-weight: 900; font-size: 13px; cursor: pointer; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.35);
+    }
+
+    /* MODALS (CHECKOUT / DETAIL / QR / STORY) */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 90; background: rgba(3, 7, 15, 0.84); backdrop-filter: blur(8px);
+      display: none; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      width: 100%; max-width: 480px; background: #0C1528; border: 1.5px solid rgba(56, 189, 248, 0.4);
+      border-radius: 24px; padding: 18px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.72); max-height: 90vh; overflow-y: auto;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .modal-close { width: 32px; height: 32px; border-radius: 999px; border: 1px solid rgba(255,255,255,.2); background: #070D19; color: #fff; font-weight: 900; cursor: pointer; }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .seg-btn {
+      padding: 9px 10px; border-radius: 14px; border: 1px solid rgba(148,163,184,.28);
+      background: #070D19; color: #cbd5e1; font-weight: 800; font-size: 12px; cursor: pointer;
+    }
+    .seg-btn.act { background: rgba(16,185,129,.2); border-color: #10b981; color: #6ee7b7; }
+    .fld { width: 100%; background: #070D19; border: 1px solid rgba(148,163,184,.28); border-radius: 12px; padding: 9px 11px; color: #fff; font-size: 12.5px; margin-bottom: 8px; outline: none; }
+    .fld:focus { border-color: #38bdf8; }
+    .sum-box { background: #070D19; border: 1px solid rgba(148,163,184,.2); border-radius: 14px; padding: 10px 12px; margin: 10px 0; font-size: 12px; }
+    .sum-row { display: flex; justify-content: space-between; margin: 3px 0; color: #cbd5e1; }
+    .sum-row.tot { font-size: 15px; font-weight: 900; color: #34d399; border-top: 1px solid rgba(255,255,255,.1); padding-top: 7px; margin-top: 7px; }
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 120;
+      padding: 10px 16px; border-radius: 999px; background: #0f172a; border: 1px solid #10b981;
+      color: #6ee7b7; font-size: 12px; font-weight: 800; display: none; box-shadow: 0 12px 30px rgba(0,0,0,.6);
+    }
+    .app-cta {
+      margin-top: 22px; padding: 14px 16px; border-radius: 20px; text-align: center;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.3); font-size: 12.5px; color: #cbd5e1;
+    }
+    .app-cta a { display: inline-block; margin-top: 8px; padding: 8px 16px; border-radius: 999px; background: #38bdf8; color: #041320; font-weight: 900; text-decoration: none; font-size: 12px; }
+    .loader { text-align: center; padding: 64px 16px; color: #94a3b8; font-size: 14px; }
+    @media (max-width: 560px) {
+      h1 { font-size: 19px; }
+      .logo { width: 66px; height: 66px; font-size: 30px; }
+      .grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="wrap" id="app"><div class="loader">⏳ Cargando Tienda Web UNIKORA en vivo...</div></div>
-  <div class="bar" id="bar" style="flex-wrap:wrap;">
+  <div id="toast" class="toast"></div>
+  <div class="wrap" id="app"><div class="loader">⏳ Cargando Tienda Web Oficial UNIKORA en vivo...</div></div>
+
+  <!-- BARRA FLOTANTE INFERIOR -->
+  <div class="bar" id="bar">
     <div>
-      <div id="barCount" style="font-size:11px;color:#94a3b8;font-weight:800;">0 productos</div>
-      <div id="barTotal" style="font-size:20px;font-weight:900;color:#34d399;font-family:monospace;">$0.00 MXN</div>
+      <div id="barCount" style="font-size:11px;color:#94a3b8;font-weight:800;">0 seleccionados</div>
+      <div id="barTotal" style="font-size:20px;font-weight:900;color:#34d399;font-family:ui-monospace,monospace;">$0.00 MXN</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <label style="font-size:11px;color:#cbd5e1;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input id="chkCutlery" type="checkbox" checked /> 🍴 Cubiertos</label>
+      <label id="foodCutleryWrap" style="font-size:11px;color:#cbd5e1;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input id="chkCutlery" type="checkbox" checked /> 🍴 Cubiertos</label>
       <input id="inpAllergy" type="text" maxlength="140" placeholder="⚠️ Alergias (opcional)" style="background:#0f172a;border:1px solid rgba(248,113,113,.5);border-radius:10px;padding:6px 9px;color:#fecaca;font-size:11px;width:155px;" />
-      <button id="btnOrder" class="bar-btn" type="button">📲 Pedir por WhatsApp</button>
+      <button id="btnOrder" class="bar-btn" type="button">📲 Continuar Pedido</button>
     </div>
   </div>
+
+  <!-- MODAL CONFIRMAR PEDIDO / CITA -->
+  <div id="checkoutModal" class="modal-bg">
+    <div class="modal">
+      <div class="modal-head">
+        <h3 id="ckTitle" style="font-size:16px;font-weight:900;color:#6ee7b7;">📲 Confirmar Pedido</h3>
+        <button id="ckClose" class="modal-close" type="button">✕</button>
+      </div>
+      <div id="ckModeSeg" class="seg">
+        <button id="btnModeDel" type="button" class="seg-btn act">🛵 Envío a Domicilio</button>
+        <button id="btnModePick" type="button" class="seg-btn">🛍️ Recoger en Local</button>
+      </div>
+      <input id="ckName" class="fld" type="text" maxlength="80" placeholder="Tu nombre *" />
+      <input id="ckAddr" class="fld" type="text" maxlength="200" placeholder="Dirección exacta y referencias de entrega" />
+      <input id="ckAppt" class="fld" type="text" maxlength="100" placeholder="Día y hora preferida (ej. Hoy 4:00 PM)" style="display:none;" />
+      <select id="ckPay" class="fld">
+        <option value="Efectivo">💵 Pago en Efectivo</option>
+        <option value="Transferencia SPEI">🏦 Transferencia SPEI directa al negocio</option>
+        <option value="Tarjeta">💳 Pago con Tarjeta</option>
+      </select>
+      <input id="ckNote" class="fld" type="text" maxlength="180" placeholder="Notas adicionales (ej. sin cebolla, talla, placas...)" />
+      <div id="ckSummary" class="sum-box"></div>
+      <button id="ckSendWa" class="bar-btn" style="width:100%;" type="button">📲 Enviar por WhatsApp</button>
+      <button id="ckCopyTxt" class="tbtn" style="width:100%;justify-content:center;margin-top:8px;padding:9px;" type="button">📋 Copiar resumen del pedido</button>
+    </div>
+  </div>
+
+  <!-- MODAL DETALLE DE PRODUCTO -->
+  <div id="detailModal" class="modal-bg">
+    <div class="modal" id="detailContent"></div>
+  </div>
+
+  <!-- MODAL QR DE TIENDA -->
+  <div id="qrModal" class="modal-bg">
+    <div class="modal" style="text-align:center;">
+      <div class="modal-head">
+        <h3 style="font-size:15px;font-weight:900;color:#7dd3fc;">📱 Código QR de esta Tienda</h3>
+        <button id="qrClose" class="modal-close" type="button">✕</button>
+      </div>
+      <p id="qrStoreName" style="font-size:13px;font-weight:900;color:#fff;margin-bottom:10px;"></p>
+      <div style="background:#fff;padding:14px;border-radius:18px;display:inline-block;margin-bottom:12px;">
+        <img id="qrImg" alt="Código QR Tienda" style="width:210px;height:210px;display:block;" />
+      </div>
+      <div id="qrUrlText" style="font-size:11px;color:#94a3b8;font-family:monospace;word-break:break-all;margin-bottom:12px;"></div>
+      <button id="qrCopyBtn" class="bar-btn" style="width:100%;" type="button">🔗 Copiar Enlace de la Tienda</button>
+    </div>
+  </div>
+
+  <!-- MODAL HISTORIA 24H -->
+  <div id="storyModal" class="modal-bg">
+    <div class="modal" id="storyContent" style="padding:14px;"></div>
+  </div>
+
   <script>
     (async function () {
       const SB_BASE = "https://ccjlqodmnqvdqlsciexl.supabase.co";
@@ -62,32 +296,447 @@
       const fmt = (n) => '$' + Number(n || 0).toFixed(2);
       const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
       const safeImg = (u) => { const s = String(u || '').trim(); return (/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(s) || /^https:\/\//i.test(s)) ? s : ''; };
+      const showToast = (msg) => {
+        const t = document.getElementById('toast');
+        if (!t) return;
+        t.textContent = msg; t.style.display = 'block';
+        clearTimeout(t._tm); t._tm = setTimeout(() => { t.style.display = 'none'; }, 2800);
+      };
+      const copyText = async (txt) => {
+        try { if (navigator.clipboard && navigator.clipboard.writeText) { await navigator.clipboard.writeText(txt); return true; } } catch {}
+        try { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); return true; } catch { return false; }
+      };
+
+      const FOOD_CODES = new Set(['dogos_flagship','restaurante','pizzeria','cafeteria','panaderia','mariscos','cocina_casera','reposteria_casera','polleria','tortilleria','dulceria','licoreria']);
+      const APPT_CODES = new Set(['barberia','salon_belleza','unas_acrilicas','pestanas_cejas','spa_masajes','maquillaje_peinado','veterinaria','optica','taller','electronica','venta_autos','esoterismo']);
+      const MOB_CODES = new Set(['raites_foraneos','taxis_traslados','mandados_diligencias']);
+      const HEAVY_CODES = new Set(['materiales_construccion','muebleria','agropecuaria','eventos_fiestas']);
+      const GIRO_META = {
+        dogos_flagship: ['🌭','Gastronomía & Dogos','#f97316','#fbbf24'],
+        restaurante: ['🍽️','Restaurante','#ef4444','#f59e0b'],
+        pizzeria: ['🍕','Pizzería & Horno','#f97316','#ef4444'],
+        cafeteria: ['☕','Cafetería & Barra','#f59e0b','#fbbf24'],
+        panaderia: ['🥐','Panadería & Repostería','#f59e0b','#fb923c'],
+        mariscos: ['🦐','Mariscos & Barra Fría','#06b6d4','#38bdf8'],
+        cocina_casera: ['🍲','Cocina Casera','#10b981','#f59e0b'],
+        reposteria_casera: ['🎂','Repostería Artesanal','#ec4899','#f472b6'],
+        polleria: ['🍗','Pollería & Asador','#f59e0b','#ef4444'],
+        tortilleria: ['🫓','Tortillería','#22c55e','#f59e0b'],
+        dulceria: ['🍬','Dulcería & Piñatas','#a855f7','#ec4899'],
+        licoreria: ['🍺','Licorería (+18)','#ef4444','#f59e0b'],
+        abarrotes: ['🛒','Tienda & Abarrotes','#38bdf8','#10b981'],
+        carniceria: ['🥩','Carnicería & Cortes','#dc2626','#f97316'],
+        fruteria: ['🥑','Frutería & Verdurería','#22c55e','#10b981'],
+        farmacia: ['💊','Farmacia & Salud','#10b981','#38bdf8'],
+        ferreteria: ['🔨','Ferretería','#f59e0b','#ea580c'],
+        materiales_construccion: ['🧱','Materiales de Construcción','#f97316','#f59e0b'],
+        boutique: ['👗','Boutique & Moda','#ec4899','#a855f7'],
+        papeleria: ['📒','Papelería & Copiado','#38bdf8','#6366f1'],
+        floreria: ['💐','Florería & Regalos','#ec4899','#10b981'],
+        purificadora: ['💧','Purificadora de Agua','#06b6d4','#38bdf8'],
+        muebleria: ['🛋️','Mueblería & Hogar','#eab308','#f59e0b'],
+        refaccionaria: ['⚙️','Refaccionaria Automotriz','#ea580c','#f59e0b'],
+        agropecuaria: ['🌾','Agropecuaria & Rancho','#22c55e','#10b981'],
+        limpieza: ['🧴','Productos de Limpieza','#14b8a6','#38bdf8'],
+        merceria: ['🧵','Mercería & Manualidades','#f43f5e','#ec4899'],
+        artesanias: ['🏺','Artesanías Locales','#fb7185','#f59e0b'],
+        barberia: ['💈','Barbería & Grooming','#f59e0b','#38bdf8'],
+        salon_belleza: ['💇‍♀️','Salón de Belleza','#ec4899','#d946ef'],
+        unas_acrilicas: ['💅','Estudio de Uñas','#f472b6','#ec4899'],
+        pestanas_cejas: ['👁️','Pestañas & Cejas','#c084fc','#ec4899'],
+        spa_masajes: ['🧖‍♀️','Spa & Bienestar','#14b8a6','#10b981'],
+        maquillaje_peinado: ['💄','Maquillaje & Peinado','#a855f7','#ec4899'],
+        gimnasio_suplementos: ['💪','Gimnasio & Suplementos','#22c55e','#10b981'],
+        herbolaria: ['🌿','Herbolaria Natural','#10b981','#22c55e'],
+        esoterismo: ['🔮','Esoterismo & Consultas','#8b5cf6','#a855f7'],
+        taller: ['🔧','Taller Mecánico','#f59e0b','#38bdf8'],
+        lavanderia: ['🧺','Lavandería & Tintorería','#06b6d4','#38bdf8'],
+        veterinaria: ['🐾','Veterinaria & Estética','#10b981','#38bdf8'],
+        optica: ['👓','Óptica & Laboratorio','#38bdf8','#6366f1'],
+        electronica: ['💻','Electrónica & Reparación','#6366f1','#38bdf8'],
+        celulares_moviles: ['📱','Celulares & Accesorios','#a855f7','#38bdf8'],
+        isp_internet: ['📡','Internet & Fibra Óptica','#06b6d4','#38bdf8'],
+        imprenta: ['🖨️','Imprenta & Publicidad','#ec4899','#38bdf8'],
+        eventos_fiestas: ['🎉','Eventos & Mobiliario','#f59e0b','#ec4899'],
+        venta_autos: ['🚗','Lote de Autos Seminuevos','#06b6d4','#38bdf8'],
+        raites_foraneos: ['🚐','Raites & Viajes Foráneos','#38bdf8','#10b981'],
+        taxis_traslados: ['🚕','Sitio de Taxis & Traslados','#f59e0b','#eab308'],
+        mandados_diligencias: ['🏃','Mandados & Diligencias','#10b981','#38bdf8']
+      };
+
       if (!storeCode) {
-        root.innerHTML = '<div class="loader"><h2 style="color:#fff;margin-bottom:8px;">🏪 Tienda Web Pública UNIKORA</h2><p>Abre este enlace agregando el código del negocio (ejemplo: <code style="color:#7dd3fc;">?store=DOGOS-MAIN</code>).</p></div>';
+        root.innerHTML = '<div class="loader"><h2 style="color:#fff;margin-bottom:8px;">🏪 Tienda Web Oficial UNIKORA</h2><p>Agrega el código del negocio al enlace (ejemplo: <code style="color:#7dd3fc;">?store=DOGOS-MAIN</code>).</p></div>';
         return;
       }
+
       try {
-        const resp = await fetch(`${SB_BASE}/functions/v1/plaza-qr?store=${encodeURIComponent(storeCode)}&format=json`);
+        const resp = await fetch(`${SB_BASE}/functions/v1/plaza-qr?store=${encodeURIComponent(storeCode)}&format=json&_t=${Date.now()}`, { cache: 'no-store' });
         const data = await resp.json();
         if (!resp.ok || !data?.ok || !data?.business) {
-          root.innerHTML = `<div class="loader"><h2 style="color:#fca5a5;margin-bottom:8px;">Tienda "${esc(storeCode)}" no disponible temporalmente</h2><p>Verifica el código con el comercio o descarga Plaza UNIKORA.</p></div>`;
+          root.innerHTML = `<div class="loader"><h2 style="color:#fca5a5;margin-bottom:8px;">Tienda "${esc(storeCode)}" no disponible temporalmente</h2><p style="margin-bottom:14px;">Verifica el código con el comercio o entra a Plaza UNIKORA.</p><button type="button" class="bar-btn" onclick="location.reload()">🔄 Reintentar</button></div>`;
           return;
         }
         const biz = data.business;
+        const indCode = String(biz.industry_profile || 'restaurante').toLowerCase();
+        const gm = GIRO_META[indCode] || ['🏪', 'Comercio Local', '#10B981', '#38BDF8'];
+        const isFood = FOOD_CODES.has(indCode);
+        const isAppt = APPT_CODES.has(indCode);
+        const isMob = MOB_CODES.has(indCode);
+        const isHeavy = HEAVY_CODES.has(indCode) || String(biz.cargo_class || '').toUpperCase() === 'HEAVY_CARGO';
+
+        document.documentElement.style.setProperty('--accent', gm[2]);
+        document.documentElement.style.setProperty('--accent2', gm[3]);
+
+        // Ocultar cubiertos/alergias fuera de giros de comida (IDs preservados en DOM)
+        const cutWrap = document.getElementById('foodCutleryWrap');
+        const algInp = document.getElementById('inpAllergy');
+        if (!isFood) {
+          if (cutWrap) cutWrap.style.display = 'none';
+          if (algInp) algInp.style.display = 'none';
+        }
+
         const items = (Array.isArray(data.items) ? data.items : []).filter((p) => p && p.available !== false && Number(p.effective_stock ?? 1) > 0);
+        const promos = Array.isArray(data.promotions) ? data.promotions : [];
+        const stories = Array.isArray(data.stories) ? data.stories : [];
         const installUrl = data.installUrl || `${SB_BASE}/functions/v1/plaza-qr`;
+        const shareUrl = window.location.href;
+        const baseFee = Math.max(0, Number(biz.delivery_base_fee || (isHeavy ? 180 : 30)));
+        const prepMin = Math.max(5, Number(biz.avg_prep_minutes || 20));
+        const ratingNum = Number(biz.rating_avg || 0);
+        const ratingCnt = Number(biz.rating_count || 0);
+
         document.title = `${biz.business_name || storeCode} — Tienda Web UNIKORA`;
-        const cart = {}; let activeCat = 'TODOS'; let query = '';
-        const cats = ['TODOS', ...Array.from(new Set(items.map((i) => i.category || 'Menú')))];
+        const cart = {};
+        let activeCat = 'TODOS';
+        let query = '';
+        let deliveryMode = isAppt ? 'PICKUP' : 'DELIVERY';
+        const cats = ['TODOS', ...Array.from(new Set(items.map((i) => i.category || (isAppt ? 'Servicios' : 'Catálogo'))))];
         const logoUrl = safeImg(biz.logo_url);
-        root.innerHTML = `<div class="hero">${logoUrl ? `<img src="${esc(logoUrl)}" alt="${esc(biz.business_name)}" class="logo"/>` : `<div class="logo">🏪</div>`}<div><h1>${esc(biz.business_name || storeCode)}</h1>${biz.public_address ? `<div class="meta">📍 ${esc(biz.public_address)}</div>` : ''}<span class="pill ${biz.is_open !== false ? 'open' : 'closed'}">${biz.is_open !== false ? '🟢 Abierto — Pedidos Web sin instalar App' : '🔴 Cerrado temporalmente'}</span></div></div><input id="searchBox" class="search" type="search" placeholder="🔍 Buscar producto en ${esc(biz.business_name)}..." /><div id="cats" class="cats"></div><div id="grid" class="grid"></div><div class="app-cta"><a href="${esc(installUrl)}">📲 ¿Prefieres rastreo GPS en vivo y carrito multi-tienda? Descarga Plaza UNIKORA gratis</a></div>`;
-        const renderCats = () => { const el = document.getElementById('cats'); el.innerHTML = ''; cats.forEach((c) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'cat' + (c === activeCat ? ' act' : ''); b.textContent = c; b.onclick = () => { activeCat = c; renderCats(); renderGrid(); }; el.appendChild(b); }); };
-        const renderBar = () => { const entries = Object.entries(cart).filter(([, q]) => q > 0); const bar = document.getElementById('bar'); if (!entries.length) { bar.style.display = 'none'; return; } bar.style.display = 'flex'; let tot = 0, cnt = 0; const lines = []; entries.forEach(([id, q]) => { const it = items.find((x) => String(x.id) === String(id)); if (!it) return; cnt += q; tot += Number(it.price || 0) * q; lines.push(`${q}x ${it.name} (${fmt(Number(it.price || 0) * q)})`); }); document.getElementById('barCount').textContent = `${cnt} producto(s) seleccionados`; document.getElementById('barTotal').textContent = `${fmt(tot)} MXN`; document.getElementById('btnOrder').onclick = () => { const phone = String(biz.public_phone || '').replace(/\D/g, ''); const noCut = document.getElementById('chkCutlery') && !document.getElementById('chkCutlery').checked; const alg = (document.getElementById('inpAllergy')?.value || '').trim(); const extraPrefs = (noCut ? '\nCubiertos: SIN cubiertos/servilletas' : '') + (alg ? `\nALERGIAS: ${alg}` : ''); const msg = `Hola ${biz.business_name}, quiero hacer un pedido desde su Tienda Web UNIKORA:\n\n${lines.join('\n')}${extraPrefs}\n\nTotal estimado: ${fmt(tot)} MXN`; if (phone.length >= 10) { const wa = phone.length === 10 ? ('52' + phone) : phone; window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank'); } else { window.location.href = installUrl; } }; };
-        const renderGrid = () => { const el = document.getElementById('grid'); el.innerHTML = ''; const qLow = query.trim().toLowerCase(); const list = items.filter((i) => (activeCat === 'TODOS' || (i.category || 'Menú') === activeCat) && (!qLow || `${i.name || ''} ${i.description || ''}`.toLowerCase().includes(qLow))); if (!list.length) { el.innerHTML = '<div class="loader">Sin productos disponibles con este filtro.</div>'; return; } list.forEach((it) => { const q = cart[it.id] || 0; const card = document.createElement('div'); card.className = 'card' + (q > 0 ? ' in-cart' : ''); const imgU = safeImg(it.image_url || it.imageUrl); const top = document.createElement('div'); if (imgU) { const im = document.createElement('img'); im.src = imgU; im.alt = it.name || ''; im.className = 'pimg'; im.loading = 'lazy'; top.appendChild(im); } const nm = document.createElement('div'); nm.className = 'pname'; nm.style.marginTop = imgU ? '8px' : '0'; nm.textContent = `${it.emoji || '🛍️'} ${it.name}`; top.appendChild(nm); if (it.description) { const ds = document.createElement('div'); ds.className = 'pdesc'; ds.textContent = String(it.description).slice(0, 140); top.appendChild(ds); } const row = document.createElement('div'); row.className = 'prow'; const pr = document.createElement('span'); pr.className = 'price'; pr.textContent = fmt(it.price); row.appendChild(pr); if (q > 0) { const qc = document.createElement('div'); qc.className = 'qty-ctrl'; const bm = document.createElement('button'); bm.type = 'button'; bm.className = 'btn-q'; bm.textContent = '−'; bm.onclick = () => { cart[it.id] = Math.max(0, (cart[it.id] || 0) - 1); renderGrid(); renderBar(); }; const qn = document.createElement('strong'); qn.style.minWidth = '20px'; qn.style.textAlign = 'center'; qn.textContent = String(q); const bp = document.createElement('button'); bp.type = 'button'; bp.className = 'btn-q plus'; bp.textContent = '+'; bp.onclick = () => { cart[it.id] = (cart[it.id] || 0) + 1; renderGrid(); renderBar(); }; qc.appendChild(bm); qc.appendChild(qn); qc.appendChild(bp); row.appendChild(qc); } else { const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-add'; btn.textContent = '+ Agregar'; btn.onclick = () => { cart[it.id] = 1; renderGrid(); renderBar(); }; row.appendChild(btn); } card.appendChild(top); card.appendChild(row); el.appendChild(card); }); };
+        const coverUrl = safeImg(biz.featured_banner_url || biz.hero_image_url);
+        const phoneClean = String(biz.public_phone || '').replace(/\D/g, '');
+        const waDirectHref = phoneClean.length >= 10 ? `https://wa.me/${phoneClean.length === 10 ? '52' + phoneClean : phoneClean}` : '';
+
+        const ctaVerb = isAppt ? '📅 Agendar Cita' : isMob ? '🚐 Solicitar Servicio' : '📲 Continuar Pedido';
+        document.getElementById('btnOrder').textContent = ctaVerb;
+
+        root.innerHTML = `
+          <div class="topbar">
+            <span class="brand-tag"><span class="brand-dot"></span> UNIKORA • TIENDA WEB OFICIAL</span>
+            <div class="top-actions">
+              <button id="btnShareLink" type="button" class="tbtn">🔗 Compartir</button>
+              <button id="btnShowQr" type="button" class="tbtn">📱 QR Tienda</button>
+              ${waDirectHref ? `<a href="${esc(waDirectHref)}" target="_blank" rel="noopener" class="tbtn pri">💬 WhatsApp</a>` : ''}
+            </div>
+          </div>
+
+          <section class="hero">
+            <div class="hero-cover">${coverUrl ? `<img src="${esc(coverUrl)}" alt="" onerror="this.style.display='none'"/>` : ''}</div>
+            <div class="hero-body">
+              <div class="hero-row">
+                ${logoUrl
+                  ? `<img src="${esc(logoUrl)}" alt="${esc(biz.business_name)}" class="logo" onerror="this.outerHTML='<div class=logo>${gm[0]}</div>'"/>`
+                  : `<div class="logo">${gm[0]}</div>`}
+                <div class="hero-info">
+                  <span class="giro-chip">${gm[0]} ${esc(gm[1])}</span>
+                  <h1>${esc(biz.business_name || storeCode)}</h1>
+                  <div class="meta">
+                    ${biz.public_address ? `<span>📍 ${esc(biz.public_address)}</span>` : ''}
+                    ${biz.city_code ? `<span>🏙️ Plaza ${esc(biz.city_code)}</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="pills">
+                <span class="pill ${biz.is_open !== false ? 'open' : 'closed'}">${biz.is_open !== false ? '🟢 Abierto ahora' : '🔴 Cerrado temporalmente'}</span>
+                ${!isAppt && !isMob ? `<span class="pill pill-info">⏱️ ~${prepMin} min</span>` : ''}
+                ${!isAppt && !isMob ? `<span class="pill pill-info">${isHeavy ? '🚚 Flete carga desde' : '🛵 Envío desde'} ${fmt(baseFee)}</span>` : ''}
+                ${ratingNum > 0 && ratingCnt > 0 ? `<span class="pill pill-gold">⭐ ${ratingNum.toFixed(1)} (${ratingCnt})</span>` : ''}
+                <span class="pill pill-gold">⚡ 0% Comisión • Pago Directo</span>
+              </div>
+            </div>
+          </section>
+
+          ${stories.length > 0 ? `<section class="strip"><div class="strip-title">📸 Historias 24h Vigentes</div><div id="storiesRow" class="hscroll"></div></section>` : ''}
+          ${promos.length > 0 ? `<section class="strip"><div class="strip-title">🏷️ Promociones Activas</div><div id="promosRow" class="hscroll"></div></section>` : ''}
+
+          <div class="controls">
+            <div class="search-row">
+              <input id="searchBox" class="search" type="search" placeholder="🔍 Buscar ${isAppt ? 'servicio o cita' : isMob ? 'traslado o servicio' : 'producto'} en ${esc(biz.business_name)}..." />
+              <span id="itemCount" class="count-badge">${items.length} disp.</span>
+            </div>
+            <div id="cats" class="cats"></div>
+          </div>
+
+          <div id="grid" class="grid"></div>
+
+          <div class="app-cta">
+            <div><strong>¿Quieres rastreo GPS en vivo, notificaciones y carrito multi-tienda?</strong></div>
+            <a href="${esc(installUrl)}">📲 Descargar Plaza UNIKORA Gratis (Android · iPhone · Huawei)</a>
+          </div>
+        `;
+
+        // Wire topbar buttons
+        document.getElementById('btnShareLink').onclick = async () => {
+          if (navigator.share) {
+            try { await navigator.share({ title: biz.business_name || storeCode, text: `Mira la tienda web oficial de ${biz.business_name}:`, url: shareUrl }); return; } catch {}
+          }
+          if (await copyText(shareUrl)) showToast('✅ Enlace de la tienda copiado');
+        };
+        document.getElementById('btnShowQr').onclick = () => {
+          const qrUrl = data.permanentStoreUrl || shareUrl;
+          document.getElementById('qrStoreName').textContent = `${biz.business_name || storeCode} (${storeCode})`;
+          document.getElementById('qrUrlText').textContent = qrUrl;
+          document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(qrUrl)}`;
+          document.getElementById('qrModal').classList.add('open');
+        };
+        document.getElementById('qrClose').onclick = () => document.getElementById('qrModal').classList.remove('open');
+        document.getElementById('qrCopyBtn').onclick = async () => {
+          if (await copyText(data.permanentStoreUrl || shareUrl)) showToast('✅ Enlace permanente QR copiado');
+        };
+
+        // Render Stories 24h
+        if (stories.length > 0) {
+          const sr = document.getElementById('storiesRow');
+          stories.forEach((st) => {
+            const btn = document.createElement('button');
+            btn.type = 'button'; btn.className = 'story-card';
+            const simg = safeImg(st.media_image_url);
+            btn.innerHTML = `${simg ? `<img src="${esc(simg)}" alt="${esc(st.title)}" onerror="this.style.display='none'"/>` : ''}<div class="st-ov"><span class="st-badge">${esc(st.badge_text || '24H')}</span><div class="st-title">${esc(String(st.title || 'Novedad').slice(0, 42))}</div></div>`;
+            btn.onclick = () => {
+              const sc = document.getElementById('storyContent');
+              sc.innerHTML = `<div class="modal-head"><strong style="color:#f472b6;font-size:14px;">📸 ${esc(st.title || biz.business_name)}</strong><button type="button" class="modal-close" id="stClose">✕</button></div>${simg ? `<img src="${esc(simg)}" style="width:100%;max-height:56vh;object-fit:contain;border-radius:16px;background:#070D19;margin-bottom:10px;" onerror="this.style.display='none'"/>` : ''}${st.headline ? `<p style="font-size:13px;color:#cbd5e1;margin-bottom:10px;">${esc(st.headline)}</p>` : ''}${Number(st.cta_price_mxn || 0) > 0 ? `<div style="font-size:18px;font-weight:900;color:#fbbf24;font-family:monospace;margin-bottom:10px;">${fmt(st.cta_price_mxn)} MXN</div>` : ''}<button type="button" class="bar-btn" style="width:100%;" id="stCloseBtn">Ver en catálogo</button>`;
+              document.getElementById('storyModal').classList.add('open');
+              document.getElementById('stClose').onclick = () => document.getElementById('storyModal').classList.remove('open');
+              document.getElementById('stCloseBtn').onclick = () => document.getElementById('storyModal').classList.remove('open');
+            };
+            sr.appendChild(btn);
+          });
+        }
+
+        // Render Promotions
+        if (promos.length > 0) {
+          const pr = document.getElementById('promosRow');
+          promos.forEach((p) => {
+            const d = document.createElement('div');
+            d.className = 'promo-card';
+            d.innerHTML = `<div><div style="font-weight:900;font-size:13px;color:#fff;">🏷️ ${esc(p.title || 'Promoción')}</div>${p.description ? `<div style="font-size:11px;color:#cbd5e1;margin-top:2px;">${esc(String(p.description).slice(0, 80))}</div>` : ''}</div>${p.coupon_code ? `<button type="button" class="promo-code" title="Copiar cupón">${esc(p.coupon_code)}</button>` : ''}`;
+            const cpBtn = d.querySelector('.promo-code');
+            if (cpBtn) cpBtn.onclick = async () => { if (await copyText(p.coupon_code)) showToast(`🏷️ Cupón ${p.coupon_code} copiado`); };
+            pr.appendChild(d);
+          });
+        }
+
+        const buildOrderSummary = () => {
+          const entries = Object.entries(cart).filter(([, q]) => q > 0);
+          let sub = 0, cnt = 0; const lines = [];
+          entries.forEach(([id, q]) => {
+            const it = items.find((x) => String(x.id) === String(id));
+            if (!it) return;
+            cnt += q;
+            const lt = Number(it.price || 0) * q;
+            sub += lt;
+            lines.push(`${q}x ${it.name} (${fmt(lt)})`);
+          });
+          const fee = (!isAppt && !isMob && deliveryMode === 'DELIVERY') ? baseFee : 0;
+          return { cnt, sub, fee, total: sub + fee, lines };
+        };
+
+        const renderCats = () => {
+          const el = document.getElementById('cats'); el.innerHTML = '';
+          cats.forEach((c) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.className = 'cat' + (c === activeCat ? ' act' : '');
+            b.textContent = c;
+            b.onclick = () => { activeCat = c; renderCats(); renderGrid(); };
+            el.appendChild(b);
+          });
+        };
+
+        const renderBar = () => {
+          const s = buildOrderSummary();
+          const bar = document.getElementById('bar');
+          if (s.cnt === 0) { bar.style.display = 'none'; return; }
+          bar.style.display = 'flex';
+          document.getElementById('barCount').textContent = `${s.cnt} ${isAppt ? 'servicio(s)' : 'artículo(s)'} en tu lista`;
+          document.getElementById('barTotal').textContent = `${fmt(s.sub)} MXN`;
+        };
+
+        const openDetail = (it) => {
+          const dc = document.getElementById('detailContent');
+          const imgU = safeImg(it.image_url || it.imageUrl);
+          const q = cart[it.id] || 0;
+          dc.innerHTML = `
+            <div class="modal-head">
+              <strong style="font-size:15px;color:#fff;">${esc(it.emoji || gm[0])} ${esc(it.name)}</strong>
+              <button type="button" class="modal-close" id="dtClose">✕</button>
+            </div>
+            ${imgU ? `<img src="${esc(imgU)}" alt="${esc(it.name)}" style="width:100%;max-height:220px;object-fit:cover;border-radius:16px;margin-bottom:10px;" onerror="this.style.display='none'"/>` : ''}
+            ${it.description ? `<p style="font-size:13px;color:#cbd5e1;line-height:1.45;margin-bottom:8px;">${esc(it.description)}</p>` : ''}
+            ${it.ingredients ? `<div style="font-size:11.5px;color:#94a3b8;margin-bottom:6px;"><strong>Detalles / Ingredientes:</strong> ${esc(it.ingredients)}</div>` : ''}
+            ${it.allergens ? `<div style="font-size:11.5px;color:#fca5a5;margin-bottom:8px;">⚠️ <strong>Alérgenos:</strong> ${esc(it.allergens)}</div>` : ''}
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;">
+              <span class="price" style="font-size:21px;">${fmt(it.price)} <span class="unit">/${esc(it.unit || 'pza')}</span></span>
+              <button type="button" class="bar-btn" id="dtAddBtn">${q > 0 ? `+ Agregar otro (${q} en carrito)` : '+ Agregar a mi pedido'}</button>
+            </div>
+          `;
+          document.getElementById('detailModal').classList.add('open');
+          document.getElementById('dtClose').onclick = () => document.getElementById('detailModal').classList.remove('open');
+          document.getElementById('dtAddBtn').onclick = () => {
+            cart[it.id] = (cart[it.id] || 0) + 1;
+            renderGrid(); renderBar();
+            document.getElementById('detailModal').classList.remove('open');
+            showToast(`✅ +1 ${it.name}`);
+          };
+        };
+
+        const renderGrid = () => {
+          const el = document.getElementById('grid'); el.innerHTML = '';
+          const qLow = query.trim().toLowerCase();
+          const list = items.filter((i) =>
+            (activeCat === 'TODOS' || (i.category || (isAppt ? 'Servicios' : 'Catálogo')) === activeCat) &&
+            (!qLow || `${i.name || ''} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(qLow))
+          );
+          const cntEl = document.getElementById('itemCount');
+          if (cntEl) cntEl.textContent = `${list.length} disp.`;
+          if (!list.length) {
+            el.innerHTML = '<div class="loader">Sin artículos disponibles con este filtro.</div>';
+            return;
+          }
+          list.forEach((it) => {
+            const q = cart[it.id] || 0;
+            const card = document.createElement('div');
+            card.className = 'card' + (q > 0 ? ' in-cart' : '');
+            const imgU = safeImg(it.image_url || it.imageUrl);
+            const top = document.createElement('div');
+            if (imgU) {
+              const wrap = document.createElement('div'); wrap.className = 'pimg-wrap';
+              const im = document.createElement('img');
+              im.src = imgU; im.alt = it.name || ''; im.className = 'pimg'; im.loading = 'lazy';
+              im.onerror = () => { wrap.style.display = 'none'; };
+              wrap.appendChild(im);
+              wrap.onclick = () => openDetail(it);
+              top.appendChild(wrap);
+            }
+            if (it.category) {
+              const tg = document.createElement('span'); tg.className = 'pcat-tag';
+              tg.style.marginTop = imgU ? '8px' : '0'; tg.textContent = it.category;
+              top.appendChild(tg);
+            }
+            const nm = document.createElement('div'); nm.className = 'pname';
+            nm.textContent = `${it.emoji || gm[0]} ${it.name}`;
+            nm.onclick = () => openDetail(it);
+            top.appendChild(nm);
+            if (it.description) {
+              const ds = document.createElement('div'); ds.className = 'pdesc';
+              ds.textContent = String(it.description).slice(0, 120);
+              top.appendChild(ds);
+            }
+            if (it.highlights) {
+              const hl = document.createElement('div'); hl.className = 'pmeta-line';
+              hl.textContent = `✨ ${String(it.highlights).slice(0, 60)}`;
+              top.appendChild(hl);
+            }
+            const row = document.createElement('div'); row.className = 'prow';
+            const pb = document.createElement('div'); pb.className = 'price-box';
+            pb.innerHTML = `<span class="price">${fmt(it.price)}</span>${it.unit && it.unit !== 'pza' ? `<span class="unit">/${esc(it.unit)}</span>` : ''}`;
+            row.appendChild(pb);
+            if (q > 0) {
+              const qc = document.createElement('div'); qc.className = 'qty-ctrl';
+              const bm = document.createElement('button'); bm.type = 'button'; bm.className = 'btn-q'; bm.textContent = '−';
+              bm.onclick = () => { cart[it.id] = Math.max(0, (cart[it.id] || 0) - 1); renderGrid(); renderBar(); };
+              const qn = document.createElement('strong'); qn.style.minWidth = '20px'; qn.style.textAlign = 'center'; qn.textContent = String(q);
+              const bp = document.createElement('button'); bp.type = 'button'; bp.className = 'btn-q plus'; bp.textContent = '+';
+              bp.onclick = () => { cart[it.id] = (cart[it.id] || 0) + 1; renderGrid(); renderBar(); };
+              qc.appendChild(bm); qc.appendChild(qn); qc.appendChild(bp);
+              row.appendChild(qc);
+            } else {
+              const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn-add'; btn.textContent = '+ Agregar';
+              btn.onclick = () => { cart[it.id] = 1; renderGrid(); renderBar(); };
+              row.appendChild(btn);
+            }
+            card.appendChild(top); card.appendChild(row);
+            el.appendChild(card);
+          });
+        };
+
+        // Checkout modal wiring
+        const refreshCheckoutUi = () => {
+          const s = buildOrderSummary();
+          document.getElementById('ckTitle').textContent = isAppt ? '📅 Confirmar Solicitud de Cita' : isMob ? '🚐 Confirmar Servicio' : '📲 Confirmar Pedido';
+          const seg = document.getElementById('ckModeSeg');
+          const addrInp = document.getElementById('ckAddr');
+          const apptInp = document.getElementById('ckAppt');
+          if (isAppt) {
+            seg.style.display = 'none';
+            addrInp.style.display = 'none';
+            apptInp.style.display = 'block';
+          } else {
+            seg.style.display = 'grid';
+            apptInp.style.display = 'none';
+            document.getElementById('btnModeDel').className = 'seg-btn' + (deliveryMode === 'DELIVERY' ? ' act' : '');
+            document.getElementById('btnModePick').className = 'seg-btn' + (deliveryMode === 'PICKUP' ? ' act' : '');
+            addrInp.style.display = deliveryMode === 'DELIVERY' ? 'block' : 'none';
+          }
+          document.getElementById('ckSummary').innerHTML = `
+            ${s.lines.map((l) => `<div class="sum-row"><span>${esc(l)}</span></div>`).join('')}
+            <div class="sum-row" style="margin-top:6px;"><span>Subtotal (${s.cnt})</span><strong>${fmt(s.sub)}</strong></div>
+            ${s.fee > 0 ? `<div class="sum-row"><span>Envío estimado</span><strong>${fmt(s.fee)}</strong></div>` : ''}
+            <div class="sum-row tot"><span>Total estimado</span><span>${fmt(s.total)} MXN</span></div>
+          `;
+        };
+        const buildWhatsAppText = () => {
+          const s = buildOrderSummary();
+          const cName = (document.getElementById('ckName').value || '').trim();
+          const cAddr = (document.getElementById('ckAddr').value || '').trim();
+          const cAppt = (document.getElementById('ckAppt').value || '').trim();
+          const cPay = document.getElementById('ckPay').value || 'Efectivo';
+          const cNote = (document.getElementById('ckNote').value || '').trim();
+          const noCut = isFood && document.getElementById('chkCutlery') && !document.getElementById('chkCutlery').checked;
+          const alg = isFood ? (document.getElementById('inpAllergy')?.value || '').trim() : '';
+          const parts = [
+            `Hola ${biz.business_name}, quiero ${isAppt ? 'agendar una cita' : 'hacer un pedido'} desde su Tienda Web UNIKORA:`,
+            '',
+            ...s.lines,
+            '',
+            cName ? `Cliente: ${cName}` : '',
+            isAppt ? (cAppt ? `Fecha/Hora deseada: ${cAppt}` : '') : `Modalidad: ${deliveryMode === 'DELIVERY' ? 'Envío a domicilio' : 'Recoger en local'}`,
+            (!isAppt && deliveryMode === 'DELIVERY' && cAddr) ? `Dirección: ${cAddr}` : '',
+            `Método de pago: ${cPay}`,
+            noCut ? 'Cubiertos: SIN cubiertos/servilletas' : '',
+            alg ? `⚠️ ALERGIAS: ${alg}` : '',
+            cNote ? `Nota: ${cNote}` : '',
+            `Total estimado: ${fmt(s.total)} MXN`
+          ].filter((x, i, a) => x !== '' || (i > 0 && a[i - 1] !== ''));
+          return parts.join('\n');
+        };
+
+        document.getElementById('btnOrder').onclick = () => { refreshCheckoutUi(); document.getElementById('checkoutModal').classList.add('open'); };
+        document.getElementById('ckClose').onclick = () => document.getElementById('checkoutModal').classList.remove('open');
+        document.getElementById('btnModeDel').onclick = () => { deliveryMode = 'DELIVERY'; refreshCheckoutUi(); };
+        document.getElementById('btnModePick').onclick = () => { deliveryMode = 'PICKUP'; refreshCheckoutUi(); };
+        document.getElementById('ckCopyTxt').onclick = async () => {
+          if (await copyText(buildWhatsAppText())) showToast('✅ Resumen del pedido copiado');
+        };
+        document.getElementById('ckSendWa').onclick = async () => {
+          const msg = buildWhatsAppText();
+          if (phoneClean.length >= 10) {
+            const wa = phoneClean.length === 10 ? ('52' + phoneClean) : phoneClean;
+            window.open(`https://wa.me/${wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+          } else {
+            await copyText(msg);
+            showToast('📋 Pedido copiado (abre Plaza UNIKORA para enviarlo)');
+            window.location.href = installUrl;
+          }
+        };
+
         document.getElementById('searchBox').addEventListener('input', (e) => { query = e.target.value || ''; renderGrid(); });
-        renderCats(); renderGrid();
+        ['checkoutModal','detailModal','qrModal','storyModal'].forEach((mid) => {
+          const el = document.getElementById(mid);
+          if (el) el.addEventListener('click', (ev) => { if (ev.target === el) el.classList.remove('open'); });
+        });
+
+        renderCats(); renderGrid(); renderBar();
       } catch (err) {
-        root.innerHTML = `<div class="loader"><h2 style="color:#fca5a5;">Error de conexión</h2><p>${esc(err?.message || err)}</p></div>`;
+        root.innerHTML = `<div class="loader"><h2 style="color:#fca5a5;margin-bottom:8px;">Error de conexión</h2><p style="margin-bottom:14px;">${esc(err?.message || err)}</p><button type="button" class="bar-btn" onclick="location.reload()">🔄 Reintentar</button></div>`;
       }
     })();
   </script>

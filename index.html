@@ -564,7 +564,7 @@
       whatsappNumber: "526361161832",
 
       cityName: "Nuevo Casas Grandes, Chih. • Plaza UNIKORA",
-      appVersion: "v8.2.121"
+      appVersion: "v8.2.122"
     };
 
     (function initBridgePage() {
@@ -687,7 +687,7 @@
           const qs = new URLSearchParams(window.location.search || "");
           if (qs.get("store") || qs.get("tienda")) return;
           const reqApp = (qs.get("app") || "clientes").toLowerCase();
-          const appKey = (reqApp === "plaza" || reqApp === "superapp" || reqApp === "cliente") ? "clientes" : reqApp === "negocio" ? "negocios" : (reqApp === "reparto" || reqApp === "fleet") ? "flotilla" : (reqApp === "caja" || reqApp === "cajapos") ? "pos" : reqApp;
+          const appKey = (reqApp === "plaza" || reqApp === "superapp" || reqApp === "cliente") ? "clientes" : reqApp === "negocio" ? "negocios" : (reqApp === "reparto" || reqApp === "fleet") ? "flotilla" : (reqApp === "caja" || reqApp === "cajapos") ? "pos" : (reqApp === "control" || reqApp === "maestro") ? "control" : reqApp;
           const LIVE_QR_BASE = "https://ccjlqodmnqvdqlsciexl.supabase.co";
           fetch(LIVE_QR_BASE.replace(/\/+$/, "") + "/functions/v1/plaza-qr?format=json&_t=" + Date.now(), { cache: "no-store" })
             .then((r) => (r.ok ? r.json() : null))
@@ -699,9 +699,18 @@
               const liveIos = String((appData && appData.iosUrl) || j.iosAppUrl || "").trim();
               const liveHmy = String((appData && appData.harmonyUrl) || j.harmonyAppUrl || "").trim();
               const btnHmy = document.getElementById("btnDownloadHarmony");
-              if (btnHmy && liveHmy && liveHmy.startsWith("https://")) {
-                btnHmy.href = liveHmy;
-                btnHmy.style.display = "flex";
+              if (btnHmy) {
+                if (liveHmy && liveHmy.startsWith("https://")) {
+                  btnHmy.href = liveHmy;
+                  btnHmy.setAttribute("download", liveHmy.toLowerCase().includes(".hap") ? ("UNIKORA_" + appKey.toUpperCase() + "_HARMONY.hap") : ("UNIKORA_" + appKey.toUpperCase() + "_HUAWEI.apk"));
+                  btnHmy.style.display = "flex";
+                  if (isHarmony) {
+                    const hSpan = btnHmy.querySelector("span:last-child");
+                    if (hSpan) hSpan.textContent = "Descargar Oficial Huawei / HarmonyOS" + (liveVer ? (" v" + String(liveVer).replace(/^v/i, "")) : "");
+                  }
+                } else {
+                  btnHmy.style.display = "none";
+                }
               }
               const liveVer = (appData && appData.version) || j.version || "";
               const liveMb = (appData && appData.sizeMb) ? (" (~" + appData.sizeMb + " MB)") : "";
@@ -723,10 +732,10 @@
                 if (subEl && liveVer) subEl.textContent = "Instalador oficial Windows PC v" + String(liveVer).replace(/^v/i, "") + " • 64 bits" + liveMb;
               } else if (liveApk) {
                 btnDownloadAndroid.href = liveApk;
-                btnDownloadAndroid.setAttribute("download", appKey === "negocios" ? "APP_UNIKORA_NEGOCIOS.apk" : appKey === "flotilla" ? "APP_UNIKORA_FLOTILLA.apk" : "SUPERAPP_PLAZA_LOCAL.apk");
+                btnDownloadAndroid.setAttribute("download", appKey === "control" ? "APP_UNIKORA_CONTROL.apk" : appKey === "negocios" ? "APP_UNIKORA_NEGOCIOS.apk" : appKey === "flotilla" ? "APP_UNIKORA_FLOTILLA.apk" : "SUPERAPP_PLAZA_LOCAL.apk");
                 if (androidConfigWarn) androidConfigWarn.style.display = "none";
                 const subEl = document.querySelector(".cta-sub");
-                if (subEl && liveVer) subEl.textContent = "Descarga directa oficial v" + String(liveVer).replace(/^v/i, "") + " • Android 7 a 15" + liveMb;
+                if (subEl && liveVer) subEl.textContent = "Descarga directa oficial v" + String(liveVer).replace(/^v/i, "") + (isHarmony ? " • Compatible Huawei / HarmonyOS y Android" : " • Android 7 a 15") + liveMb;
               }
               if (liveIos && liveIos.startsWith("https://")) {
                 btnOpenIos.href = liveIos;
@@ -770,44 +779,21 @@
           var stCode = (qs.get('store') || qs.get('tienda') || '').trim().toUpperCase();
           if (!stCode) return;
           var SB_BASE = "https://ccjlqodmnqvdqlsciexl.supabase.co";
-          document.body.innerHTML = '<div id="ukStoreRoot" style="max-width:860px;margin:0 auto;padding:18px 14px 110px;color:#f8fafc;font-family:system-ui,sans-serif;text-align:center;">⏳ Cargando tienda ' + stCode + '...</div><div id="ukStoreBar" style="position:fixed;left:12px;right:12px;bottom:12px;max-width:860px;margin:0 auto;background:#09101e;border:1.5px solid #10b981;border-radius:20px;padding:12px 16px;display:none;justify-content:space-between;align-items:center;z-index:99;"><div><div id="ukCnt" style="font-size:11px;color:#94a3b8;font-weight:800;"></div><div id="ukTot" style="font-size:19px;font-weight:900;color:#34d399;font-family:monospace;"></div></div><button id="ukSend" type="button" style="padding:10px 18px;border-radius:999px;border:none;background:#10b981;color:#052e16;font-weight:900;font-size:13px;cursor:pointer;">📲 Pedir por WhatsApp</button></div>';
-          fetch(SB_BASE + '/functions/v1/plaza-qr?store=' + encodeURIComponent(stCode) + '&format=json')
-            .then(function (r) { return r.json(); })
-            .then(function (d) {
-              var root = document.getElementById('ukStoreRoot');
-              if (!d || !d.ok || !d.business) { root.innerHTML = '<h2 style="color:#fca5a5;">Tienda no disponible temporalmente</h2><p style="color:#94a3b8;">Verifica el código del comercio.</p>'; return; }
-              var biz = d.business;
-              var items = (Array.isArray(d.items) ? d.items : []).filter(function (p) { return p && p.available !== false && Number(p.effective_stock == null ? 1 : p.effective_stock) > 0; });
-              var cart = {};
-              var fmt = function (n) { return '$' + Number(n || 0).toFixed(2); };
-              document.title = (biz.business_name || stCode) + ' — Tienda Web UNIKORA';
-              root.style.textAlign = 'left';
-              function draw() {
-                var html = '<div style="background:#0f1b30;border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:16px;margin-bottom:14px;"><h1 style="margin:0;font-size:20px;font-weight:900;">' + (biz.business_name || stCode) + '</h1><div style="font-size:12px;color:#94a3b8;margin-top:4px;">' + (biz.public_address || '') + '</div></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">';
-                items.forEach(function (it) {
-                  var q = cart[it.id] || 0;
-                  var img = (it.image_url || it.imageUrl || '').indexOf('https://') === 0 || (it.image_url || it.imageUrl || '').indexOf('data:image/') === 0 ? (it.image_url || it.imageUrl) : '';
-                  html += '<div style="background:#0f1b30;border:1px solid ' + (q > 0 ? '#10b981' : 'rgba(255,255,255,.12)') + ';border-radius:18px;padding:12px;">' + (img ? '<img src="' + img + '" style="width:100%;height:115px;object-fit:cover;border-radius:12px;margin-bottom:8px;" />' : '') + '<div style="font-weight:900;font-size:14px;">' + (it.emoji || '🛍️') + ' ' + it.name + '</div><div style="font-size:11px;color:#94a3b8;margin:3px 0 8px;">' + (it.description || '').slice(0, 100) + '</div><div style="display:flex;justify-content:space-between;align-items:center;"><strong style="color:#fbbf24;font-family:monospace;font-size:15px;">' + fmt(it.price) + '</strong><div>' + (q > 0 ? '<button data-m="' + it.id + '" style="width:26px;height:26px;border-radius:99px;border:1px solid #475569;background:#0f172a;color:#fff;font-weight:900;cursor:pointer;">−</button> <strong style="margin:0 6px;">' + q + '</strong> <button data-p="' + it.id + '" style="width:26px;height:26px;border-radius:99px;border:none;background:#10b981;color:#052e16;font-weight:900;cursor:pointer;">+</button>' : '<button data-p="' + it.id + '" style="padding:6px 12px;border-radius:99px;border:none;background:#10b981;color:#052e16;font-weight:900;cursor:pointer;">+ Agregar</button>') + '</div></div></div>';
-                });
-                html += '</div>';
-                root.innerHTML = html;
-                root.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-p'); cart[id] = (cart[id] || 0) + 1; draw(); }; });
-                root.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { var id = b.getAttribute('data-m'); cart[id] = Math.max(0, (cart[id] || 0) - 1); draw(); }; });
-                var ents = Object.entries(cart).filter(function (e) { return e[1] > 0; });
-                var bar = document.getElementById('ukStoreBar');
-                if (!ents.length) { bar.style.display = 'none'; return; }
-                bar.style.display = 'flex';
-                var tot = 0, cnt = 0, lines = [];
-                ents.forEach(function (e) { var it = items.find(function (x) { return String(x.id) === String(e[0]); }); if (!it) return; cnt += e[1]; tot += Number(it.price || 0) * e[1]; lines.push(e[1] + 'x ' + it.name + ' (' + fmt(Number(it.price || 0) * e[1]) + ')'); });
-                document.getElementById('ukCnt').textContent = cnt + ' producto(s)';
-                document.getElementById('ukTot').textContent = fmt(tot) + ' MXN';
-                document.getElementById('ukSend').onclick = function () {
-                  var ph = String(biz.public_phone || '').replace(/\D/g, '');
-                  var msg = 'Hola ' + biz.business_name + ', pedido desde Tienda Web UNIKORA:\n\n' + lines.join('\n') + '\n\nTotal estimado: ' + fmt(tot) + ' MXN';
-                  if (ph.length >= 10) window.open('https://wa.me/' + (ph.length === 10 ? '52' + ph : ph) + '?text=' + encodeURIComponent(msg), '_blank');
-                };
+          document.body.innerHTML = '<div id="ukStoreRoot" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#070D19;color:#f8fafc;font-family:system-ui,sans-serif;text-align:center;"><div style="font-size:34px;margin-bottom:10px;">🏪</div><div style="font-weight:900;font-size:17px;color:#6ee7b7;">Abriendo Tienda Web ' + stCode + '...</div><div style="font-size:12px;color:#94a3b8;margin-top:6px;">Cargando catálogo oficial UNIKORA sin instalar app</div></div>';
+          var targetParams = new URLSearchParams(window.location.search);
+          targetParams.set('store', stCode);
+          targetParams.delete('tienda');
+          var tiendaUrl = './tienda.html?' + targetParams.toString();
+          fetch(tiendaUrl, { method: 'HEAD' })
+            .then(function (r) {
+              if (r && r.ok) {
+                window.location.replace(tiendaUrl);
+              } else {
+                window.location.replace(SB_BASE + '/functions/v1/plaza-qr?store=' + encodeURIComponent(stCode));
               }
-              draw();
+            })
+            .catch(function () {
+              window.location.replace(tiendaUrl);
             });
         } catch (e) {}
       })();
