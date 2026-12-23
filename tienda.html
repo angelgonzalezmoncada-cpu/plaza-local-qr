@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#070D19" />
+  <meta name="theme-color" content="#FFFFFF" />
   <title>Tienda Web Oficial — UNIKORA</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070D19'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='55%25' stop-color='%2310B981'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M18 16v20c0 8.5 6.3 14 14 14s14-5.5 14-14V16h-8v20c0 3.6-2.5 6-6 6s-6-2.4-6-6V16h-8z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='22' r='3.5' fill='%2338BDF8'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,423 +14,410 @@
       color-scheme: light;
       --bg: #FFFFFF;
       --bg2: #F8FAFC;
+      --bg3: #F1F5F9;
       --card: #FFFFFF;
-      --card-hover: #F8FAFC;
-      --accent: #10B981;
+      --accent: #059669;
       --accent2: #0284C7;
       --amber: #D97706;
-      --text: #0F172A;
+      --ink: #0F172A;
+      --ink2: #334155;
       --muted: #64748B;
       --line: #E2E8F0;
-      --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.06);
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.08);
     }
     body.uk-dark {
       color-scheme: dark;
       --bg: #070D19;
       --bg2: #0D1629;
-      --card: #111C33;
-      --card-hover: #162442;
+      --bg3: #13203B;
+      --card: #101A30;
       --accent: #10B981;
       --accent2: #38BDF8;
       --amber: #F59E0B;
-      --text: #F8FAFC;
+      --ink: #F8FAFC;
+      --ink2: #CBD5E1;
       --muted: #94A3B8;
       --line: rgba(148, 163, 184, 0.18);
-      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      min-height: 100vh; padding-bottom: 110px;
-      background: var(--bg); color: var(--text);
+      min-height: 100vh; padding-bottom: 96px;
+      background: var(--bg); color: var(--ink);
+      font-family: 'Inter', system-ui, -apple-system, "Segoe UI", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    h1, h2, h3, h4, h5 { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; letter-spacing: -0.02em; }
 
-    /* UBER EATS-STYLE STICKY HEADER */
+    /* 1. STICKY UBER EATS HEADER */
     .ue-header {
       position: sticky; top: 0; z-index: 40; width: 100%;
-      background: rgba(7, 12, 23, 0.94); backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--line);
+      background: var(--bg); border-bottom: 1px solid var(--line);
     }
     .ue-header-in {
-      max-width: 1400px; margin: 0 auto; padding: 10px 24px;
+      max-width: 1440px; margin: 0 auto; padding: 10px 24px;
       display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
     }
     .ue-brand {
-      display: inline-flex; align-items: center; gap: 8px; font-weight: 900; font-size: 14px;
-      letter-spacing: .02em; color: #fff; text-decoration: none; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 9px; font-weight: 800; font-size: 15px;
+      color: var(--ink); text-decoration: none; white-space: nowrap;
     }
+    .ue-brand-img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; display: block; }
     .ue-brand-badge {
-      width: 28px; height: 28px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #04131A; font-weight: 900; font-size: 14px;
+      width: 32px; height: 32px; border-radius: 9px; display: inline-flex; align-items: center; justify-content: center;
+      background: #070D19; color: #38BDF8; font-weight: 900; font-size: 15px;
     }
     .ue-mode-pill {
-      display: inline-flex; background: var(--bg2); border: 1px solid var(--line); border-radius: 999px; padding: 3px;
+      display: inline-flex; background: var(--bg3); border-radius: 999px; padding: 3px;
     }
     .ue-mode-btn {
-      padding: 6px 13px; border-radius: 999px; border: none; background: transparent;
-      color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; transition: all .15s ease;
+      padding: 6px 14px; border-radius: 999px; border: none; background: transparent;
+      color: var(--muted); font-size: 12.5px; font-weight: 700; cursor: pointer; transition: all .15s ease;
     }
-    .ue-mode-btn.act { background: #fff; color: #070C17; }
-    .ue-search-wrap { flex: 1; min-width: 200px; position: relative; }
+    .ue-mode-btn.act { background: var(--ink); color: var(--bg); }
+    .ue-search-wrap { flex: 1; min-width: 210px; position: relative; }
     .search {
-      width: 100%; background: var(--bg2); border: 1px solid var(--line);
-      border-radius: 999px; padding: 10px 16px 10px 38px; color: #fff; font-size: 13.5px; outline: none;
-      transition: border-color .15s ease, background .15s ease;
+      width: 100%; background: var(--bg3); border: 1.5px solid transparent;
+      border-radius: 999px; padding: 10px 16px 10px 40px; color: var(--ink); font-size: 13.5px; outline: none;
+      transition: all .15s ease;
     }
-    .search:focus { border-color: var(--accent2); background: var(--card); }
-    .ue-search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: .7; pointer-events: none; }
-    .ue-hdr-actions { display: flex; gap: 8px; align-items: center; }
+    .search:focus { background: var(--bg); border-color: var(--ink); }
+    .ue-search-ico { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 14px; opacity: .65; pointer-events: none; }
+    .ue-hdr-actions { display: flex; gap: 7px; align-items: center; }
     .tbtn {
       padding: 8px 13px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--bg2); color: #e2e8f0; font-size: 12px; font-weight: 800;
+      background: var(--bg2); color: var(--ink); font-size: 12px; font-weight: 700;
       cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
-      white-space: nowrap; transition: border-color .15s ease, transform .1s ease;
+      white-space: nowrap; transition: background .15s ease, border-color .15s ease;
     }
-    .tbtn:hover { border-color: var(--accent2); }
-    .tbtn:active { transform: scale(0.97); }
-    .tbtn.pri { background: var(--accent); border-color: var(--accent); color: #041911; }
+    .tbtn:hover { background: var(--bg3); border-color: var(--muted); }
+    .tbtn.pri { background: #070D19; border-color: #070D19; color: #FFFFFF; }
+    body.uk-dark .tbtn.pri { background: #10B981; border-color: #10B981; color: #041911; }
 
-    /* CRISP EDITORIAL HERO BANNER */
-    .ue-hero { width: 100%; background: var(--bg2); border-bottom: 1px solid var(--line); }
-    .hero-cover {
-      width: 100%; height: 220px; position: relative; overflow: hidden;
-      background: linear-gradient(120deg, rgba(16,185,129,.26), rgba(56,189,248,.18), #0B1324);
+    /* ZONA 1: CINTILLO PROMOCIONAL SUPERIOR */
+    .promo-ribbon {
+      width: 100%; background: linear-gradient(90deg, #070D19, #0F2342, #070D19);
+      border-bottom: 1px solid rgba(56,189,248,.3);
     }
+    .promo-ribbon-in {
+      max-width: 1440px; margin: 0 auto; padding: 9px 24px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      font-size: 12.5px; color: #F8FAFC;
+    }
+    .promo-ribbon-cta {
+      padding: 5px 14px; border-radius: 999px; background: #10B981; color: #041911;
+      font-weight: 800; font-size: 11.5px; text-decoration: none; white-space: nowrap;
+    }
+
+    /* 2. STORE HERO (EDITORIAL BANNER + CLEAN INFO) */
+    .ue-hero { width: 100%; background: var(--bg); border-bottom: 1px solid var(--line); }
+    .hero-cover {
+      max-width: 1440px; margin: 0 auto; height: 220px; position: relative; overflow: hidden;
+      background: linear-gradient(120deg, #0F2342, #064E3B);
+    }
+    @media (min-width: 1441px) { .hero-cover { border-radius: 0 0 20px 20px; } }
     .hero-cover img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
     .hero-cover::after {
       content: ""; position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(7,12,23,.10) 0%, rgba(13,21,38,.96) 100%);
+      background: linear-gradient(180deg, rgba(7,13,25,0.06) 0%, rgba(7,13,25,0.55) 100%);
     }
     .hero-inner {
-      max-width: 1400px; margin: -52px auto 0; padding: 0 24px 20px; position: relative; z-index: 2;
-      display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      max-width: 1440px; margin: -44px auto 0; padding: 0 24px 18px; position: relative; z-index: 2;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;
     }
     .hero-left { display: flex; align-items: flex-end; gap: 16px; flex: 1; min-width: 260px; }
     .logo {
-      width: 88px; height: 88px; border-radius: 22px; object-fit: cover; flex-shrink: 0;
-      border: 3px solid #fff; background: #091224; box-shadow: 0 12px 28px rgba(0,0,0,.55);
-      display: flex; align-items: center; justify-content: center; font-size: 38px;
+      width: 84px; height: 84px; border-radius: 20px; object-fit: cover; flex-shrink: 0;
+      border: 4px solid var(--bg); background: #070D19; box-shadow: var(--shadow-md);
+      display: flex; align-items: center; justify-content: center; font-size: 36px;
     }
     .hero-titles { padding-bottom: 2px; }
-    .giro-kicker { font-size: 11px; font-weight: 900; text-transform: uppercase; letter-spacing: .06em; color: var(--accent2); margin-bottom: 4px; }
-    h1 { font-size: 30px; font-weight: 900; line-height: 1.1; letter-spacing: -0.025em; color: #fff; }
-    .hero-sub { font-size: 13px; color: var(--muted); margin-top: 6px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .dot-sep { opacity: .45; }
-    .status-dot { display: inline-flex; align-items: center; gap: 5px; font-weight: 800; }
-    .status-dot.open { color: #34d399; }
-    .status-dot.closed { color: #f87171; }
+    .giro-kicker { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--accent2); margin-bottom: 3px; }
+    h1 { font-size: 28px; font-weight: 800; line-height: 1.12; color: var(--ink); }
+    .hero-sub { font-size: 13px; color: var(--muted); margin-top: 5px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .status-dot { font-weight: 700; }
+    .status-dot.open { color: #059669; }
+    body.uk-dark .status-dot.open { color: #34D399; }
+    .status-dot.closed { color: #DC2626; }
     .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .hbadge {
-      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
-      background: rgba(16, 26, 48, 0.92); border: 1px solid var(--line); color: #e2e8f0;
+      padding: 6px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 700;
+      background: var(--bg3); color: var(--ink2);
     }
-    .hbadge.gold { background: rgba(245,158,11,.14); border-color: rgba(245,158,11,.45); color: #fde68a; }
+    .hbadge.gold { background: #FEF3C7; color: #92400E; }
+    body.uk-dark .hbadge.gold { background: rgba(245,158,11,.18); color: #FDE68A; }
 
-    /* MAIN 2-COLUMN WORKSPACE (UBER EATS ERGONOMICS) */
+    /* 3. REAL 3-COLUMN UBER EATS WORKSPACE */
     .main-shell {
-      max-width: 1400px; margin: 20px auto 0; padding: 0 24px;
-      display: grid; grid-template-columns: minmax(0, 1fr) 368px; gap: 28px; align-items: start;
+      max-width: 1440px; margin: 20px auto 0; padding: 0 24px;
+      display: grid; grid-template-columns: 200px minmax(0, 1fr) 340px; gap: 26px; align-items: start;
     }
     .full-span { grid-column: 1 / -1; }
 
+    /* LEFT CATEGORY SIDEBAR (DESKTOP) */
+    .cat-sidebar { position: sticky; top: 72px; }
+    .cat-sb-title { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 10px; padding-left: 12px; }
+    .cat-sb-list { display: flex; flex-direction: column; gap: 3px; }
+    .cat-sb-btn {
+      width: 100%; text-align: left; padding: 9px 12px; border-radius: 10px; border: none;
+      background: transparent; color: var(--ink2); font-size: 13.5px; font-weight: 600;
+      cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: background .12s ease;
+    }
+    .cat-sb-btn:hover { background: var(--bg3); color: var(--ink); }
+    .cat-sb-btn.act { background: var(--ink); color: var(--bg); font-weight: 700; }
+    .cat-sb-cnt { font-size: 11px; opacity: .7; font-weight: 600; }
+
+    /* MOBILE CATEGORY PILLS (HIDDEN ON DESKTOP) */
+    .cats-mobile-rail {
+      display: none; position: sticky; top: 58px; z-index: 20;
+      background: var(--bg); padding: 10px 0; margin-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .cats { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
+    .cat {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line);
+      background: var(--bg2); color: var(--ink2); font-weight: 700; font-size: 12.5px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .cat.act { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
     /* WEATHER & LIVE TRACKER */
     .weather-banner {
-      border-radius: 16px; padding: 12px 16px; margin-bottom: 6px;
-      background: linear-gradient(135deg, rgba(245,158,11,.18), rgba(239,68,68,.12));
-      border: 1px solid rgba(245,158,11,.5); color: #fde68a; font-size: 13px; font-weight: 700;
-      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      border-radius: 14px; padding: 11px 16px;
+      background: #FEF3C7; border: 1px solid #F59E0B; color: #92400E;
+      font-size: 13px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
+    body.uk-dark .weather-banner { background: rgba(245,158,11,.16); color: #FDE68A; }
     .tracker-banner {
-      border-radius: 18px; padding: 16px 18px; margin-bottom: 6px;
-      background: linear-gradient(145deg, rgba(16,185,129,.16), rgba(16,26,48,.96));
-      border: 1.5px solid rgba(16,185,129,.55); display: none;
+      border-radius: 16px; padding: 16px 18px;
+      background: var(--bg2); border: 1.5px solid var(--accent); display: none;
     }
     .tracker-banner.show { display: block; }
-    .trk-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 12px; }
+    .trk-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
     .trk-st {
-      text-align: center; padding: 7px 6px; border-radius: 10px; font-size: 11px; font-weight: 800;
-      background: rgba(7,12,23,.75); border: 1px solid var(--line); color: var(--muted);
+      text-align: center; padding: 7px 6px; border-radius: 9px; font-size: 11px; font-weight: 700;
+      background: var(--bg3); color: var(--muted);
     }
-    .trk-st.done { background: rgba(16,185,129,.22); border-color: #10b981; color: #6ee7b7; }
+    .trk-st.done { background: var(--accent); color: #FFFFFF; }
 
-    /* ZONA 1: CINTILLO PROMOCIONAL SUPERIOR (FLOATING_PROMO) */
-    .promo-ribbon {
-      width: 100%; background: linear-gradient(90deg, rgba(245,158,11,.22), rgba(16,185,129,.22), rgba(56,189,248,.22));
-      border-bottom: 1px solid rgba(245,158,11,.45);
+    /* COMPACT STORIES + PROMOS BAR */
+    .compact-strip {
+      display: flex; flex-wrap: wrap; gap: 12px; align-items: stretch; margin-bottom: 18px;
     }
-    .promo-ribbon-in {
-      max-width: 1400px; margin: 0 auto; padding: 9px 24px;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-      font-size: 12.5px; color: #fef3c7;
+    .story-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 7px;
+      border-radius: 999px; border: 2px solid #EC4899; background: var(--card);
+      cursor: pointer; box-shadow: var(--shadow); transition: transform .12s ease;
     }
-    .promo-ribbon-cta {
-      padding: 5px 12px; border-radius: 999px; background: #fbbf24; color: #070C17;
-      font-weight: 900; font-size: 11.5px; text-decoration: none; white-space: nowrap;
+    .story-pill:hover { transform: translateY(-1px); }
+    .story-pill img { width: 38px; height: 38px; border-radius: 999px; object-fit: cover; }
+    .promo-card {
+      flex: 1; min-width: 240px; border-radius: 14px; padding: 10px 14px;
+      background: var(--bg2); border: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
     }
-    /* ZONA 3: FRANJA INTERMEDIA DEL CATALOGO (MID_FEED) */
-    .mid-feed-slot { grid-column: 1 / -1; margin: 6px 0; }
+    .promo-code {
+      padding: 6px 11px; border-radius: 8px; background: #FEF3C7; border: 1px dashed #D97706;
+      color: #92400E; font-family: ui-monospace, monospace; font-weight: 800; font-size: 11.5px; cursor: pointer;
+    }
 
-    /* PLAZA UNIKORA ADS CAROUSEL (BANNERS, PHOTOS WEBP, SHORT VIDEOS) */
-    .plaza-showcase { margin-bottom: 20px; }
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .sec-title { font-size: 15px; font-weight: 900; color: #fff; letter-spacing: -0.01em; }
-    .sec-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; }
-    .hscroll { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; scrollbar-width: thin; }
+    /* FULL-WIDTH RESPONSIVE AD BANNERS (NO DEAD SPACE!) */
+    .plaza-showcase { margin-bottom: 22px; }
+    .sec-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .sec-title { font-size: 16px; font-weight: 800; color: var(--ink); }
+    .sec-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .uk-spot-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; width: 100%; }
+    .uk-spot-grid.single-spot { grid-template-columns: 1fr; }
     .plaza-card {
-      flex: 0 0 340px; scroll-snap-align: start; border-radius: 20px; overflow: hidden;
-      background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column;
-      transition: transform .15s ease, border-color .15s ease;
+      width: 100%; border-radius: 18px; overflow: hidden;
+      background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow);
+      display: flex; flex-direction: column; transition: border-color .15s ease, transform .12s ease;
     }
-    .plaza-card:hover { transform: translateY(-2px); border-color: rgba(56,189,248,.45); }
-    .plaza-media { position: relative; width: 100%; height: 156px; background: #081020; overflow: hidden; }
+    .plaza-card:hover { border-color: var(--accent2); transform: translateY(-1px); }
+    /* When only 1 ad in a zone: sleek full-width horizontal split banner! */
+    .uk-spot-grid.single-spot .plaza-card { flex-direction: row; align-items: stretch; min-height: 150px; }
+    .uk-spot-grid.single-spot .plaza-media { width: 42%; max-width: 340px; height: auto; min-height: 150px; flex-shrink: 0; }
+    .plaza-media { position: relative; width: 100%; height: 150px; background: #070D19; overflow: hidden; }
     .plaza-media img, .plaza-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .plaza-play-btn {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
-      background: rgba(7,12,23,.38); border: none; color: #fff; font-size: 13px; font-weight: 900; cursor: pointer;
+      background: rgba(7,13,25,.35); border: none; color: #fff; font-size: 13px; font-weight: 800; cursor: pointer;
     }
     .plaza-play-pill {
-      padding: 8px 14px; border-radius: 999px; background: rgba(7,12,23,.85); border: 1.5px solid #fff;
+      padding: 8px 15px; border-radius: 999px; background: rgba(7,13,25,.88); border: 1.5px solid #fff;
       display: inline-flex; align-items: center; gap: 6px;
     }
-    .plaza-body { padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1; }
-    .plaza-kicker { font-size: 9.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; color: #fde68a; }
-    .plaza-title { font-size: 14.5px; font-weight: 900; color: #fff; line-height: 1.25; }
-    .plaza-sub { font-size: 12px; color: var(--muted); line-height: 1.38; }
+    .plaza-body {
+      padding: 15px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; flex: 1;
+    }
+    .plaza-kicker { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--accent2); }
+    .plaza-title { font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+    .plaza-sub { font-size: 13px; color: var(--muted); line-height: 1.45; }
     .plaza-cta {
-      align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: rgba(56,189,248,.16);
-      border: 1px solid rgba(56,189,248,.45); color: #7dd3fc; font-size: 11.5px; font-weight: 800; text-decoration: none;
+      align-self: flex-start; padding: 8px 15px; border-radius: 999px;
+      background: var(--ink); color: var(--bg); font-size: 12px; font-weight: 700; text-decoration: none;
     }
 
-    /* STORIES & PROMOS */
-    .story-card {
-      flex: 0 0 112px; height: 148px; border-radius: 16px; overflow: hidden; position: relative;
-      border: 2px solid #ec4899; background: #0b1326; cursor: pointer; text-align: left; padding: 0;
+    /* GROUPED MENU SECTIONS & COMPACT UBER EATS CARDS */
+    .menu-section { margin-bottom: 26px; scroll-margin-top: 80px; }
+    .menu-sec-hdr {
+      font-size: 20px; font-weight: 800; color: var(--ink); margin-bottom: 12px;
+      display: flex; align-items: baseline; justify-content: space-between;
     }
-    .story-card img { width: 100%; height: 100%; object-fit: cover; }
-    .story-card .st-ov {
-      position: absolute; inset: 0; padding: 8px; display: flex; flex-direction: column; justify-content: space-between;
-      background: linear-gradient(180deg, rgba(7,12,23,.12) 0%, rgba(7,12,23,.88) 100%);
-    }
-    .st-badge { font-size: 9px; font-weight: 900; padding: 2px 7px; border-radius: 999px; background: #ec4899; color: #fff; align-self: flex-start; }
-    .st-title { font-size: 11px; font-weight: 900; color: #fff; line-height: 1.2; }
-    .promo-card {
-      flex: 0 0 auto; min-width: 250px; max-width: 320px; border-radius: 16px; padding: 12px 14px;
-      background: linear-gradient(135deg, rgba(16,185,129,.16), rgba(16,26,48,.96));
-      border: 1px solid rgba(16,185,129,.42); display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    }
-    .promo-code {
-      padding: 6px 10px; border-radius: 10px; background: rgba(245,158,11,.2); border: 1px dashed #fbbf24;
-      color: #fde68a; font-family: ui-monospace, monospace; font-weight: 900; font-size: 11px; cursor: pointer;
-    }
-
-    /* STICKY CATEGORY RAIL */
-    .cats-rail {
-      position: sticky; top: 58px; z-index: 20; background: rgba(7,12,23,.94); backdrop-filter: blur(12px);
-      padding: 10px 0; margin-bottom: 14px; border-bottom: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    }
-    .cats { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; }
-    .cat {
-      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line);
-      background: var(--bg2); color: #cbd5e1; font-weight: 800; font-size: 12.5px;
-      cursor: pointer; white-space: nowrap; transition: all .15s ease;
-    }
-    .cat.act { background: #fff; color: #070C17; border-color: #fff; }
-    .count-badge { font-size: 12px; font-weight: 800; color: var(--muted); white-space: nowrap; }
-
-    /* UBER EATS-STYLE HORIZONTAL PRODUCT CARDS */
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .menu-sec-cnt { font-size: 12px; font-weight: 600; color: var(--muted); }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .card {
-      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px;
-      display: flex; justify-content: space-between; gap: 14px; align-items: stretch;
-      transition: border-color .15s ease, background .15s ease, transform .12s ease; cursor: pointer;
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 13px 14px;
+      display: flex; justify-content: space-between; gap: 12px; align-items: center;
+      box-shadow: var(--shadow); transition: border-color .15s ease, box-shadow .15s ease; cursor: pointer;
     }
-    .card:hover { border-color: rgba(56,189,248,.42); background: var(--card-hover); transform: translateY(-1px); }
-    .card.in-cart { border-color: var(--accent); box-shadow: 0 0 0 1px rgba(16,185,129,.4); }
-    .card-left { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
-    .pcat-tag { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--accent2); }
-    .pname { font-size: 15.5px; font-weight: 800; color: #fff; line-height: 1.25; }
-    .pdesc { font-size: 12.5px; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .pmeta-line { font-size: 11px; color: #6ee7b7; font-weight: 700; }
-    .price-row { display: flex; align-items: baseline; gap: 5px; margin-top: 4px; }
-    .price { font-size: 15.5px; font-weight: 900; color: #fff; font-family: ui-monospace, Consolas, monospace; }
-    .unit { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .card:hover { border-color: var(--muted); box-shadow: var(--shadow-md); }
+    .card.in-cart { border-color: var(--accent); box-shadow: 0 0 0 1.5px var(--accent); }
+    .card-left { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .pname { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.28; }
+    .pdesc { font-size: 12.5px; color: var(--muted); line-height: 1.38; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .pmeta-line { font-size: 11px; color: var(--accent); font-weight: 700; }
+    .price-row { display: flex; align-items: baseline; gap: 4px; margin-top: 4px; }
+    .price { font-size: 15px; font-weight: 800; color: var(--ink); }
+    .unit { font-size: 11px; color: var(--muted); font-weight: 600; }
 
     .card-right {
-      position: relative; width: 108px; height: 108px; border-radius: 14px; flex-shrink: 0;
-      overflow: hidden; background: linear-gradient(145deg, rgba(56,189,248,.12), rgba(16,185,129,.12));
-      border: 1px solid rgba(255,255,255,.07); display: flex; align-items: center; justify-content: center;
+      position: relative; width: 98px; height: 98px; border-radius: 12px; flex-shrink: 0;
+      overflow: hidden; background: var(--bg3); display: flex; align-items: center; justify-content: center;
     }
     .pimg { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .p-placeholder { font-size: 36px; opacity: .9; }
+    .p-placeholder { font-size: 34px; }
     .quick-ctrl {
-      position: absolute; right: 6px; bottom: 6px; z-index: 3;
-      display: inline-flex; align-items: center; gap: 4px;
-      background: #fff; color: #070C17; border-radius: 999px; padding: 3px;
-      box-shadow: 0 6px 16px rgba(0,0,0,.55);
+      position: absolute; right: 5px; bottom: 5px; z-index: 3;
+      display: inline-flex; align-items: center; gap: 3px;
+      background: #FFFFFF; color: #0F172A; border-radius: 999px; padding: 2px;
+      box-shadow: 0 4px 12px rgba(15,23,42,.26); border: 1px solid #E2E8F0;
     }
     .btn-add-circle {
-      width: 32px; height: 32px; border-radius: 999px; border: none; background: #fff; color: #070C17;
-      font-weight: 900; font-size: 19px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      width: 30px; height: 30px; border-radius: 999px; border: none; background: #FFFFFF; color: #0F172A;
+      font-weight: 800; font-size: 18px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
     .btn-q {
-      width: 26px; height: 26px; border-radius: 999px; border: none; background: #e2e8f0; color: #070C17;
-      font-weight: 900; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      width: 26px; height: 26px; border-radius: 999px; border: none; background: #F1F5F9; color: #0F172A;
+      font-weight: 800; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center;
     }
-    .btn-q.plus { background: var(--accent); color: #041911; }
-    .q-num { min-width: 18px; text-align: center; font-size: 12.5px; font-weight: 900; color: #070C17; }
+    .btn-q.plus { background: #070D19; color: #FFFFFF; }
+    .q-num { min-width: 18px; text-align: center; font-size: 12.5px; font-weight: 800; color: #0F172A; }
 
-    /* STICKY RIGHT CART SIDEBAR */
+    /* RIGHT STICKY CART SIDEBAR */
     .cart-aside {
-      position: sticky; top: 74px; border-radius: 22px; padding: 18px;
-      background: var(--card); border: 1px solid var(--line); box-shadow: 0 18px 42px rgba(0,0,0,.42);
+      position: sticky; top: 72px; border-radius: 20px; padding: 18px;
+      background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow-md);
     }
-    .aside-title { font-size: 16px; font-weight: 900; color: #fff; display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+    .aside-title {
+      font-size: 16px; font-weight: 800; color: var(--ink);
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; border-bottom: 1px solid var(--line); margin-bottom: 12px;
+    }
     .aside-items { max-height: 300px; overflow-y: auto; margin-bottom: 12px; }
     .aside-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 9px 0; border-bottom: 1px solid rgba(148,163,184,.10); font-size: 13px;
+      padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 13px;
     }
-    .aside-empty { text-align: center; padding: 28px 10px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .aside-empty { text-align: center; padding: 24px 10px; color: var(--muted); font-size: 13px; line-height: 1.5; }
     .bar-btn {
-      padding: 13px 20px; border-radius: 14px; border: none; width: 100%;
-      background: linear-gradient(135deg, #10b981, #06b6d4); color: #041410;
-      font-weight: 900; font-size: 14px; cursor: pointer; transition: opacity .15s ease;
+      padding: 13px 20px; border-radius: 12px; border: none; width: 100%;
+      background: #070D19; color: #FFFFFF; font-weight: 800; font-size: 14px; cursor: pointer;
     }
+    body.uk-dark .bar-btn { background: #10B981; color: #041911; }
     .bar-btn:disabled { opacity: .55; cursor: not-allowed; }
     .bar-btn-sec {
       padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line);
-      background: var(--bg2); color: #cbd5e1; font-weight: 800; font-size: 12.5px; cursor: pointer;
+      background: var(--bg2); color: var(--ink); font-weight: 700; font-size: 12.5px; cursor: pointer;
     }
 
-    /* HOW UNIKORA WORKS SHOWCASE */
+    /* NATIVE UNIKORA 4-APP ECOSYSTEM SHOWCASE */
     .how-section {
-      margin-top: 28px; padding: 24px; border-radius: 24px;
-      background: linear-gradient(155deg, rgba(16,26,48,.96), rgba(10,17,32,.98));
-      border: 1px solid var(--line);
+      margin-top: 28px; padding: 24px; border-radius: 22px;
+      background: #070D19; color: #F8FAFC; border: 1px solid rgba(56,189,248,.22);
     }
-    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 16px; }
-    .how-step {
-      padding: 16px; border-radius: 18px; background: rgba(7,12,23,.72); border: 1px solid var(--line);
-    }
+    .how-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 16px; }
+    .how-step { padding: 15px; border-radius: 16px; background: rgba(15,27,48,.85); border: 1px solid rgba(148,163,184,.16); }
     .how-num {
-      width: 30px; height: 30px; border-radius: 10px; background: rgba(56,189,248,.16); color: #7dd3fc;
-      font-weight: 900; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 10px;
+      width: 28px; height: 28px; border-radius: 9px; background: rgba(56,189,248,.18); color: #7DD3FC;
+      font-weight: 800; font-size: 13px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 8px;
     }
-    .how-step h4 { font-size: 14.5px; font-weight: 900; color: #fff; margin-bottom: 5px; }
-    .how-step p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .how-step h4 { font-size: 14px; font-weight: 800; color: #FFFFFF; margin-bottom: 4px; }
+    .how-step p { font-size: 12px; color: #94A3B8; line-height: 1.45; }
     .eco-apps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
     .eco-app-card {
-      padding: 14px; border-radius: 18px; background: rgba(7,12,23,.82);
-      border: 1px solid rgba(56,189,248,.22); display: flex; flex-direction: column; gap: 8px;
-      transition: transform .15s ease, border-color .15s ease;
+      padding: 14px; border-radius: 16px; background: rgba(15,27,48,.9);
+      border: 1px solid rgba(56,189,248,.20); display: flex; flex-direction: column; gap: 7px;
     }
-    .eco-app-card:hover { transform: translateY(-2px); border-color: rgba(16,185,129,.55); }
-    .eco-app-ico {
-      width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
-      font-size: 22px; font-weight: 900; color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.45);
-    }
-    .eco-app-card h5 { font-size: 13.5px; font-weight: 900; color: #fff; }
-    .eco-app-card p { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
-    .eco-app-tag { font-size: 10px; font-weight: 800; color: #6ee7b7; text-transform: uppercase; letter-spacing: .04em; }
-    @media (max-width: 900px) { .eco-apps-grid { grid-template-columns: repeat(2, 1fr); } }
-    @media (max-width: 520px) { .eco-apps-grid { grid-template-columns: 1fr; } }
+    .eco-app-png { width: 46px; height: 46px; border-radius: 13px; object-fit: cover; display: block; }
+    .eco-app-tag { font-size: 10px; font-weight: 800; color: #34D399; text-transform: uppercase; letter-spacing: .04em; }
+    .eco-app-card h5 { font-size: 13.5px; font-weight: 800; color: #FFFFFF; }
+    .eco-app-card p { font-size: 11.5px; color: #94A3B8; line-height: 1.4; }
     .how-cta-row {
-      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(148,163,184,.18);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
     }
 
     /* FLOATING MOBILE BAR */
     .bar {
       position: fixed; left: 12px; right: 12px; bottom: 12px; max-width: 960px; margin: 0 auto; z-index: 45;
-      background: rgba(10,17,32,.97); border: 1.5px solid var(--accent); border-radius: 18px;
-      padding: 12px 16px; display: none; justify-content: space-between; align-items: center; gap: 10px;
-      flex-wrap: wrap; box-shadow: 0 20px 44px rgba(0,0,0,.72); backdrop-filter: blur(14px);
+      background: #070D19; color: #FFFFFF; border-radius: 16px; padding: 12px 16px;
+      display: none; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      box-shadow: 0 18px 40px rgba(7,13,25,.42);
     }
 
     /* MODALS */
     .modal-bg {
-      position: fixed; inset: 0; z-index: 90; background: rgba(3,7,15,.84); backdrop-filter: blur(8px);
+      position: fixed; inset: 0; z-index: 90; background: rgba(7,13,25,.68); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 14px; overflow-y: auto;
     }
     .modal-bg.open { display: flex; }
     .modal {
-      width: 100%; max-width: 520px; background: #0C1528; border: 1px solid rgba(56,189,248,.38);
-      border-radius: 22px; padding: 20px; box-shadow: 0 24px 60px rgba(0,0,0,.72); max-height: 92vh; overflow-y: auto;
+      width: 100%; max-width: 520px; background: var(--card); color: var(--ink);
+      border: 1px solid var(--line); border-radius: 22px; padding: 20px;
+      box-shadow: var(--shadow-md); max-height: 92vh; overflow-y: auto;
     }
     .modal-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px; }
-    .modal-close { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: #fff; font-weight: 900; cursor: pointer; }
+    .modal-close { width: 32px; height: 32px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink); font-weight: 800; cursor: pointer; }
     .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-    .seg-btn { padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: #cbd5e1; font-weight: 800; font-size: 12.5px; cursor: pointer; }
-    .seg-btn.act { background: rgba(16,185,129,.20); border-color: #10b981; color: #6ee7b7; }
-    .fld { width: 100%; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: #fff; font-size: 13px; margin-bottom: 8px; outline: none; }
+    .seg-btn { padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink2); font-weight: 700; font-size: 12.5px; cursor: pointer; }
+    .seg-btn.act { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .fld { width: 100%; background: var(--bg2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; color: var(--ink); font-size: 13px; margin-bottom: 8px; outline: none; }
     .fld:focus { border-color: var(--accent2); }
     .fld-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
     .fld-row .fld { margin-bottom: 0; }
     .tips-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
-    .tip-btn { padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: #cbd5e1; font-weight: 800; font-size: 12px; cursor: pointer; }
-    .tip-btn.act { background: rgba(245,158,11,.22); border-color: #f59e0b; color: #fde68a; }
-    .sum-box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 10px 0; font-size: 12.5px; }
-    .sum-row { display: flex; justify-content: space-between; margin: 4px 0; color: #cbd5e1; }
-    .sum-row.tot { font-size: 16px; font-weight: 900; color: #34d399; border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+    .tip-btn { padding: 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg2); color: var(--ink2); font-weight: 700; font-size: 12px; cursor: pointer; }
+    .tip-btn.act { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .sum-box { background: var(--bg2); border: 1px solid var(--line); border-radius: 14px; padding: 12px; margin: 10px 0; font-size: 12.5px; }
+    .sum-row { display: flex; justify-content: space-between; margin: 4px 0; color: var(--ink2); }
+    .sum-row.tot { font-size: 15.5px; font-weight: 800; color: var(--ink); border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
     .toast {
       position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 120;
-      padding: 10px 18px; border-radius: 999px; background: #0f172a; border: 1px solid #10b981;
-      color: #6ee7b7; font-size: 12.5px; font-weight: 800; display: none; box-shadow: 0 12px 30px rgba(0,0,0,.6);
+      padding: 10px 18px; border-radius: 999px; background: #070D19; color: #FFFFFF;
+      font-size: 12.5px; font-weight: 700; display: none; box-shadow: 0 12px 30px rgba(0,0,0,.35);
     }
     .loader { text-align: center; padding: 76px 16px; color: var(--muted); font-size: 14.5px; }
 
-    body:not(.uk-dark) .ue-header { background: rgba(255,255,255,0.96); box-shadow: 0 1px 0 #E2E8F0; }
-    body:not(.uk-dark) .ue-brand { color: #070D19; }
-    body:not(.uk-dark) .ue-mode-btn.act { background: #070D19; color: #FFFFFF; }
-    body:not(.uk-dark) .search { background: #F1F5F9; border-color: #E2E8F0; color: #0F172A; }
-    body:not(.uk-dark) .search:focus { background: #FFFFFF; border-color: #070D19; }
-    body:not(.uk-dark) .tbtn { background: #F8FAFC; border-color: #E2E8F0; color: #0F172A; }
-    body:not(.uk-dark) .tbtn.pri { background: #070D19; border-color: #070D19; color: #FFFFFF; }
-    body:not(.uk-dark) .ue-hero { background: #FFFFFF; }
-    body:not(.uk-dark) .hero-cover::after { background: linear-gradient(180deg, rgba(7,13,25,0.05) 0%, rgba(7,13,25,0.58) 100%); }
-    body:not(.uk-dark) h1, body:not(.uk-dark) .sec-title, body:not(.uk-dark) .pname, body:not(.uk-dark) .price, body:not(.uk-dark) .aside-title, body:not(.uk-dark) .plaza-title { color: #0F172A; }
-    body:not(.uk-dark) .cats-rail { background: rgba(255,255,255,0.96); }
-    body:not(.uk-dark) .cat { background: #F1F5F9; color: #334155; border-color: transparent; }
-    body:not(.uk-dark) .cat.act { background: #070D19; color: #FFFFFF; }
-    body:not(.uk-dark) .card { background: #FFFFFF; border-color: #E2E8F0; box-shadow: var(--shadow-card); }
-    body:not(.uk-dark) .card:hover { border-color: #94A3B8; background: #FFFFFF; }
-    body:not(.uk-dark) .card-right { background: #F1F5F9; border-color: #E2E8F0; }
-    body:not(.uk-dark) .cart-aside { background: #FFFFFF; border-color: #E2E8F0; box-shadow: 0 12px 32px rgba(15,23,42,0.08); }
-    body:not(.uk-dark) .hbadge { background: #F1F5F9; border-color: #E2E8F0; color: #334155; }
-    body:not(.uk-dark) .hbadge.gold { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
-    body:not(.uk-dark) .plaza-card { background: #FFFFFF; border-color: #E2E8F0; box-shadow: var(--shadow-card); }
-    body:not(.uk-dark) .plaza-kicker { color: #0284C7; }
-    body:not(.uk-dark) .plaza-cta { background: #070D19; border-color: #070D19; color: #FFFFFF; }
-    body:not(.uk-dark) .promo-ribbon { background: linear-gradient(90deg, #070D19, #0F2342, #070D19); border-bottom-color: rgba(56,189,248,0.35); }
-    body:not(.uk-dark) .how-section { background: #070D19; color: #F8FAFC; }
-    body:not(.uk-dark) .how-section h3, body:not(.uk-dark) .how-section h4, body:not(.uk-dark) .how-section h5 { color: #FFFFFF; }
-    body:not(.uk-dark) .how-section .hbadge.gold { background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.5); color: #FDE68A; }
-    body:not(.uk-dark) .modal { background: #FFFFFF; color: #0F172A; border-color: #CBD5E1; }
-    body:not(.uk-dark) .modal-close { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
-    body:not(.uk-dark) .fld { background: #F8FAFC; color: #0F172A; border-color: #CBD5E1; }
-    body:not(.uk-dark) .seg-btn, body:not(.uk-dark) .tip-btn { background: #F8FAFC; color: #334155; border-color: #CBD5E1; }
-    body:not(.uk-dark) .sum-box { background: #F8FAFC; border-color: #E2E8F0; }
-    body:not(.uk-dark) .sum-row { color: #334155; }
-    .uk-spot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; width: 100%; }
-    .uk-spot-grid .plaza-card { width: 100%; flex: none; min-height: 112px; }
-    .ue-brand-img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; display: block; box-shadow: 0 3px 10px rgba(7,13,25,0.22); }
-    .eco-app-png { width: 48px; height: 48px; border-radius: 14px; object-fit: cover; display: block; box-shadow: 0 8px 20px rgba(0,0,0,0.42); }
-
-    @media (min-width: 1025px) { .bar { display: none !important; } }
-    @media (max-width: 1024px) {
-      .main-shell { grid-template-columns: 1fr; padding: 0 14px; }
-      .cart-aside { display: none; }
-      .ue-header-in, .hero-inner { padding-left: 14px; padding-right: 14px; }
-      .how-grid { grid-template-columns: 1fr; }
+    @media (min-width: 1121px) { .bar { display: none !important; } }
+    @media (max-width: 1120px) {
+      .main-shell { grid-template-columns: 1fr; padding: 0 16px; }
+      .cat-sidebar, .cart-aside { display: none; }
+      .cats-mobile-rail { display: block; }
+      .ue-header-in, .hero-inner { padding-left: 16px; padding-right: 16px; }
+      .how-grid, .eco-apps-grid { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 700px) {
-      .grid { grid-template-columns: 1fr; }
-      .hero-cover { height: 150px; }
+    @media (max-width: 720px) {
+      .grid, .uk-spot-grid { grid-template-columns: 1fr; }
+      .uk-spot-grid.single-spot .plaza-card { flex-direction: column; }
+      .uk-spot-grid.single-spot .plaza-media { width: 100%; max-width: none; height: 150px; }
+      .hero-cover { height: 155px; }
       h1 { font-size: 22px; }
-      .logo { width: 70px; height: 70px; font-size: 30px; }
+      .logo { width: 68px; height: 68px; font-size: 28px; }
       .trk-steps { grid-template-columns: repeat(2, 1fr); }
-      .plaza-card { flex: 0 0 290px; }
+      .how-grid, .eco-apps-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -441,21 +428,21 @@
   <!-- BARRA FLOTANTE MOVIL -->
   <div class="bar" id="bar">
     <div>
-      <div id="barCount" style="font-size:11px;color:#94a3b8;font-weight:800;">0 seleccionados</div>
-      <div id="barTotal" style="font-size:19px;font-weight:900;color:#34d399;font-family:ui-monospace,monospace;">$0.00 MXN</div>
+      <div id="barCount" style="font-size:11px;color:#94A3B8;font-weight:700;">0 seleccionados</div>
+      <div id="barTotal" style="font-size:18px;font-weight:800;color:#34D399;">$0.00 MXN</div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <label id="foodCutleryWrap" style="font-size:11px;color:#cbd5e1;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input id="chkCutlery" type="checkbox" checked /> 🍴 Cubiertos</label>
-      <input id="inpAllergy" type="text" maxlength="140" placeholder="⚠️ Alergias" style="background:#0f172a;border:1px solid rgba(248,113,113,.5);border-radius:10px;padding:6px 9px;color:#fecaca;font-size:11px;width:120px;" />
-      <button id="btnOrder" class="bar-btn" style="width:auto;padding:10px 18px;" type="button">🚀 Finalizar</button>
+      <label id="foodCutleryWrap" style="font-size:11px;color:#E2E8F0;display:inline-flex;align-items:center;gap:4px;cursor:pointer;"><input id="chkCutlery" type="checkbox" checked /> 🍴 Cubiertos</label>
+      <input id="inpAllergy" type="text" maxlength="140" placeholder="⚠️ Alergias" style="background:#13203B;border:1px solid rgba(248,113,113,.5);border-radius:10px;padding:6px 9px;color:#FECACA;font-size:11px;width:115px;" />
+      <button id="btnOrder" class="bar-btn" style="width:auto;padding:10px 18px;background:#10B981;color:#041911;" type="button">🚀 Finalizar</button>
     </div>
   </div>
 
-  <!-- MODAL CHECKOUT COMPLETO (50/50 GIROS) -->
+  <!-- MODAL CHECKOUT -->
   <div id="checkoutModal" class="modal-bg">
     <div class="modal">
       <div class="modal-head">
-        <h3 id="ckTitle" style="font-size:16px;font-weight:900;color:#6ee7b7;">🚀 Confirmar Pedido Directo</h3>
+        <h3 id="ckTitle" style="font-size:16px;font-weight:800;">🚀 Confirmar Pedido Directo</h3>
         <button id="ckClose" class="modal-close" type="button">✕</button>
       </div>
       <div id="ckModeSeg" class="seg">
@@ -470,7 +457,7 @@
         <input id="ckAddr" class="fld" type="text" maxlength="200" placeholder="Dirección exacta y referencias *" />
         <button id="btnGpsLoc" type="button" class="tbtn pri" style="padding:10px 12px;">📍 GPS</button>
       </div>
-      <div id="ckGpsInfo" style="font-size:11.5px;color:#7dd3fc;margin:-4px 0 8px;display:none;"></div>
+      <div id="ckGpsInfo" style="font-size:11.5px;color:var(--accent2);margin:-4px 0 8px;display:none;"></div>
       <input id="ckAppt" class="fld" type="text" maxlength="100" placeholder="📅 Día, hora y especialista preferido (ej. Hoy 4:00 PM)" style="display:none;" />
       <input id="ckMobRoute" class="fld" type="text" maxlength="140" placeholder="🚐 Origen → Destino / Asientos o detalle del mandado" style="display:none;" />
       <div class="fld-row">
@@ -484,7 +471,7 @@
         <option value="TARJETA_ONLINE">🌐 Pago con Tarjeta en Línea</option>
       </select>
       <div id="ckTipsWrap" style="margin-bottom:8px;">
-        <div style="font-size:11.5px;color:#94a3b8;font-weight:800;margin-bottom:5px;">💛 Propina voluntaria (100% para el equipo):</div>
+        <div style="font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:5px;">💛 Propina voluntaria (100% para el equipo):</div>
         <div class="tips-row">
           <button type="button" class="tip-btn act" data-tip="0">$0</button>
           <button type="button" class="tip-btn" data-tip="10">$10</button>
@@ -492,7 +479,7 @@
           <button type="button" class="tip-btn" data-tip="30">$30</button>
         </div>
       </div>
-      <input id="ckNote" class="fld" type="text" maxlength="180" placeholder="Notas adicionales (ej. sin cebolla, talla, placas, receta...)" />
+      <input id="ckNote" class="fld" type="text" maxlength="180" placeholder="Notas adicionales (ej. sin cebolla, talla, placas...)" />
       <div id="ckSummary" class="sum-box"></div>
       <button id="ckSubmitDirect" class="bar-btn" type="button">🚀 Enviar Pedido Directo a Caja (Tiempo Real)</button>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
@@ -507,18 +494,18 @@
   <div id="qrModal" class="modal-bg">
     <div class="modal" style="text-align:center;">
       <div class="modal-head">
-        <h3 style="font-size:15px;font-weight:900;color:#7dd3fc;">📱 Código QR Oficial</h3>
+        <h3 style="font-size:15px;font-weight:800;">📱 Código QR Oficial</h3>
         <button id="qrClose" class="modal-close" type="button">✕</button>
       </div>
-      <p id="qrStoreName" style="font-size:14px;font-weight:900;color:#fff;margin-bottom:10px;"></p>
-      <div style="background:#fff;padding:14px;border-radius:18px;display:inline-block;margin-bottom:12px;">
-        <img id="qrImg" alt="Código QR Tienda" style="width:210px;height:210px;display:block;" />
+      <p id="qrStoreName" style="font-size:14px;font-weight:800;margin-bottom:10px;"></p>
+      <div style="background:#fff;padding:12px;border-radius:16px;border:1px solid #E2E8F0;display:inline-block;margin-bottom:12px;">
+        <img id="qrImg" alt="Código QR Tienda" style="width:200px;height:200px;display:block;" />
       </div>
-      <div id="qrUrlText" style="font-size:11px;color:#94a3b8;font-family:monospace;word-break:break-all;margin-bottom:12px;"></div>
+      <div id="qrUrlText" style="font-size:11px;color:var(--muted);font-family:monospace;word-break:break-all;margin-bottom:12px;"></div>
       <button id="qrCopyBtn" class="bar-btn" type="button">🔗 Copiar Enlace Permanente QR</button>
     </div>
   </div>
-  <div id="storyModal" class="modal-bg"><div class="modal" id="storyContent" style="padding:14px;"></div></div>
+  <div id="storyModal" class="modal-bg"><div class="modal" id="storyContent" style="padding:16px;"></div></div>
 
   <script>
     (async function () {
@@ -574,7 +561,7 @@
           }).catch(() => {});
         } catch {}
       };
-      const trackAdMetric = (adId, kind = 'IMPRESSION') => {
+      const trackSpotEvent = (adId, kind = 'IMPRESSION') => {
         try {
           if (!adId) return;
           fetch(`${SB_BASE}/functions/v1/plaza-qr?spot_ev=1`, {
@@ -589,60 +576,60 @@
       const MOB_CODES = new Set(['raites_foraneos','taxis_traslados','mandados_diligencias']);
       const HEAVY_CODES = new Set(['materiales_construccion','muebleria','agropecuaria','eventos_fiestas']);
       const GIRO_META = {
-        dogos_flagship: ['🌭','Gastronomía & Dogos','#f97316','#fbbf24'],
-        restaurante: ['🍽️','Restaurante','#ef4444','#f59e0b'],
-        pizzeria: ['🍕','Pizzería & Horno','#f97316','#ef4444'],
-        cafeteria: ['☕','Cafetería & Barra','#f59e0b','#fbbf24'],
-        panaderia: ['🥐','Panadería & Repostería','#f59e0b','#fb923c'],
-        mariscos: ['🦐','Mariscos & Barra Fría','#06b6d4','#38bdf8'],
-        cocina_casera: ['🍲','Cocina Casera','#10b981','#f59e0b'],
-        reposteria_casera: ['🎂','Repostería Artesanal','#ec4899','#f472b6'],
-        polleria: ['🍗','Pollería & Asador','#f59e0b','#ef4444'],
-        tortilleria: ['🫓','Tortillería','#22c55e','#f59e0b'],
-        dulceria: ['🍬','Dulcería & Piñatas','#a855f7','#ec4899'],
-        licoreria: ['🍺','Licorería (+18)','#ef4444','#f59e0b'],
-        abarrotes: ['🛒','Tienda & Abarrotes','#38bdf8','#10b981'],
-        carniceria: ['🥩','Carnicería & Cortes','#dc2626','#f97316'],
-        fruteria: ['🥑','Frutería & Verdurería','#22c55e','#10b981'],
-        farmacia: ['💊','Farmacia & Salud','#10b981','#38bdf8'],
-        ferreteria: ['🔨','Ferretería','#f59e0b','#ea580c'],
-        materiales_construccion: ['🧱','Materiales de Construcción','#f97316','#f59e0b'],
-        boutique: ['👗','Boutique & Moda','#ec4899','#a855f7'],
-        papeleria: ['📒','Papelería & Copiado','#38bdf8','#6366f1'],
-        floreria: ['💐','Florería & Regalos','#ec4899','#10b981'],
-        purificadora: ['💧','Purificadora de Agua','#06b6d4','#38bdf8'],
-        muebleria: ['🛋️','Mueblería & Hogar','#eab308','#f59e0b'],
-        refaccionaria: ['⚙️','Refaccionaria Automotriz','#ea580c','#f59e0b'],
-        agropecuaria: ['🌾','Agropecuaria & Rancho','#22c55e','#10b981'],
-        limpieza: ['🧴','Productos de Limpieza','#14b8a6','#38bdf8'],
-        merceria: ['🧵','Mercería & Manualidades','#f43f5e','#ec4899'],
-        artesanias: ['🏺','Artesanías Locales','#fb7185','#f59e0b'],
-        barberia: ['💈','Barbería & Grooming','#f59e0b','#38bdf8'],
-        salon_belleza: ['💇‍♀️','Salón de Belleza','#ec4899','#d946ef'],
-        unas_acrilicas: ['💅','Estudio de Uñas','#f472b6','#ec4899'],
-        pestanas_cejas: ['👁️','Pestañas & Cejas','#c084fc','#ec4899'],
-        spa_masajes: ['🧖‍♀️','Spa & Bienestar','#14b8a6','#10b981'],
-        maquillaje_peinado: ['💄','Maquillaje & Peinado','#a855f7','#ec4899'],
-        gimnasio_suplementos: ['💪','Gimnasio & Suplementos','#22c55e','#10b981'],
-        herbolaria: ['🌿','Herbolaria Natural','#10b981','#22c55e'],
-        esoterismo: ['🔮','Esoterismo & Consultas','#8b5cf6','#a855f7'],
-        taller: ['🔧','Taller Mecánico','#f59e0b','#38bdf8'],
-        lavanderia: ['🧺','Lavandería & Tintorería','#06b6d4','#38bdf8'],
-        veterinaria: ['🐾','Veterinaria & Estética','#10b981','#38bdf8'],
-        optica: ['👓','Óptica & Laboratorio','#38bdf8','#6366f1'],
-        electronica: ['💻','Electrónica & Reparación','#6366f1','#38bdf8'],
-        celulares_moviles: ['📱','Celulares & Accesorios','#a855f7','#38bdf8'],
-        isp_internet: ['📡','Internet & Fibra Óptica','#06b6d4','#38bdf8'],
-        imprenta: ['🖨️','Imprenta & Publicidad','#ec4899','#38bdf8'],
-        eventos_fiestas: ['🎉','Eventos & Mobiliario','#f59e0b','#ec4899'],
-        venta_autos: ['🚗','Lote de Autos Seminuevos','#06b6d4','#38bdf8'],
-        raites_foraneos: ['🚐','Raites & Viajes Foráneos','#38bdf8','#10b981'],
-        taxis_traslados: ['🚕','Sitio de Taxis & Traslados','#f59e0b','#eab308'],
-        mandados_diligencias: ['🏃','Mandados & Diligencias','#10b981','#38bdf8']
+        dogos_flagship: ['🌭','Gastronomía & Dogos','#EA580C','#F59E0B'],
+        restaurante: ['🍽️','Restaurante','#DC2626','#F59E0B'],
+        pizzeria: ['🍕','Pizzería & Horno','#EA580C','#DC2626'],
+        cafeteria: ['☕','Cafetería & Barra','#D97706','#F59E0B'],
+        panaderia: ['🥐','Panadería & Repostería','#D97706','#FB923C'],
+        mariscos: ['🦐','Mariscos & Barra Fría','#0284C7','#06B6D4'],
+        cocina_casera: ['🍲','Cocina Casera','#059669','#F59E0B'],
+        reposteria_casera: ['🎂','Repostería Artesanal','#DB2777','#EC4899'],
+        polleria: ['🍗','Pollería & Asador','#D97706','#DC2626'],
+        tortilleria: ['🫓','Tortillería','#16A34A','#F59E0B'],
+        dulceria: ['🍬','Dulcería & Piñatas','#9333EA','#EC4899'],
+        licoreria: ['🍺','Licorería (+18)','#DC2626','#F59E0B'],
+        abarrotes: ['🛒','Tienda & Abarrotes','#0284C7','#059669'],
+        carniceria: ['🥩','Carnicería & Cortes','#DC2626','#EA580C'],
+        fruteria: ['🥑','Frutería & Verdurería','#16A34A','#059669'],
+        farmacia: ['💊','Farmacia & Salud','#059669','#0284C7'],
+        ferreteria: ['🔨','Ferretería','#D97706','#EA580C'],
+        materiales_construccion: ['🧱','Materiales de Construcción','#EA580C','#D97706'],
+        boutique: ['👗','Boutique & Moda','#DB2777','#9333EA'],
+        papeleria: ['📒','Papelería & Copiado','#0284C7','#4F46E5'],
+        floreria: ['💐','Florería & Regalos','#DB2777','#059669'],
+        purificadora: ['💧','Purificadora de Agua','#0891B2','#0284C7'],
+        muebleria: ['🛋️','Mueblería & Hogar','#CA8A04','#D97706'],
+        refaccionaria: ['⚙️','Refaccionaria Automotriz','#EA580C','#D97706'],
+        agropecuaria: ['🌾','Agropecuaria & Rancho','#16A34A','#059669'],
+        limpieza: ['🧴','Productos de Limpieza','#0D9488','#0284C7'],
+        merceria: ['🧵','Mercería & Manualidades','#E11D48','#DB2777'],
+        artesanias: ['🏺','Artesanías Locales','#E11D48','#D97706'],
+        barberia: ['💈','Barbería & Grooming','#D97706','#0284C7'],
+        salon_belleza: ['💇‍♀️','Salón de Belleza','#DB2777','#C026D3'],
+        unas_acrilicas: ['💅','Estudio de Uñas','#DB2777','#EC4899'],
+        pestanas_cejas: ['👁️','Pestañas & Cejas','#9333EA','#DB2777'],
+        spa_masajes: ['🧖‍♀️','Spa & Bienestar','#0D9488','#059669'],
+        maquillaje_peinado: ['💄','Maquillaje & Peinado','#9333EA','#DB2777'],
+        gimnasio_suplementos: ['💪','Gimnasio & Suplementos','#16A34A','#059669'],
+        herbolaria: ['🌿','Herbolaria Natural','#059669','#16A34A'],
+        esoterismo: ['🔮','Esoterismo & Consultas','#7C3AED','#9333EA'],
+        taller: ['🔧','Taller Mecánico','#D97706','#0284C7'],
+        lavanderia: ['🧺','Lavandería & Tintorería','#0891B2','#0284C7'],
+        veterinaria: ['🐾','Veterinaria & Estética','#059669','#0284C7'],
+        optica: ['👓','Óptica & Laboratorio','#0284C7','#4F46E5'],
+        electronica: ['💻','Electrónica & Reparación','#4F46E5','#0284C7'],
+        celulares_moviles: ['📱','Celulares & Accesorios','#9333EA','#0284C7'],
+        isp_internet: ['📡','Internet & Fibra Óptica','#0891B2','#0284C7'],
+        imprenta: ['🖨️','Imprenta & Publicidad','#DB2777','#0284C7'],
+        eventos_fiestas: ['🎉','Eventos & Mobiliario','#D97706','#DB2777'],
+        venta_autos: ['🚗','Lote de Autos Seminuevos','#0891B2','#0284C7'],
+        raites_foraneos: ['🚐','Raites & Viajes Foráneos','#0284C7','#059669'],
+        taxis_traslados: ['🚕','Sitio de Taxis & Traslados','#D97706','#CA8A04'],
+        mandados_diligencias: ['🏃','Mandados & Diligencias','#059669','#0284C7']
       };
 
       if (!storeCode) {
-        root.innerHTML = '<div class="loader"><h2 style="color:#fff;margin-bottom:8px;">🏪 Tienda Web Oficial UNIKORA</h2><p>Agrega el código del negocio al enlace (ejemplo: <code style="color:#7dd3fc;">?store=DOGOS-MAIN</code>).</p></div>';
+        root.innerHTML = '<div class="loader"><h2 style="margin-bottom:8px;">🏪 Tienda Web Oficial UNIKORA</h2><p>Agrega el código del negocio al enlace (ejemplo: <code>?store=DOGOS-MAIN</code>).</p></div>';
         return;
       }
 
@@ -653,20 +640,18 @@
           const diagCode = esc(data?.code || `HTTP_${resp.status}`);
           const diagReason = esc(data?.reason || data?.error || 'Verifica el código con el comercio o entra a Plaza UNIKORA.');
           const diagVer = esc(data?.bridgeVersion || 'legacy');
-          root.innerHTML = `<div class="loader"><h2 style="color:#fca5a5;margin-bottom:8px;">Tienda "${esc(storeCode)}" no disponible temporalmente</h2><p style="margin-bottom:10px;">${diagReason}</p><div style="display:inline-block;margin-bottom:14px;padding:4px 10px;border-radius:999px;background:rgba(15,27,48,.9);border:1px solid rgba(148,163,184,.28);font-family:monospace;font-size:11px;color:#94a3b8;">Diagnóstico: ${diagCode} · HTTP ${resp.status} · Puente ${diagVer}</div><div><button type="button" class="bar-btn" style="width:auto;padding:11px 22px;" onclick="location.reload()">🔄 Reintentar</button></div></div>`;
+          root.innerHTML = `<div class="loader"><h2 style="color:#DC2626;margin-bottom:8px;">Tienda "${esc(storeCode)}" no disponible temporalmente</h2><p style="margin-bottom:10px;">${diagReason}</p><div style="display:inline-block;margin-bottom:14px;padding:4px 10px;border-radius:999px;background:var(--bg3);font-family:monospace;font-size:11px;color:var(--muted);">Diagnóstico: ${diagCode} · HTTP ${resp.status} · Puente ${diagVer}</div><div><button type="button" class="bar-btn" style="width:auto;padding:11px 22px;" onclick="location.reload()">🔄 Reintentar</button></div></div>`;
           return;
         }
 
         const biz = data.business;
         const indCode = String(biz.industry_profile || 'restaurante').toLowerCase();
-        const gm = GIRO_META[indCode] || ['🏪', 'Comercio Local', '#10B981', '#38BDF8'];
+        const gm = GIRO_META[indCode] || ['🏪', 'Comercio Local', '#059669', '#0284C7'];
         const isFood = FOOD_CODES.has(indCode);
         const isAppt = APPT_CODES.has(indCode);
         const isMob = MOB_CODES.has(indCode);
         const isHeavy = HEAVY_CODES.has(indCode) || String(biz.cargo_class || '').toUpperCase() === 'HEAVY_CARGO';
 
-        document.documentElement.style.setProperty('--accent', gm[2]);
-        document.documentElement.style.setProperty('--accent2', gm[3]);
         if (!isFood) {
           const cw = document.getElementById('foodCutleryWrap'); if (cw) cw.style.display = 'none';
           const ai = document.getElementById('inpAllergy'); if (ai) ai.style.display = 'none';
@@ -703,7 +688,10 @@
         let tipAmount = 0;
         let userGps = null;
         let dynamicFee = baseFee;
-        const cats = ['TODOS', ...Array.from(new Set(items.map((i) => i.category || (isAppt ? 'Servicios' : 'Catálogo'))))];
+        const defCat = isAppt ? 'Servicios' : 'Catálogo';
+        const catCounts = {};
+        items.forEach((i) => { const c = i.category || defCat; catCounts[c] = (catCounts[c] || 0) + 1; });
+        const cats = ['TODOS', ...Object.keys(catCounts)];
         const ctaVerb = isAppt ? '📅 Agendar Cita' : isMob ? '🚐 Solicitar Servicio' : '🚀 Finalizar Pedido';
         document.getElementById('btnOrder').textContent = ctaVerb;
 
@@ -733,7 +721,7 @@
               <div class="ue-hdr-actions">
                 <button id="btnSchedule" type="button" class="tbtn">🕒 Horarios</button>
                 <button id="btnShowQr" type="button" class="tbtn">📱 QR</button>
-                <button id="btnThemeMode" type="button" class="tbtn" title="Cambiar tema claro u oscuro">🌙</button>
+                <button id="btnThemeMode" type="button" class="tbtn" title="Cambiar modo claro u oscuro">🌙</button>
                 <button id="btnShareLink" type="button" class="tbtn">🔗</button>
                 <a href="${esc(installUrl)}" target="_blank" rel="noopener" class="tbtn pri">📲 App Plaza</a>
               </div>
@@ -754,9 +742,9 @@
                   <h1>${esc(biz.business_name || storeCode)}</h1>
                   <div class="hero-sub">
                     <span class="status-dot ${biz.is_open !== false ? 'open' : 'closed'}">● ${biz.is_open !== false ? 'Abierto ahora' : 'Cerrado'}</span>
-                    ${!isAppt && !isMob ? `<span class="dot-sep">•</span><span>⏱️ ${prepMin} min</span><span class="dot-sep">•</span><span>${isHeavy ? '🚚 Flete desde' : '🛵 Envío'} ${fmt(baseFee)}</span>` : ''}
-                    ${ratingNum > 0 && ratingCnt > 0 ? `<span class="dot-sep">•</span><span>⭐ ${ratingNum.toFixed(1)} (${ratingCnt})</span>` : ''}
-                    ${biz.public_address ? `<span class="dot-sep">•</span><span>📍 ${esc(biz.public_address)}</span>` : ''}
+                    ${!isAppt && !isMob ? `<span>•</span><span>⏱️ ${prepMin} min</span><span>•</span><span>${isHeavy ? '🚚 Flete desde' : '🛵 Envío'} ${fmt(baseFee)}</span>` : ''}
+                    ${ratingNum > 0 && ratingCnt > 0 ? `<span>•</span><span>⭐ ${ratingNum.toFixed(1)} (${ratingCnt})</span>` : ''}
+                    ${biz.public_address ? `<span>•</span><span>📍 ${esc(biz.public_address)}</span>` : ''}
                   </div>
                 </div>
               </div>
@@ -773,82 +761,75 @@
 
             <div id="liveTracker" class="tracker-banner full-span"></div>
 
+            <!-- COLUMNA 1: INDICE DE CATEGORIAS (ESTILO UBER EATS) -->
+            <aside class="cat-sidebar">
+              <div class="cat-sb-title">Menú · ${items.length} disp.</div>
+              <div id="catSidebarList" class="cat-sb-list"></div>
+            </aside>
+
+            <!-- COLUMNA 2: PUBLICIDAD FULL-WIDTH + HISTORIAS COMPACTAS + MENU AGRUPADO -->
             <div class="catalog-col">
-              ${heroAds.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">✨ Destacados de Plaza UNIKORA</span><span class="sec-sub">Ecosistema local 0% comisión</span></div><div id="plazaAdsRow" class="uk-spot-grid"></div></section>` : ''}
-              ${stories.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">📸 Historias 24h</span><span class="sec-sub">${stories.length} activa(s)</span></div><div id="storiesRow" class="hscroll"></div></section>` : ''}
-              ${promos.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">🏷️ Promociones de ${esc(biz.business_name)}</span><span class="sec-sub">Toca un cupón para aplicarlo</span></div><div id="promosRow" class="hscroll"></div></section>` : ''}
+              <div class="cats-mobile-rail"><div id="cats" class="cats"></div></div>
 
-              <div class="cats-rail">
-                <div id="cats" class="cats"></div>
-                <span id="itemCount" class="count-badge">${items.length} disp.</span>
-              </div>
+              ${heroAds.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">✨ Destacados de Plaza UNIKORA</span><span class="sec-sub">Ecosistema local 0% comisión</span></div><div id="plazaAdsRow" class="uk-spot-grid ${heroAds.length === 1 ? 'single-spot' : ''}"></div></section>` : ''}
 
-              <div id="grid" class="grid"></div>
+              ${(stories.length > 0 || promos.length > 0) ? `<div id="compactStrip" class="compact-strip"></div>` : ''}
 
-              <!-- SECCION VISUAL: COMO FUNCIONA PLAZA UNIKORA -->
+              <div id="grid"></div>
+
+              <!-- BLOQUE NATIVO UNIKORA CON ICONOS PNG OFICIALES -->
               <section class="how-section">
                 <div class="sec-head">
                   <div>
-                    <div style="font-size:11px;font-weight:900;color:#7dd3fc;text-transform:uppercase;letter-spacing:.06em;">ECOSISTEMA LOCAL SIN COMISIONES</div>
-                    <h3 style="font-size:20px;font-weight:900;color:#fff;margin-top:3px;">¿Cómo funciona UNIKORA?</h3>
+                    <div style="font-size:11px;font-weight:800;color:#7DD3FC;text-transform:uppercase;letter-spacing:.06em;">ECOSISTEMA COMERCIAL LOCAL</div>
+                    <h3 style="font-size:20px;font-weight:800;color:#FFFFFF;margin-top:3px;">¿Cómo funciona UNIKORA?</h3>
                   </div>
-                  <span class="hbadge gold">50 Giros • 0% Comisión</span>
+                  <span class="hbadge" style="background:rgba(245,158,11,.2);color:#FDE68A;">50 Giros • 0% Comisión</span>
                 </div>
                 <div id="howVideoSlot"></div>
                 <div class="how-grid">
-                  <div class="how-step">
-                    <span class="how-num">1</span>
-                    <h4>Pide al instante sin instalar nada</h4>
-                    <p>Escanea el código QR o abre el enlace de cualquier negocio local desde tu navegador y arma tu pedido o cita en segundos.</p>
-                  </div>
-                  <div class="how-step">
-                    <span class="how-num">2</span>
-                    <h4>Directo a Caja con 0% comisión</h4>
-                    <p>Tu pedido llega directo a la caja del negocio a precio real de mostrador. Pagas directo al comercio o repartidor sin intermediarios.</p>
-                  </div>
-                  <div class="how-step">
-                    <span class="how-num">3</span>
-                    <h4>Seguimiento en vivo paso a paso</h4>
-                    <p>Sigue el estado desde preparación hasta entrega con PIN de seguridad, o instala Plaza UNIKORA para mapa GPS 3D y carrito multi-tienda.</p>
-                  </div>
+                  <div class="how-step"><span class="how-num">1</span><h4>Pide sin instalar nada</h4><p>Escanea el QR o abre el enlace desde tu navegador y arma tu pedido o cita al instante.</p></div>
+                  <div class="how-step"><span class="how-num">2</span><h4>Directo a Caja · 0% comisión</h4><p>Tu pedido entra directo a caja a precio real de mostrador, sin comisiones infladas.</p></div>
+                  <div class="how-step"><span class="how-num">3</span><h4>Seguimiento paso a paso</h4><p>Ve el avance en vivo con PIN de seguridad o descarga Plaza UNIKORA para mapa GPS 3D.</p></div>
                 </div>
                 <div class="eco-apps-grid">
                   <div class="eco-app-card">
                     <img src="./assets/icon-plaza-clientes.png" alt="Plaza UNIKORA" class="eco-app-png" loading="lazy" onerror="this.style.display='none'"/>
                     <div class="eco-app-tag">Compradores</div>
                     <h5>Plaza UNIKORA Clientes</h5>
-                    <p>Explora 50 giros locales, arma carritos multi-tienda y sigue tu entrega en mapa GPS 3D.</p>
+                    <p>Explora 50 giros locales, carritos multi-tienda y rastreo GPS 3D.</p>
                   </div>
                   <div class="eco-app-card">
                     <img src="./assets/icon-negocios.png" alt="UNIKORA Negocios" class="eco-app-png" loading="lazy" onerror="this.style.display='none'"/>
                     <div class="eco-app-tag">Comercios</div>
                     <h5>UNIKORA Negocios</h5>
-                    <p>Recibe pedidos web y de Plaza con 0% comisión, gestiona inventario, citas, KDS y clientes.</p>
+                    <p>Pedidos web y Plaza con 0% comisión, inventario, citas y KDS.</p>
                   </div>
                   <div class="eco-app-card">
                     <img src="./assets/icon-caja-pos.png" alt="Caja POS PC Pro" class="eco-app-png" loading="lazy" onerror="this.style.display='none'"/>
                     <div class="eco-app-tag">Mostrador PC</div>
                     <h5>Caja POS PC Pro</h5>
-                    <p>Punto de venta Windows offline con escáner USB, báscula, tickets térmicos y Corte X/Z.</p>
+                    <p>Punto de venta Windows offline con escáner, báscula y Corte X/Z.</p>
                   </div>
                   <div class="eco-app-card">
                     <img src="./assets/icon-flotilla.png" alt="Flotilla Reparto" class="eco-app-png" loading="lazy" onerror="this.style.display='none'"/>
                     <div class="eco-app-tag">Logística Local</div>
                     <h5>Flotilla Reparto</h5>
-                    <p>Repartidores locales con 100% de sus fletes, alertas en tiempo real y ruta optimizada.</p>
+                    <p>Repartidores locales con 100% de sus fletes y ruta optimizada.</p>
                   </div>
                 </div>
                 <div class="how-cta-row">
-                  <div style="font-size:12.5px;color:#cbd5e1;"><strong>¿Tienes negocio o quieres pedir en 50 giros locales?</strong> Descarga gratis Plaza UNIKORA (Android · iPhone · Huawei).</div>
-                  <a href="${esc(installUrl)}" target="_blank" rel="noopener" class="tbtn pri" style="padding:10px 18px;font-size:12.5px;">📲 Descargar Plaza UNIKORA</a>
+                  <div style="font-size:12.5px;color:#CBD5E1;"><strong>¿Tienes negocio o quieres pedir en 50 giros locales?</strong> Descarga gratis Plaza UNIKORA.</div>
+                  <a href="${esc(installUrl)}" target="_blank" rel="noopener" class="tbtn" style="background:#10B981;border-color:#10B981;color:#041911;padding:10px 18px;">📲 Descargar Plaza UNIKORA</a>
                 </div>
               </section>
             </div>
 
+            <!-- COLUMNA 3: CARRITO FIJO DERECHO -->
             <aside class="cart-aside" id="cartAside">
               <div class="aside-title">
                 <span>🛒 Tu Pedido</span>
-                <span id="asideBadge" style="font-size:12px;color:#94a3b8;font-weight:700;">0 art.</span>
+                <span id="asideBadge" style="font-size:12px;color:var(--muted);font-weight:600;">0 art.</span>
               </div>
               <div id="asideBody" class="aside-items"></div>
               <div id="asideTotals"></div>
@@ -857,9 +838,9 @@
           </main>
         `;
 
-        // Render Plaza UNIKORA Ads (Banners, WebP Photos & Lazy Short Videos)
+        // Render Ad Cards (Full-Width Horizontal when 1 ad, 2-col Grid when 2+)
         const renderAdCard = (ad) => {
-          trackAdMetric(ad.id, 'IMPRESSION');
+          trackSpotEvent(ad.id, 'IMPRESSION');
           const card = document.createElement('div'); card.className = 'plaza-card';
           const isVid = String(ad.media_type || '').toUpperCase() === 'VIDEO_SHORT';
           const mUrl = String(ad.media_url || '').trim();
@@ -875,28 +856,26 @@
           const playBtn = card.querySelector('[data-play-vid]');
           if (playBtn) {
             playBtn.onclick = () => {
-              trackAdMetric(ad.id, 'CLICK');
+              trackSpotEvent(ad.id, 'CLICK');
               const wrap = playBtn.parentElement;
               const vUrl = playBtn.getAttribute('data-play-vid');
-              if (/youtube\.com|youtu\.be/i.test(vUrl)) {
-                window.open(vUrl, '_blank', 'noopener');
-              } else {
-                wrap.innerHTML = `<video src="${esc(vUrl)}" ${pUrl ? `poster="${esc(pUrl)}"` : ''} controls autoplay muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>`;
-              }
+              if (/youtube\.com|youtu\.be/i.test(vUrl)) window.open(vUrl, '_blank', 'noopener');
+              else wrap.innerHTML = `<video src="${esc(vUrl)}" ${pUrl ? `poster="${esc(pUrl)}"` : ''} controls autoplay muted playsinline preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video>`;
             };
           }
           const ctaLink = card.querySelector('.plaza-cta');
-          if (ctaLink) ctaLink.onclick = () => trackAdMetric(ad.id, 'CLICK');
+          if (ctaLink) ctaLink.onclick = () => trackSpotEvent(ad.id, 'CLICK');
           return card;
         };
+
         if (ribbonAds.length > 0) {
           const rSlot = document.getElementById('promoRibbonSlot');
           const topAd = ribbonAds[0];
-          trackAdMetric(topAd.id, 'IMPRESSION');
+          trackSpotEvent(topAd.id, 'IMPRESSION');
           const rHref = String(topAd.cta_url || '').trim().startsWith('https://') ? topAd.cta_url : installUrl;
-          rSlot.innerHTML = `<div class="promo-ribbon"><div class="promo-ribbon-in"><div><strong style="color:#fde68a;">${esc(topAd.badge_text || 'PLAZA UNIKORA')}:</strong> ${esc(topAd.title)}${topAd.subtitle ? ` <span style="opacity:.85;">— ${esc(topAd.subtitle)}</span>` : ''}</div><a id="ribbonAdCta" class="promo-ribbon-cta" href="${esc(rHref)}" target="_blank" rel="noopener">${esc(topAd.cta_label || 'Ver más')} →</a></div></div>`;
+          rSlot.innerHTML = `<div class="promo-ribbon"><div class="promo-ribbon-in"><div><strong style="color:#FDE68A;">${esc(topAd.badge_text || 'PLAZA UNIKORA')}:</strong> ${esc(topAd.title)}${topAd.subtitle ? ` <span style="opacity:.85;">— ${esc(topAd.subtitle)}</span>` : ''}</div><a id="ribbonAdCta" class="promo-ribbon-cta" href="${esc(rHref)}" target="_blank" rel="noopener">${esc(topAd.cta_label || 'Ver más')} →</a></div></div>`;
           const rc = document.getElementById('ribbonAdCta');
-          if (rc) rc.onclick = () => trackAdMetric(topAd.id, 'CLICK');
+          if (rc) rc.onclick = () => trackSpotEvent(topAd.id, 'CLICK');
         }
         if (heroAds.length > 0) {
           const row = document.getElementById('plazaAdsRow');
@@ -904,17 +883,44 @@
         }
         if (howAds.length > 0) {
           const slot = document.getElementById('howVideoSlot');
-          const r = document.createElement('div'); r.className = 'uk-spot-grid'; r.style.marginTop = '12px';
+          const r = document.createElement('div');
+          r.className = 'uk-spot-grid' + (howAds.length === 1 ? ' single-spot' : '');
+          r.style.marginTop = '12px';
           howAds.forEach((ad) => r.appendChild(renderAdCard(ad)));
           slot.appendChild(r);
         }
 
-        // Header Delivery / Pickup Toggle
-        const syncHdrMode = () => {
-          const bd = document.getElementById('hdrDelBtn'); const bp = document.getElementById('hdrPickBtn');
-          if (bd) bd.className = 'ue-mode-btn' + (deliveryMode === 'DELIVERY' ? ' act' : '');
-          if (bp) bp.className = 'ue-mode-btn' + (deliveryMode === 'PICKUP' ? ' act' : '');
-        };
+        // Compact Stories + Promos strip (no giant wasted row!)
+        if (stories.length > 0 || promos.length > 0) {
+          const cs = document.getElementById('compactStrip');
+          stories.forEach((st) => {
+            const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'story-pill';
+            const simg = safeImg(st.media_image_url);
+            btn.innerHTML = `${simg ? `<img src="${esc(simg)}" alt="${esc(st.title)}" loading="lazy" onerror="this.style.display='none'"/>` : '<span style="font-size:20px;padding-left:6px;">📸</span>'}<div style="text-align:left;"><div style="font-size:9.5px;font-weight:800;color:#EC4899;text-transform:uppercase;">Historia 24h</div><div style="font-size:12.5px;font-weight:700;color:var(--ink);">${esc(String(st.title || 'Novedad').slice(0, 28))}</div></div>`;
+            btn.onclick = () => {
+              const sc = document.getElementById('storyContent');
+              sc.innerHTML = `<div class="modal-head"><strong style="color:#EC4899;font-size:14.5px;">📸 ${esc(st.title || biz.business_name)}</strong><button type="button" class="modal-close" id="stClose">✕</button></div>${simg ? `<img src="${esc(simg)}" style="width:100%;max-height:56vh;object-fit:contain;border-radius:14px;background:#070D19;margin-bottom:10px;" onerror="this.style.display='none'"/>` : ''}${st.headline ? `<p style="font-size:13px;color:var(--ink2);margin-bottom:10px;">${esc(st.headline)}</p>` : ''}${Number(st.cta_price_mxn || 0) > 0 ? `<div style="font-size:18px;font-weight:800;color:var(--accent);margin-bottom:10px;">${fmt(st.cta_price_mxn)} MXN</div>` : ''}<button type="button" class="bar-btn" id="stCloseBtn">Ver en catálogo</button>`;
+              document.getElementById('storyModal').classList.add('open');
+              document.getElementById('stClose').onclick = () => document.getElementById('storyModal').classList.remove('open');
+              document.getElementById('stCloseBtn').onclick = () => document.getElementById('storyModal').classList.remove('open');
+            };
+            cs.appendChild(btn);
+          });
+          promos.forEach((p) => {
+            const d = document.createElement('div'); d.className = 'promo-card';
+            d.innerHTML = `<div><div style="font-weight:800;font-size:13px;color:var(--ink);">🏷️ ${esc(p.title || 'Promoción')}</div>${p.description ? `<div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(String(p.description).slice(0, 75))}</div>` : ''}</div>${p.coupon_code ? `<button type="button" class="promo-code" title="Aplicar cupón">${esc(p.coupon_code)}</button>` : ''}`;
+            const cpBtn = d.querySelector('.promo-code');
+            if (cpBtn) cpBtn.onclick = () => {
+              appliedPromo = p;
+              const inp = document.getElementById('ckCoupon'); if (inp) inp.value = p.coupon_code;
+              renderBar(); refreshCheckoutUi();
+              showToast(`🏷️ Cupón ${p.coupon_code} aplicado`);
+            };
+            cs.appendChild(d);
+          });
+        }
+
+        // Light / Dark Mode Toggle (Light default like Uber Eats)
         try {
           const savedDark = localStorage.getItem('uk_store_theme_v1') === 'dark';
           document.body.classList.toggle('uk-dark', savedDark);
@@ -929,6 +935,12 @@
             };
           }
         } catch {}
+
+        const syncHdrMode = () => {
+          const bd = document.getElementById('hdrDelBtn'); const bp = document.getElementById('hdrPickBtn');
+          if (bd) bd.className = 'ue-mode-btn' + (deliveryMode === 'DELIVERY' ? ' act' : '');
+          if (bp) bp.className = 'ue-mode-btn' + (deliveryMode === 'PICKUP' ? ' act' : '');
+        };
         if (document.getElementById('hdrDelBtn')) {
           document.getElementById('hdrDelBtn').onclick = () => { deliveryMode = 'DELIVERY'; syncHdrMode(); renderBar(); };
           document.getElementById('hdrPickBtn').onclick = () => { deliveryMode = 'PICKUP'; syncHdrMode(); renderBar(); };
@@ -951,7 +963,7 @@
           const st = STATUS_MAP[String(ord.status || 'PENDING_STORE').toUpperCase()] || STATUS_MAP.PENDING_STORE;
           const stepLabels = ['1. Recibido', '2. Preparando', '3. Listo', '4. En Camino', '5. Entregado'];
           box.classList.add('show');
-          box.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;"><div><div style="font-size:12px;font-weight:900;color:#6ee7b7;">📦 SEGUIMIENTO EN VIVO · FOLIO <span style="font-family:monospace;color:#fff;">${esc(ord.folio)}</span></div><div style="font-size:12.5px;color:#cbd5e1;margin-top:2px;">Estado: <strong style="color:#fbbf24;">${esc(st.label)}</strong>${ord.assigned_driver_name ? ` · Repartidor: <strong>${esc(ord.assigned_driver_name)}</strong>` : ''}</div></div><div style="display:flex;align-items:center;gap:8px;">${ord.pickup_code ? `<span style="padding:5px 10px;border-radius:10px;background:#fbbf24;color:#091224;font-family:monospace;font-weight:900;font-size:13px;">PIN: ${esc(ord.pickup_code)}</span>` : ''}<button type="button" id="btnHideTrk" class="tbtn">✕</button></div></div><div class="trk-steps">${stepLabels.map((lbl, i) => `<div class="trk-st ${st.idx >= i ? 'done' : ''}">${lbl}</div>`).join('')}</div>`;
+          box.innerHTML = `<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;"><div><div style="font-size:12px;font-weight:800;color:var(--accent);">📦 SEGUIMIENTO EN VIVO · FOLIO <span style="font-family:monospace;color:var(--ink);">${esc(ord.folio)}</span></div><div style="font-size:12.5px;color:var(--ink2);margin-top:2px;">Estado: <strong>${esc(st.label)}</strong>${ord.assigned_driver_name ? ` · Repartidor: <strong>${esc(ord.assigned_driver_name)}</strong>` : ''}</div></div><div style="display:flex;align-items:center;gap:8px;">${ord.pickup_code ? `<span style="padding:5px 10px;border-radius:10px;background:#FEF3C7;color:#92400E;font-family:monospace;font-weight:800;font-size:13px;">PIN: ${esc(ord.pickup_code)}</span>` : ''}<button type="button" id="btnHideTrk" class="tbtn">✕</button></div></div><div class="trk-steps">${stepLabels.map((lbl, i) => `<div class="trk-st ${st.idx >= i ? 'done' : ''}">${lbl}</div>`).join('')}</div>`;
           const hb = document.getElementById('btnHideTrk');
           if (hb) hb.onclick = () => { try { localStorage.removeItem(TRK_KEY); } catch {} box.classList.remove('show'); };
         };
@@ -993,43 +1005,10 @@
             const txt = d ? (d.enabled === false ? 'Cerrado' : `${d.open || '09:00'} – ${d.close || '22:00'}`) : '09:00 – 22:00';
             return `<div class="sum-row"><span>${lbl}</span><strong>${esc(txt)}</strong></div>`;
           }).join('');
-          document.getElementById('schedContent').innerHTML = `<div class="modal-head"><strong style="color:#7dd3fc;font-size:15px;">🕒 Horarios — ${esc(biz.business_name)}</strong><button type="button" class="modal-close" id="scClose">✕</button></div><div class="sum-box">${rowsHtml}</div><div style="font-size:12px;color:#94a3b8;text-align:center;">📍 ${esc(biz.public_address || 'Ubicación local verificada')}</div>`;
+          document.getElementById('schedContent').innerHTML = `<div class="modal-head"><strong style="font-size:15px;">🕒 Horarios — ${esc(biz.business_name)}</strong><button type="button" class="modal-close" id="scClose">✕</button></div><div class="sum-box">${rowsHtml}</div><div style="font-size:12px;color:var(--muted);text-align:center;">📍 ${esc(biz.public_address || 'Ubicación local verificada')}</div>`;
           document.getElementById('schedModal').classList.add('open');
           document.getElementById('scClose').onclick = () => document.getElementById('schedModal').classList.remove('open');
         };
-
-        if (stories.length > 0) {
-          const sr = document.getElementById('storiesRow');
-          stories.forEach((st) => {
-            const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'story-card';
-            const simg = safeImg(st.media_image_url);
-            btn.innerHTML = `${simg ? `<img src="${esc(simg)}" alt="${esc(st.title)}" loading="lazy" onerror="this.style.display='none'"/>` : ''}<div class="st-ov"><span class="st-badge">${esc(st.badge_text || '24H')}</span><div class="st-title">${esc(String(st.title || 'Novedad').slice(0, 42))}</div></div>`;
-            btn.onclick = () => {
-              const sc = document.getElementById('storyContent');
-              sc.innerHTML = `<div class="modal-head"><strong style="color:#f472b6;font-size:14px;">📸 ${esc(st.title || biz.business_name)}</strong><button type="button" class="modal-close" id="stClose">✕</button></div>${simg ? `<img src="${esc(simg)}" style="width:100%;max-height:56vh;object-fit:contain;border-radius:16px;background:#070D19;margin-bottom:10px;" onerror="this.style.display='none'"/>` : ''}${st.headline ? `<p style="font-size:13px;color:#cbd5e1;margin-bottom:10px;">${esc(st.headline)}</p>` : ''}${Number(st.cta_price_mxn || 0) > 0 ? `<div style="font-size:18px;font-weight:900;color:#fbbf24;font-family:monospace;margin-bottom:10px;">${fmt(st.cta_price_mxn)} MXN</div>` : ''}<button type="button" class="bar-btn" id="stCloseBtn">Ver en catálogo</button>`;
-              document.getElementById('storyModal').classList.add('open');
-              document.getElementById('stClose').onclick = () => document.getElementById('storyModal').classList.remove('open');
-              document.getElementById('stCloseBtn').onclick = () => document.getElementById('storyModal').classList.remove('open');
-            };
-            sr.appendChild(btn);
-          });
-        }
-
-        if (promos.length > 0) {
-          const pr = document.getElementById('promosRow');
-          promos.forEach((p) => {
-            const d = document.createElement('div'); d.className = 'promo-card';
-            d.innerHTML = `<div><div style="font-weight:900;font-size:13px;color:#fff;">🏷️ ${esc(p.title || 'Promoción')}</div>${p.description ? `<div style="font-size:11.5px;color:#cbd5e1;margin-top:2px;">${esc(String(p.description).slice(0, 80))}</div>` : ''}</div>${p.coupon_code ? `<button type="button" class="promo-code" title="Aplicar cupón">${esc(p.coupon_code)}</button>` : ''}`;
-            const cpBtn = d.querySelector('.promo-code');
-            if (cpBtn) cpBtn.onclick = () => {
-              appliedPromo = p;
-              const inp = document.getElementById('ckCoupon'); if (inp) inp.value = p.coupon_code;
-              renderBar(); refreshCheckoutUi();
-              showToast(`🏷️ Cupón ${p.coupon_code} aplicado`);
-            };
-            pr.appendChild(d);
-          });
-        }
 
         const buildOrderSummary = () => {
           const entries = Object.entries(cart).filter(([, q]) => q > 0);
@@ -1061,13 +1040,26 @@
         };
 
         const renderCats = () => {
-          const el = document.getElementById('cats'); el.innerHTML = '';
+          const sb = document.getElementById('catSidebarList');
+          const mob = document.getElementById('cats');
+          if (sb) sb.innerHTML = '';
+          if (mob) mob.innerHTML = '';
           cats.forEach((c) => {
-            const b = document.createElement('button');
-            b.type = 'button'; b.className = 'cat' + (c === activeCat ? ' act' : '');
-            b.textContent = c;
-            b.onclick = () => { activeCat = c; renderCats(); renderGrid(); };
-            el.appendChild(b);
+            const cnt = c === 'TODOS' ? items.length : (catCounts[c] || 0);
+            if (sb) {
+              const b = document.createElement('button');
+              b.type = 'button'; b.className = 'cat-sb-btn' + (c === activeCat ? ' act' : '');
+              b.innerHTML = `<span>${esc(c === 'TODOS' ? 'Todo el menú' : c)}</span><span class="cat-sb-cnt">${cnt}</span>`;
+              b.onclick = () => { activeCat = c; renderCats(); renderGrid(); };
+              sb.appendChild(b);
+            }
+            if (mob) {
+              const mb = document.createElement('button');
+              mb.type = 'button'; mb.className = 'cat' + (c === activeCat ? ' act' : '');
+              mb.textContent = c === 'TODOS' ? `Todo (${cnt})` : c;
+              mb.onclick = () => { activeCat = c; renderCats(); renderGrid(); };
+              mob.appendChild(mb);
+            }
           });
         };
 
@@ -1090,8 +1082,8 @@
             abody.innerHTML = `<div class="aside-empty">🛍️ Tu carrito está vacío.<br/>Toca <strong>+</strong> en cualquier artículo para pedir directo a caja sin instalar app.</div>`;
             atot.innerHTML = ''; abtn.style.display = 'none';
           } else {
-            abody.innerHTML = s.payloadItems.map((pi) => `<div class="aside-item"><div style="min-width:0;flex:1;"><strong style="color:#fff;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pi.qty}x ${esc(pi.name)}</strong>${pi.note ? `<span style="font-size:10.5px;color:#94a3b8;">${esc(pi.note)}</span>` : ''}</div><strong style="color:#fff;font-family:monospace;">${fmt((pi.price + (pi.modifiers || []).reduce((a, m) => a + Number(m.price || 0), 0)) * pi.qty)}</strong></div>`).join('');
-            atot.innerHTML = `<div class="sum-box" style="margin:8px 0 12px;"><div class="sum-row"><span>Subtotal</span><strong>${fmt(s.sub)}</strong></div>${s.disc > 0 ? `<div class="sum-row" style="color:#6ee7b7;"><span>Descuento</span><strong>-${fmt(s.disc)}</strong></div>` : ''}${s.fee > 0 ? `<div class="sum-row"><span>Envío</span><strong>${fmt(s.fee)}</strong></div>` : ''}<div class="sum-row tot"><span>Total</span><span>${fmt(s.total)} MXN</span></div></div>`;
+            abody.innerHTML = s.payloadItems.map((pi) => `<div class="aside-item"><div style="min-width:0;flex:1;"><strong style="color:var(--ink);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${pi.qty}x ${esc(pi.name)}</strong>${pi.note ? `<span style="font-size:10.5px;color:var(--muted);">${esc(pi.note)}</span>` : ''}</div><strong style="color:var(--ink);">${fmt((pi.price + (pi.modifiers || []).reduce((a, m) => a + Number(m.price || 0), 0)) * pi.qty)}</strong></div>`).join('');
+            atot.innerHTML = `<div class="sum-box" style="margin:8px 0 12px;"><div class="sum-row"><span>Subtotal</span><strong>${fmt(s.sub)}</strong></div>${s.disc > 0 ? `<div class="sum-row" style="color:var(--accent);"><span>Descuento</span><strong>-${fmt(s.disc)}</strong></div>` : ''}${s.fee > 0 ? `<div class="sum-row"><span>Envío</span><strong>${fmt(s.fee)}</strong></div>` : ''}<div class="sum-row tot"><span>Total</span><span>${fmt(s.total)} MXN</span></div></div>`;
             abtn.style.display = 'block';
           }
         };
@@ -1104,17 +1096,17 @@
           const pickedMods = Array.isArray(itemMods[it.id]) ? [...itemMods[it.id]] : [];
           dc.innerHTML = `
             <div class="modal-head">
-              <strong style="font-size:16px;color:#fff;">${esc(it.emoji || gm[0])} ${esc(it.name)}</strong>
+              <strong style="font-size:16px;">${esc(it.emoji || gm[0])} ${esc(it.name)}</strong>
               <button type="button" class="modal-close" id="dtClose">✕</button>
             </div>
-            ${imgU ? `<img src="${esc(imgU)}" alt="${esc(it.name)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px;margin-bottom:12px;" onerror="this.style.display='none'"/>` : ''}
-            ${it.description ? `<p style="font-size:13.5px;color:#cbd5e1;line-height:1.48;margin-bottom:10px;">${esc(it.description)}</p>` : ''}
-            ${it.ingredients ? `<div style="font-size:12px;color:#94a3b8;margin-bottom:6px;"><strong>Detalles / Ingredientes:</strong> ${esc(it.ingredients)}</div>` : ''}
-            ${it.allergens ? `<div style="font-size:12px;color:#fca5a5;margin-bottom:8px;">⚠️ <strong>Alérgenos:</strong> ${esc(it.allergens)}</div>` : ''}
-            ${modsArr.length > 0 ? `<div style="margin:10px 0;"><div style="font-size:12px;font-weight:900;color:#7dd3fc;margin-bottom:6px;">✨ Extras / Opciones:</div>${modsArr.map((m, idx) => { const mn = typeof m === 'string' ? m : (m.name || m.label || `Opción ${idx+1}`); const mp = typeof m === 'object' ? Number(m.price || 0) : 0; const checked = pickedMods.some((x) => x.name === mn); return `<label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:12px;background:#070C17;border:1px solid rgba(148,163,184,.2);font-size:12.5px;cursor:pointer;"><span><input type="checkbox" class="dt-mod-chk" data-mn="${esc(mn)}" data-mp="${mp}" ${checked ? 'checked' : ''} /> ${esc(mn)}</span><strong style="color:#fbbf24;">${mp > 0 ? '+' + fmt(mp) : 'Incluido'}</strong></label>`; }).join('')}</div>` : ''}
+            ${imgU ? `<img src="${esc(imgU)}" alt="${esc(it.name)}" style="width:100%;max-height:240px;object-fit:cover;border-radius:14px;margin-bottom:12px;" onerror="this.style.display='none'"/>` : ''}
+            ${it.description ? `<p style="font-size:13.5px;color:var(--ink2);line-height:1.48;margin-bottom:10px;">${esc(it.description)}</p>` : ''}
+            ${it.ingredients ? `<div style="font-size:12px;color:var(--muted);margin-bottom:6px;"><strong>Detalles / Ingredientes:</strong> ${esc(it.ingredients)}</div>` : ''}
+            ${it.allergens ? `<div style="font-size:12px;color:#DC2626;margin-bottom:8px;">⚠️ <strong>Alérgenos:</strong> ${esc(it.allergens)}</div>` : ''}
+            ${modsArr.length > 0 ? `<div style="margin:10px 0;"><div style="font-size:12px;font-weight:800;color:var(--accent2);margin-bottom:6px;">✨ Extras / Opciones:</div>${modsArr.map((m, idx) => { const mn = typeof m === 'string' ? m : (m.name || m.label || `Opción ${idx+1}`); const mp = typeof m === 'object' ? Number(m.price || 0) : 0; const checked = pickedMods.some((x) => x.name === mn); return `<label style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;margin-bottom:6px;border-radius:10px;background:var(--bg2);border:1px solid var(--line);font-size:12.5px;cursor:pointer;"><span><input type="checkbox" class="dt-mod-chk" data-mn="${esc(mn)}" data-mp="${mp}" ${checked ? 'checked' : ''} /> ${esc(mn)}</span><strong>${mp > 0 ? '+' + fmt(mp) : 'Incluido'}</strong></label>`; }).join('')}</div>` : ''}
             <input id="dtItemNote" class="fld" type="text" maxlength="100" value="${esc(itemNotes[it.id] || '')}" placeholder="Instrucciones especiales para este artículo..." />
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;">
-              <span class="price" style="font-size:21px;">${fmt(it.price)} <span class="unit">/${esc(it.unit || 'pza')}</span></span>
+              <span class="price" style="font-size:20px;">${fmt(it.price)} <span class="unit">/${esc(it.unit || 'pza')}</span></span>
               <button type="button" class="bar-btn" style="width:auto;padding:11px 22px;" id="dtAddBtn">+ Agregar al Pedido</button>
             </div>
           `;
@@ -1133,73 +1125,82 @@
           };
         };
 
+        const createProductCard = (it) => {
+          const q = cart[it.id] || 0;
+          const card = document.createElement('article');
+          card.className = 'card' + (q > 0 ? ' in-cart' : '');
+          card.onclick = () => openDetail(it);
+
+          const left = document.createElement('div'); left.className = 'card-left';
+          left.innerHTML = `
+            <div class="pname">${esc(it.name)}</div>
+            ${it.description ? `<div class="pdesc">${esc(it.description)}</div>` : ''}
+            ${it.highlights ? `<div class="pmeta-line">✨ ${esc(String(it.highlights).slice(0, 60))}</div>` : ''}
+            <div class="price-row">
+              <span class="price">${fmt(it.price)}</span>
+              ${it.unit && it.unit !== 'pza' ? `<span class="unit">/${esc(it.unit)}</span>` : ''}
+            </div>
+          `;
+
+          const right = document.createElement('div'); right.className = 'card-right';
+          const imgU = safeImg(it.image_url || it.imageUrl);
+          if (imgU) {
+            const im = document.createElement('img'); im.src = imgU; im.alt = it.name || ''; im.className = 'pimg'; im.loading = 'lazy';
+            im.onerror = () => { im.outerHTML = `<span class="p-placeholder">${esc(it.emoji || gm[0])}</span>`; };
+            right.appendChild(im);
+          } else {
+            const ph = document.createElement('span'); ph.className = 'p-placeholder'; ph.textContent = it.emoji || gm[0];
+            right.appendChild(ph);
+          }
+
+          const ctrl = document.createElement('div'); ctrl.className = 'quick-ctrl';
+          ctrl.onclick = (ev) => ev.stopPropagation();
+          if (q > 0) {
+            const bm = document.createElement('button'); bm.type = 'button'; bm.className = 'btn-q'; bm.textContent = '−';
+            bm.onclick = () => { cart[it.id] = Math.max(0, (cart[it.id] || 0) - 1); renderGrid(); renderBar(); };
+            const qn = document.createElement('span'); qn.className = 'q-num'; qn.textContent = String(q);
+            const bp = document.createElement('button'); bp.type = 'button'; bp.className = 'btn-q plus'; bp.textContent = '+';
+            bp.onclick = () => { cart[it.id] = (cart[it.id] || 0) + 1; renderGrid(); renderBar(); };
+            ctrl.appendChild(bm); ctrl.appendChild(qn); ctrl.appendChild(bp);
+          } else {
+            const ba = document.createElement('button'); ba.type = 'button'; ba.className = 'btn-add-circle'; ba.textContent = '+'; ba.title = 'Agregar';
+            ba.onclick = () => { cart[it.id] = 1; trackEcom('ADD_TO_CART', { productId: String(it.id || ''), productName: String(it.name || ''), itemsCount: 1, estimatedTotalMxn: Number(it.price || 0) }); renderGrid(); renderBar(); };
+            ctrl.appendChild(ba);
+          }
+          right.appendChild(ctrl);
+          card.appendChild(left); card.appendChild(right);
+          return card;
+        };
+
+        // Render Menu Grouped by Real Category Sections (just like Uber Eats) + Full-Width Mid-Feed Banner
         const renderGrid = () => {
           const el = document.getElementById('grid'); el.innerHTML = '';
           const qLow = query.trim().toLowerCase();
           const list = items.filter((i) =>
-            (activeCat === 'TODOS' || (i.category || (isAppt ? 'Servicios' : 'Catálogo')) === activeCat) &&
+            (activeCat === 'TODOS' || (i.category || defCat) === activeCat) &&
             (!qLow || `${i.name || ''} ${i.description || ''} ${i.category || ''}`.toLowerCase().includes(qLow))
           );
-          const cntEl = document.getElementById('itemCount'); if (cntEl) cntEl.textContent = `${list.length} disp.`;
           if (!list.length) { el.innerHTML = '<div class="loader">Sin artículos disponibles con este filtro.</div>'; return; }
-          let midInserted = false;
-          list.forEach((it, idx) => {
-            const q = cart[it.id] || 0;
-            const card = document.createElement('article');
-            card.className = 'card' + (q > 0 ? ' in-cart' : '');
-            card.onclick = () => openDetail(it);
 
-            const left = document.createElement('div'); left.className = 'card-left';
-            left.innerHTML = `
-              <div>
-                ${it.category ? `<div class="pcat-tag">${esc(it.category)}</div>` : ''}
-                <div class="pname">${esc(it.name)}</div>
-                ${it.description ? `<div class="pdesc">${esc(it.description)}</div>` : ''}
-                ${it.highlights ? `<div class="pmeta-line">✨ ${esc(String(it.highlights).slice(0, 60))}</div>` : ''}
-              </div>
-              <div class="price-row">
-                <span class="price">${fmt(it.price)}</span>
-                ${it.unit && it.unit !== 'pza' ? `<span class="unit">/${esc(it.unit)}</span>` : ''}
-              </div>
-            `;
+          const groups = {};
+          list.forEach((it) => { const c = it.category || defCat; (groups[c] = groups[c] || []).push(it); });
+          const groupNames = Object.keys(groups);
+          let midDone = false;
 
-            const right = document.createElement('div'); right.className = 'card-right';
-            const imgU = safeImg(it.image_url || it.imageUrl);
-            if (imgU) {
-              const im = document.createElement('img'); im.src = imgU; im.alt = it.name || ''; im.className = 'pimg'; im.loading = 'lazy';
-              im.onerror = () => { im.outerHTML = `<span class="p-placeholder">${esc(it.emoji || gm[0])}</span>`; };
-              right.appendChild(im);
-            } else {
-              const ph = document.createElement('span'); ph.className = 'p-placeholder'; ph.textContent = it.emoji || gm[0];
-              right.appendChild(ph);
-            }
+          groupNames.forEach((gName, gIdx) => {
+            const sec = document.createElement('section'); sec.className = 'menu-section';
+            sec.innerHTML = `<h2 class="menu-sec-hdr"><span>${esc(gName)}</span><span class="menu-sec-cnt">${groups[gName].length}</span></h2><div class="grid"></div>`;
+            const gEl = sec.querySelector('.grid');
+            groups[gName].forEach((it) => gEl.appendChild(createProductCard(it)));
+            el.appendChild(sec);
 
-            const ctrl = document.createElement('div'); ctrl.className = 'quick-ctrl';
-            ctrl.onclick = (ev) => ev.stopPropagation();
-            if (q > 0) {
-              const bm = document.createElement('button'); bm.type = 'button'; bm.className = 'btn-q'; bm.textContent = '−';
-              bm.onclick = () => { cart[it.id] = Math.max(0, (cart[it.id] || 0) - 1); renderGrid(); renderBar(); };
-              const qn = document.createElement('span'); qn.className = 'q-num'; qn.textContent = String(q);
-              const bp = document.createElement('button'); bp.type = 'button'; bp.className = 'btn-q plus'; bp.textContent = '+';
-              bp.onclick = () => { cart[it.id] = (cart[it.id] || 0) + 1; renderGrid(); renderBar(); };
-              ctrl.appendChild(bm); ctrl.appendChild(qn); ctrl.appendChild(bp);
-            } else {
-              const ba = document.createElement('button'); ba.type = 'button'; ba.className = 'btn-add-circle'; ba.textContent = '+'; ba.title = 'Agregar';
-              ba.onclick = () => { cart[it.id] = 1; trackEcom('ADD_TO_CART', { productId: String(it.id || ''), productName: String(it.name || ''), itemsCount: 1, estimatedTotalMxn: Number(it.price || 0) }); renderGrid(); renderBar(); };
-              ctrl.appendChild(ba);
-            }
-            right.appendChild(ctrl);
-
-            card.appendChild(left); card.appendChild(right);
-            el.appendChild(card);
-            if (!midInserted && midFeedAds.length > 0 && (idx === 3 || idx === list.length - 1)) {
-              midInserted = true;
-              const midWrap = document.createElement('div');
-              midWrap.className = 'mid-feed-slot';
-              midWrap.innerHTML = '<div class="sec-head" style="margin-bottom:8px;"><span class="sec-title">✨ Recomendado en Plaza UNIKORA</span><span class="sec-sub">Destacado local</span></div><div class="uk-spot-grid"></div>';
-              const hs = midWrap.querySelector('.uk-spot-grid');
-              midFeedAds.forEach((ad) => hs.appendChild(renderAdCard(ad)));
-              el.appendChild(midWrap);
+            if (!midDone && midFeedAds.length > 0 && (gIdx === 1 || gIdx === groupNames.length - 1)) {
+              midDone = true;
+              const midSec = document.createElement('section'); midSec.className = 'plaza-showcase';
+              midSec.innerHTML = `<div class="sec-head"><span class="sec-title">✨ Recomendado en Plaza UNIKORA</span><span class="sec-sub">Destacado local</span></div><div class="uk-spot-grid ${midFeedAds.length === 1 ? 'single-spot' : ''}"></div>`;
+              const mGrid = midSec.querySelector('.uk-spot-grid');
+              midFeedAds.forEach((ad) => mGrid.appendChild(renderAdCard(ad)));
+              el.appendChild(midSec);
             }
           });
         };
@@ -1224,7 +1225,7 @@
           document.getElementById('ckSummary').innerHTML = `
             ${s.lines.map((l) => `<div class="sum-row"><span>${esc(l)}</span></div>`).join('')}
             <div class="sum-row" style="margin-top:6px;"><span>Subtotal (${s.cnt})</span><strong>${fmt(s.sub)}</strong></div>
-            ${s.disc > 0 ? `<div class="sum-row" style="color:#6ee7b7;"><span>Cupón (${esc(appliedPromo?.coupon_code || '')})</span><strong>-${fmt(s.disc)}</strong></div>` : ''}
+            ${s.disc > 0 ? `<div class="sum-row" style="color:var(--accent);"><span>Cupón (${esc(appliedPromo?.coupon_code || '')})</span><strong>-${fmt(s.disc)}</strong></div>` : ''}
             ${s.fee > 0 ? `<div class="sum-row"><span>Envío${userGps ? ` (${userGps.km.toFixed(1)} km)` : ''}</span><strong>${fmt(s.fee)}</strong></div>` : ''}
             ${s.tip > 0 ? `<div class="sum-row"><span>Propina voluntaria</span><strong>${fmt(s.tip)}</strong></div>` : ''}
             <div class="sum-row tot"><span>Total a pagar</span><span>${fmt(s.total)} MXN</span></div>
@@ -1376,7 +1377,7 @@
 
         renderCats(); renderGrid(); renderBar();
       } catch (err) {
-        root.innerHTML = `<div class="loader"><h2 style="color:#fca5a5;margin-bottom:8px;">Error de conexión</h2><p style="margin-bottom:14px;">${esc(err?.message || err)}</p><button type="button" class="bar-btn" style="width:auto;padding:11px 22px;" onclick="location.reload()">🔄 Reintentar</button></div>`;
+        root.innerHTML = `<div class="loader"><h2 style="color:#DC2626;margin-bottom:8px;">Error de conexión</h2><p style="margin-bottom:14px;">${esc(err?.message || err)}</p><button type="button" class="bar-btn" style="width:auto;padding:11px 22px;" onclick="location.reload()">🔄 Reintentar</button></div>`;
       }
     })();
   </script>
