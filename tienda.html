@@ -152,32 +152,32 @@
     .mid-feed-slot { grid-column: 1 / -1; margin: 6px 0; }
 
     /* PLAZA UNIKORA ADS CAROUSEL (BANNERS, PHOTOS WEBP, SHORT VIDEOS) */
-    .ads-section { margin-bottom: 20px; }
+    .plaza-showcase { margin-bottom: 20px; }
     .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .sec-title { font-size: 15px; font-weight: 900; color: #fff; letter-spacing: -0.01em; }
     .sec-sub { font-size: 11.5px; color: var(--muted); font-weight: 700; }
     .hscroll { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x proximity; scrollbar-width: thin; }
-    .ad-card {
+    .plaza-card {
       flex: 0 0 340px; scroll-snap-align: start; border-radius: 20px; overflow: hidden;
       background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column;
       transition: transform .15s ease, border-color .15s ease;
     }
-    .ad-card:hover { transform: translateY(-2px); border-color: rgba(56,189,248,.45); }
-    .ad-media { position: relative; width: 100%; height: 156px; background: #081020; overflow: hidden; }
-    .ad-media img, .ad-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ad-play-btn {
+    .plaza-card:hover { transform: translateY(-2px); border-color: rgba(56,189,248,.45); }
+    .plaza-media { position: relative; width: 100%; height: 156px; background: #081020; overflow: hidden; }
+    .plaza-media img, .plaza-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .plaza-play-btn {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
       background: rgba(7,12,23,.38); border: none; color: #fff; font-size: 13px; font-weight: 900; cursor: pointer;
     }
-    .ad-play-pill {
+    .plaza-play-pill {
       padding: 8px 14px; border-radius: 999px; background: rgba(7,12,23,.85); border: 1.5px solid #fff;
       display: inline-flex; align-items: center; gap: 6px;
     }
-    .ad-body { padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1; }
-    .ad-badge { font-size: 9.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; color: #fde68a; }
-    .ad-title { font-size: 14.5px; font-weight: 900; color: #fff; line-height: 1.25; }
-    .ad-sub { font-size: 12px; color: var(--muted); line-height: 1.38; }
-    .ad-cta {
+    .plaza-body { padding: 12px 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; flex: 1; }
+    .plaza-kicker { font-size: 9.5px; font-weight: 900; text-transform: uppercase; letter-spacing: .05em; color: #fde68a; }
+    .plaza-title { font-size: 14.5px; font-weight: 900; color: #fff; line-height: 1.25; }
+    .plaza-sub { font-size: 12px; color: var(--muted); line-height: 1.38; }
+    .plaza-cta {
       align-self: flex-start; padding: 6px 12px; border-radius: 999px; background: rgba(56,189,248,.16);
       border: 1px solid rgba(56,189,248,.45); color: #7dd3fc; font-size: 11.5px; font-weight: 800; text-decoration: none;
     }
@@ -300,6 +300,22 @@
     }
     .how-step h4 { font-size: 14.5px; font-weight: 900; color: #fff; margin-bottom: 5px; }
     .how-step p { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    .eco-apps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 16px; }
+    .eco-app-card {
+      padding: 14px; border-radius: 18px; background: rgba(7,12,23,.82);
+      border: 1px solid rgba(56,189,248,.22); display: flex; flex-direction: column; gap: 8px;
+      transition: transform .15s ease, border-color .15s ease;
+    }
+    .eco-app-card:hover { transform: translateY(-2px); border-color: rgba(16,185,129,.55); }
+    .eco-app-ico {
+      width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center;
+      font-size: 22px; font-weight: 900; color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.45);
+    }
+    .eco-app-card h5 { font-size: 13.5px; font-weight: 900; color: #fff; }
+    .eco-app-card p { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+    .eco-app-tag { font-size: 10px; font-weight: 800; color: #6ee7b7; text-transform: uppercase; letter-spacing: .04em; }
+    @media (max-width: 900px) { .eco-apps-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .eco-apps-grid { grid-template-columns: 1fr; } }
     .how-cta-row {
       margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line);
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -357,7 +373,7 @@
       h1 { font-size: 22px; }
       .logo { width: 70px; height: 70px; font-size: 30px; }
       .trk-steps { grid-template-columns: repeat(2, 1fr); }
-      .ad-card { flex: 0 0 290px; }
+      .plaza-card { flex: 0 0 290px; }
     }
   </style>
 </head>
@@ -504,7 +520,7 @@
       const trackAdMetric = (adId, kind = 'IMPRESSION') => {
         try {
           if (!adId) return;
-          fetch(`${SB_BASE}/functions/v1/plaza-qr?ad_metric=1`, {
+          fetch(`${SB_BASE}/functions/v1/plaza-qr?promo_ping=1`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
             body: JSON.stringify({ adId, kind })
           }).catch(() => {});
@@ -700,9 +716,9 @@
             <div id="liveTracker" class="tracker-banner full-span"></div>
 
             <div class="catalog-col">
-              ${heroAds.length > 0 ? `<section class="ads-section"><div class="sec-head"><span class="sec-title">✨ Destacados de Plaza UNIKORA</span><span class="sec-sub">Ecosistema local 0% comisión</span></div><div id="plazaAdsRow" class="hscroll"></div></section>` : ''}
-              ${stories.length > 0 ? `<section class="ads-section"><div class="sec-head"><span class="sec-title">📸 Historias 24h</span><span class="sec-sub">${stories.length} activa(s)</span></div><div id="storiesRow" class="hscroll"></div></section>` : ''}
-              ${promos.length > 0 ? `<section class="ads-section"><div class="sec-head"><span class="sec-title">🏷️ Promociones de ${esc(biz.business_name)}</span><span class="sec-sub">Toca un cupón para aplicarlo</span></div><div id="promosRow" class="hscroll"></div></section>` : ''}
+              ${heroAds.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">✨ Destacados de Plaza UNIKORA</span><span class="sec-sub">Ecosistema local 0% comisión</span></div><div id="plazaAdsRow" class="hscroll"></div></section>` : ''}
+              ${stories.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">📸 Historias 24h</span><span class="sec-sub">${stories.length} activa(s)</span></div><div id="storiesRow" class="hscroll"></div></section>` : ''}
+              ${promos.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">🏷️ Promociones de ${esc(biz.business_name)}</span><span class="sec-sub">Toca un cupón para aplicarlo</span></div><div id="promosRow" class="hscroll"></div></section>` : ''}
 
               <div class="cats-rail">
                 <div id="cats" class="cats"></div>
@@ -738,6 +754,32 @@
                     <p>Sigue el estado desde preparación hasta entrega con PIN de seguridad, o instala Plaza UNIKORA para mapa GPS 3D y carrito multi-tienda.</p>
                   </div>
                 </div>
+                <div class="eco-apps-grid">
+                  <div class="eco-app-card">
+                    <div class="eco-app-ico" style="background:linear-gradient(135deg,#F97316,#EC4899);">🛍️</div>
+                    <div class="eco-app-tag">Compradores</div>
+                    <h5>Plaza UNIKORA Clientes</h5>
+                    <p>Explora 50 giros locales, arma carritos multi-tienda y sigue tu entrega en mapa GPS 3D.</p>
+                  </div>
+                  <div class="eco-app-card">
+                    <div class="eco-app-ico" style="background:linear-gradient(135deg,#10B981,#06B6D4);">📱</div>
+                    <div class="eco-app-tag">Comercios</div>
+                    <h5>UNIKORA Negocios</h5>
+                    <p>Recibe pedidos web y de Plaza con 0% comisión, gestiona inventario, citas, KDS y clientes.</p>
+                  </div>
+                  <div class="eco-app-card">
+                    <div class="eco-app-ico" style="background:linear-gradient(135deg,#38BDF8,#6366F1);">💻</div>
+                    <div class="eco-app-tag">Mostrador PC</div>
+                    <h5>Caja POS PC Pro</h5>
+                    <p>Punto de venta Windows offline con escáner USB, báscula, tickets térmicos y Corte X/Z.</p>
+                  </div>
+                  <div class="eco-app-card">
+                    <div class="eco-app-ico" style="background:linear-gradient(135deg,#F59E0B,#EA580C);">🛵</div>
+                    <div class="eco-app-tag">Logística Local</div>
+                    <h5>Flotilla Reparto</h5>
+                    <p>Repartidores locales con 100% de sus fletes, alertas en tiempo real y ruta optimizada.</p>
+                  </div>
+                </div>
                 <div class="how-cta-row">
                   <div style="font-size:12.5px;color:#cbd5e1;"><strong>¿Tienes negocio o quieres pedir en 50 giros locales?</strong> Descarga gratis Plaza UNIKORA (Android · iPhone · Huawei).</div>
                   <a href="${esc(installUrl)}" target="_blank" rel="noopener" class="tbtn pri" style="padding:10px 18px;font-size:12.5px;">📲 Descargar Plaza UNIKORA</a>
@@ -760,18 +802,18 @@
         // Render Plaza UNIKORA Ads (Banners, WebP Photos & Lazy Short Videos)
         const renderAdCard = (ad) => {
           trackAdMetric(ad.id, 'IMPRESSION');
-          const card = document.createElement('div'); card.className = 'ad-card';
+          const card = document.createElement('div'); card.className = 'plaza-card';
           const isVid = String(ad.media_type || '').toUpperCase() === 'VIDEO_SHORT';
           const mUrl = String(ad.media_url || '').trim();
           const pUrl = safeImg(ad.poster_url);
           const ctaHref = String(ad.cta_url || '').trim().startsWith('https://') ? ad.cta_url : installUrl;
           let mediaHtml = '';
           if (isVid && mUrl) {
-            mediaHtml = `<div class="ad-media" data-vid-wrap="${esc(ad.id)}">${pUrl ? `<img src="${esc(pUrl)}" alt="${esc(ad.title)}" loading="lazy" onerror="this.style.display='none'"/>` : ''}<button type="button" class="ad-play-btn" data-play-vid="${esc(mUrl)}"><span class="ad-play-pill">▶ Ver video corto</span></button></div>`;
+            mediaHtml = `<div class="plaza-media" data-vid-wrap="${esc(ad.id)}">${pUrl ? `<img src="${esc(pUrl)}" alt="${esc(ad.title)}" loading="lazy" onerror="this.style.display='none'"/>` : ''}<button type="button" class="plaza-play-btn" data-play-vid="${esc(mUrl)}"><span class="plaza-play-pill">▶ Ver video corto</span></button></div>`;
           } else if (safeImg(mUrl)) {
-            mediaHtml = `<div class="ad-media"><img src="${esc(mUrl)}" alt="${esc(ad.title)}" loading="lazy" onerror="this.parentElement.style.display='none'"/></div>`;
+            mediaHtml = `<div class="plaza-media"><img src="${esc(mUrl)}" alt="${esc(ad.title)}" loading="lazy" onerror="this.parentElement.style.display='none'"/></div>`;
           }
-          card.innerHTML = `${mediaHtml}<div class="ad-body"><div><div class="ad-badge">${esc(ad.badge_text || 'PLAZA UNIKORA')}</div><div class="ad-title">${esc(ad.title)}</div>${ad.subtitle ? `<div class="ad-sub">${esc(ad.subtitle)}</div>` : ''}</div><a class="ad-cta" href="${esc(ctaHref)}" target="_blank" rel="noopener">${esc(ad.cta_label || 'Explorar Plaza UNIKORA')} →</a></div>`;
+          card.innerHTML = `${mediaHtml}<div class="plaza-body"><div><div class="plaza-kicker">${esc(ad.badge_text || 'PLAZA UNIKORA')}</div><div class="plaza-title">${esc(ad.title)}</div>${ad.subtitle ? `<div class="plaza-sub">${esc(ad.subtitle)}</div>` : ''}</div><a class="plaza-cta" href="${esc(ctaHref)}" target="_blank" rel="noopener">${esc(ad.cta_label || 'Explorar Plaza UNIKORA')} →</a></div>`;
           const playBtn = card.querySelector('[data-play-vid]');
           if (playBtn) {
             playBtn.onclick = () => {
@@ -785,7 +827,7 @@
               }
             };
           }
-          const ctaLink = card.querySelector('.ad-cta');
+          const ctaLink = card.querySelector('.plaza-cta');
           if (ctaLink) ctaLink.onclick = () => trackAdMetric(ad.id, 'CLICK');
           return card;
         };
