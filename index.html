@@ -564,7 +564,7 @@
       whatsappNumber: "526361161832",
 
       cityName: "Nuevo Casas Grandes, Chih. • Plaza UNIKORA",
-      appVersion: "v8.2.122"
+      appVersion: "v8.2.123"
     };
 
     (function initBridgePage() {
@@ -776,7 +776,7 @@
       (function () {
         try {
           var qs = new URLSearchParams(window.location.search);
-          var stCode = (qs.get('store') || qs.get('tienda') || '').trim().toUpperCase();
+          var stCode = String(qs.get('store') || qs.get('tienda') || '').trim().split(/[\x5d\s\x28\/?#&]/)[0].replace(/[^A-Za-z0-9_-]/g, '').toUpperCase();
           if (!stCode) return;
           var SB_BASE = "https://ccjlqodmnqvdqlsciexl.supabase.co";
           document.body.innerHTML = '<div id="ukStoreRoot" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#070D19;color:#f8fafc;font-family:system-ui,sans-serif;text-align:center;"><div style="font-size:34px;margin-bottom:10px;">🏪</div><div style="font-weight:900;font-size:17px;color:#6ee7b7;">Abriendo Tienda Web ' + stCode + '...</div><div style="font-size:12px;color:#94a3b8;margin-top:6px;">Cargando catálogo oficial UNIKORA sin instalar app</div></div>';
