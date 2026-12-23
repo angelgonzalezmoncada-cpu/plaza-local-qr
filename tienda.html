@@ -5,19 +5,38 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#070D19" />
   <title>Tienda Web Oficial — UNIKORA</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23070D19'/%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338BDF8'/%3E%3Cstop offset='55%25' stop-color='%2310B981'/%3E%3Cstop offset='100%25' stop-color='%23F59E0B'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M18 16v20c0 8.5 6.3 14 14 14s14-5.5 14-14V16h-8v20c0 3.6-2.5 6-6 6s-6-2.4-6-6V16h-8z' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='22' r='3.5' fill='%2338BDF8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      color-scheme: light;
+      --bg: #FFFFFF;
+      --bg2: #F8FAFC;
+      --card: #FFFFFF;
+      --card-hover: #F8FAFC;
+      --accent: #10B981;
+      --accent2: #0284C7;
+      --amber: #D97706;
+      --text: #0F172A;
+      --muted: #64748B;
+      --line: #E2E8F0;
+      --shadow-card: 0 2px 12px rgba(15, 23, 42, 0.06);
+    }
+    body.uk-dark {
       color-scheme: dark;
-      --bg: #070C17;
-      --bg2: #0D1526;
-      --card: #101A30;
-      --card-hover: #14223E;
+      --bg: #070D19;
+      --bg2: #0D1629;
+      --card: #111C33;
+      --card-hover: #162442;
       --accent: #10B981;
       --accent2: #38BDF8;
       --amber: #F59E0B;
       --text: #F8FAFC;
       --muted: #94A3B8;
-      --line: rgba(148, 163, 184, 0.16);
+      --line: rgba(148, 163, 184, 0.18);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
     body {
@@ -360,6 +379,44 @@
       color: #6ee7b7; font-size: 12.5px; font-weight: 800; display: none; box-shadow: 0 12px 30px rgba(0,0,0,.6);
     }
     .loader { text-align: center; padding: 76px 16px; color: var(--muted); font-size: 14.5px; }
+
+    body:not(.uk-dark) .ue-header { background: rgba(255,255,255,0.96); box-shadow: 0 1px 0 #E2E8F0; }
+    body:not(.uk-dark) .ue-brand { color: #070D19; }
+    body:not(.uk-dark) .ue-mode-btn.act { background: #070D19; color: #FFFFFF; }
+    body:not(.uk-dark) .search { background: #F1F5F9; border-color: #E2E8F0; color: #0F172A; }
+    body:not(.uk-dark) .search:focus { background: #FFFFFF; border-color: #070D19; }
+    body:not(.uk-dark) .tbtn { background: #F8FAFC; border-color: #E2E8F0; color: #0F172A; }
+    body:not(.uk-dark) .tbtn.pri { background: #070D19; border-color: #070D19; color: #FFFFFF; }
+    body:not(.uk-dark) .ue-hero { background: #FFFFFF; }
+    body:not(.uk-dark) .hero-cover::after { background: linear-gradient(180deg, rgba(7,13,25,0.05) 0%, rgba(7,13,25,0.58) 100%); }
+    body:not(.uk-dark) h1, body:not(.uk-dark) .sec-title, body:not(.uk-dark) .pname, body:not(.uk-dark) .price, body:not(.uk-dark) .aside-title, body:not(.uk-dark) .plaza-title { color: #0F172A; }
+    body:not(.uk-dark) .cats-rail { background: rgba(255,255,255,0.96); }
+    body:not(.uk-dark) .cat { background: #F1F5F9; color: #334155; border-color: transparent; }
+    body:not(.uk-dark) .cat.act { background: #070D19; color: #FFFFFF; }
+    body:not(.uk-dark) .card { background: #FFFFFF; border-color: #E2E8F0; box-shadow: var(--shadow-card); }
+    body:not(.uk-dark) .card:hover { border-color: #94A3B8; background: #FFFFFF; }
+    body:not(.uk-dark) .card-right { background: #F1F5F9; border-color: #E2E8F0; }
+    body:not(.uk-dark) .cart-aside { background: #FFFFFF; border-color: #E2E8F0; box-shadow: 0 12px 32px rgba(15,23,42,0.08); }
+    body:not(.uk-dark) .hbadge { background: #F1F5F9; border-color: #E2E8F0; color: #334155; }
+    body:not(.uk-dark) .hbadge.gold { background: #FEF3C7; border-color: #F59E0B; color: #92400E; }
+    body:not(.uk-dark) .plaza-card { background: #FFFFFF; border-color: #E2E8F0; box-shadow: var(--shadow-card); }
+    body:not(.uk-dark) .plaza-kicker { color: #0284C7; }
+    body:not(.uk-dark) .plaza-cta { background: #070D19; border-color: #070D19; color: #FFFFFF; }
+    body:not(.uk-dark) .promo-ribbon { background: linear-gradient(90deg, #070D19, #0F2342, #070D19); border-bottom-color: rgba(56,189,248,0.35); }
+    body:not(.uk-dark) .how-section { background: #070D19; color: #F8FAFC; }
+    body:not(.uk-dark) .how-section h3, body:not(.uk-dark) .how-section h4, body:not(.uk-dark) .how-section h5 { color: #FFFFFF; }
+    body:not(.uk-dark) .how-section .hbadge.gold { background: rgba(245,158,11,0.18); border-color: rgba(245,158,11,0.5); color: #FDE68A; }
+    body:not(.uk-dark) .modal { background: #FFFFFF; color: #0F172A; border-color: #CBD5E1; }
+    body:not(.uk-dark) .modal-close { background: #F1F5F9; color: #0F172A; border-color: #CBD5E1; }
+    body:not(.uk-dark) .fld { background: #F8FAFC; color: #0F172A; border-color: #CBD5E1; }
+    body:not(.uk-dark) .seg-btn, body:not(.uk-dark) .tip-btn { background: #F8FAFC; color: #334155; border-color: #CBD5E1; }
+    body:not(.uk-dark) .sum-box { background: #F8FAFC; border-color: #E2E8F0; }
+    body:not(.uk-dark) .sum-row { color: #334155; }
+    .uk-spot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 14px; width: 100%; }
+    .uk-spot-grid .plaza-card { width: 100%; flex: none; min-height: 112px; }
+    .ue-brand-img { width: 32px; height: 32px; border-radius: 9px; object-fit: cover; display: block; box-shadow: 0 3px 10px rgba(7,13,25,0.22); }
+    .eco-app-png { width: 48px; height: 48px; border-radius: 14px; object-fit: cover; display: block; box-shadow: 0 8px 20px rgba(0,0,0,0.42); }
+
     @media (min-width: 1025px) { .bar { display: none !important; } }
     @media (max-width: 1024px) {
       .main-shell { grid-template-columns: 1fr; padding: 0 14px; }
@@ -520,7 +577,7 @@
       const trackAdMetric = (adId, kind = 'IMPRESSION') => {
         try {
           if (!adId) return;
-          fetch(`${SB_BASE}/functions/v1/plaza-qr?promo_ping=1`, {
+          fetch(`${SB_BASE}/functions/v1/plaza-qr?spot_ev=1`, {
             method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
             body: JSON.stringify({ adId, kind })
           }).catch(() => {});
@@ -660,7 +717,7 @@
           <header class="ue-header">
             <div class="ue-header-in">
               <a class="ue-brand" href="${esc(installUrl)}" target="_blank" rel="noopener">
-                <span class="ue-brand-badge">U</span>
+                <img src="./assets/icon-unikora-global.png" alt="UNIKORA" class="ue-brand-img" onerror="this.outerHTML='<span class=ue-brand-badge>U</span>'"/>
                 <span>UNIKORA</span>
               </a>
               ${!isAppt && !isMob ? `
@@ -676,6 +733,7 @@
               <div class="ue-hdr-actions">
                 <button id="btnSchedule" type="button" class="tbtn">🕒 Horarios</button>
                 <button id="btnShowQr" type="button" class="tbtn">📱 QR</button>
+                <button id="btnThemeMode" type="button" class="tbtn" title="Cambiar tema claro u oscuro">🌙</button>
                 <button id="btnShareLink" type="button" class="tbtn">🔗</button>
                 <a href="${esc(installUrl)}" target="_blank" rel="noopener" class="tbtn pri">📲 App Plaza</a>
               </div>
@@ -716,7 +774,7 @@
             <div id="liveTracker" class="tracker-banner full-span"></div>
 
             <div class="catalog-col">
-              ${heroAds.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">✨ Destacados de Plaza UNIKORA</span><span class="sec-sub">Ecosistema local 0% comisión</span></div><div id="plazaAdsRow" class="hscroll"></div></section>` : ''}
+              ${heroAds.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">✨ Destacados de Plaza UNIKORA</span><span class="sec-sub">Ecosistema local 0% comisión</span></div><div id="plazaAdsRow" class="uk-spot-grid"></div></section>` : ''}
               ${stories.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">📸 Historias 24h</span><span class="sec-sub">${stories.length} activa(s)</span></div><div id="storiesRow" class="hscroll"></div></section>` : ''}
               ${promos.length > 0 ? `<section class="plaza-showcase"><div class="sec-head"><span class="sec-title">🏷️ Promociones de ${esc(biz.business_name)}</span><span class="sec-sub">Toca un cupón para aplicarlo</span></div><div id="promosRow" class="hscroll"></div></section>` : ''}
 
@@ -756,25 +814,25 @@
                 </div>
                 <div class="eco-apps-grid">
                   <div class="eco-app-card">
-                    <div class="eco-app-ico" style="background:linear-gradient(135deg,#F97316,#EC4899);">🛍️</div>
+                    <img src="./assets/icon-plaza-clientes.png" alt="Plaza UNIKORA" class="eco-app-png" loading="lazy" onerror="this.style.display='none'"/>
                     <div class="eco-app-tag">Compradores</div>
                     <h5>Plaza UNIKORA Clientes</h5>
                     <p>Explora 50 giros locales, arma carritos multi-tienda y sigue tu entrega en mapa GPS 3D.</p>
                   </div>
                   <div class="eco-app-card">
-                    <div class="eco-app-ico" style="background:linear-gradient(135deg,#10B981,#06B6D4);">📱</div>
+                    <img src="./assets/icon-negocios.png" alt="UNIKORA Negocios" class="eco-app-png" loading="lazy" onerror="this.style.display='none'"/>
                     <div class="eco-app-tag">Comercios</div>
                     <h5>UNIKORA Negocios</h5>
                     <p>Recibe pedidos web y de Plaza con 0% comisión, gestiona inventario, citas, KDS y clientes.</p>
                   </div>
                   <div class="eco-app-card">
-                    <div class="eco-app-ico" style="background:linear-gradient(135deg,#38BDF8,#6366F1);">💻</div>
+                    <img src="./assets/icon-caja-pos.png" alt="Caja POS PC Pro" class="eco-app-png" loading="lazy" onerror="this.style.display='none'"/>
                     <div class="eco-app-tag">Mostrador PC</div>
                     <h5>Caja POS PC Pro</h5>
                     <p>Punto de venta Windows offline con escáner USB, báscula, tickets térmicos y Corte X/Z.</p>
                   </div>
                   <div class="eco-app-card">
-                    <div class="eco-app-ico" style="background:linear-gradient(135deg,#F59E0B,#EA580C);">🛵</div>
+                    <img src="./assets/icon-flotilla.png" alt="Flotilla Reparto" class="eco-app-png" loading="lazy" onerror="this.style.display='none'"/>
                     <div class="eco-app-tag">Logística Local</div>
                     <h5>Flotilla Reparto</h5>
                     <p>Repartidores locales con 100% de sus fletes, alertas en tiempo real y ruta optimizada.</p>
@@ -846,7 +904,7 @@
         }
         if (howAds.length > 0) {
           const slot = document.getElementById('howVideoSlot');
-          const r = document.createElement('div'); r.className = 'hscroll'; r.style.marginTop = '12px';
+          const r = document.createElement('div'); r.className = 'uk-spot-grid'; r.style.marginTop = '12px';
           howAds.forEach((ad) => r.appendChild(renderAdCard(ad)));
           slot.appendChild(r);
         }
@@ -857,6 +915,20 @@
           if (bd) bd.className = 'ue-mode-btn' + (deliveryMode === 'DELIVERY' ? ' act' : '');
           if (bp) bp.className = 'ue-mode-btn' + (deliveryMode === 'PICKUP' ? ' act' : '');
         };
+        try {
+          const savedDark = localStorage.getItem('uk_store_theme_v1') === 'dark';
+          document.body.classList.toggle('uk-dark', savedDark);
+          const tb = document.getElementById('btnThemeMode');
+          if (tb) {
+            tb.textContent = savedDark ? '☀️' : '🌙';
+            tb.onclick = () => {
+              const nextDark = !document.body.classList.contains('uk-dark');
+              document.body.classList.toggle('uk-dark', nextDark);
+              tb.textContent = nextDark ? '☀️' : '🌙';
+              try { localStorage.setItem('uk_store_theme_v1', nextDark ? 'dark' : 'light'); } catch {}
+            };
+          }
+        } catch {}
         if (document.getElementById('hdrDelBtn')) {
           document.getElementById('hdrDelBtn').onclick = () => { deliveryMode = 'DELIVERY'; syncHdrMode(); renderBar(); };
           document.getElementById('hdrPickBtn').onclick = () => { deliveryMode = 'PICKUP'; syncHdrMode(); renderBar(); };
@@ -1124,8 +1196,8 @@
               midInserted = true;
               const midWrap = document.createElement('div');
               midWrap.className = 'mid-feed-slot';
-              midWrap.innerHTML = '<div class="sec-head" style="margin-bottom:8px;"><span class="sec-title">📢 Recomendado en Plaza UNIKORA</span><span class="sec-sub">Zona Intermedia</span></div><div class="hscroll"></div>';
-              const hs = midWrap.querySelector('.hscroll');
+              midWrap.innerHTML = '<div class="sec-head" style="margin-bottom:8px;"><span class="sec-title">✨ Recomendado en Plaza UNIKORA</span><span class="sec-sub">Destacado local</span></div><div class="uk-spot-grid"></div>';
+              const hs = midWrap.querySelector('.uk-spot-grid');
               midFeedAds.forEach((ad) => hs.appendChild(renderAdCard(ad)));
               el.appendChild(midWrap);
             }
