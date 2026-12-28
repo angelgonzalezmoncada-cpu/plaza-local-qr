@@ -610,6 +610,10 @@
           <button type="button" class="tip-btn" data-tip="30">$30</button>
         </div>
       </div>
+      <label id="ckAge18Wrap" style="display:none;align-items:center;gap:8px;padding:9px 12px;margin-bottom:8px;border-radius:12px;background:rgba(220,38,38,.09);border:1px solid rgba(220,38,38,.45);font-size:12px;font-weight:700;color:var(--ink);cursor:pointer;">
+        <input id="ckAge18" type="checkbox" /> 🔞 Confirmo ser mayor de 18 años (presentaré INE vigente al recibir) *
+      </label>
+      <input id="ckRxFolio" class="fld" type="text" maxlength="60" placeholder="💊 Folio de Receta Médica (opcional en venta libre)" style="display:none;" />
       <input id="ckNote" class="fld" type="text" maxlength="180" placeholder="Notas adicionales (sin cebolla, piso/maniobra, placas, talla...)" />
       <div id="ckSummary" class="sum-box"></div>
       <button id="ckSubmitDirect" class="bar-btn" type="button">🚀 Enviar Pedido Directo a Caja (Tiempo Real)</button>
@@ -1753,6 +1757,13 @@
         const refreshCheckoutUi = () => {
           const s = buildOrderSummary();
           document.getElementById('ckTitle').textContent = isAppt ? '📅 Confirmar Cita en Agenda' : isMob ? '🚐 Confirmar Solicitud de Movilidad' : isHeavy ? '🚚 Confirmar Pedido / Flete' : '🚀 Confirmar Pedido Directo';
+          const submitLabel = isAppt ? '📅 Confirmar Cita en Agenda (Tiempo Real)' : isMob ? '🚐 Solicitar Unidad Ahora (Tiempo Real)' : isHeavy ? '🚚 Enviar Pedido / Flete a Caja' : '🚀 Enviar Pedido Directo a Caja (Tiempo Real)';
+          const subBtnEl = document.getElementById('ckSubmitDirect');
+          if (subBtnEl && !subBtnEl.disabled) subBtnEl.textContent = submitLabel;
+          const ageWrap = document.getElementById('ckAge18Wrap');
+          if (ageWrap) ageWrap.style.display = indCode === 'licoreria' ? 'flex' : 'none';
+          const rxInp = document.getElementById('ckRxFolio');
+          if (rxInp) rxInp.style.display = indCode === 'farmacia' ? 'block' : 'none';
           const seg = document.getElementById('ckModeSeg');
           const locSeg = document.getElementById('ckLocSeg');
           const addrRow = document.getElementById('ckAddrRow');
@@ -1896,6 +1907,9 @@
           if (cName.length < 2 || cPhone.length < 7) { showToast('⚠️ Escribe tu nombre y teléfono (mín. 7 dígitos)'); return; }
           if (!isAppt && !isMob && deliveryMode === 'DELIVERY' && cAddr.length < 4) { showToast('⚠️ Escribe tu dirección de entrega'); return; }
           if (isAppt && serviceLocation === 'AT_HOME' && cAddr.length < 4) { showToast('⚠️ Escribe tu domicilio para la cita'); return; }
+          const age18Ok = Boolean(document.getElementById('ckAge18')?.checked);
+          if (indCode === 'licoreria' && !age18Ok) { showToast('🔞 Confirma mayoría de edad (+18) para continuar'); return; }
+          const rxFolioVal = (document.getElementById('ckRxFolio')?.value || '').trim();
           try { localStorage.setItem(PROF_KEY, JSON.stringify({ name: cName, phone: cPhone, addr: cAddr })); } catch {}
           const btnSub = document.getElementById('ckSubmitDirect');
           btnSub.disabled = true; btnSub.textContent = '⏳ Enviando en Tiempo Real...';
@@ -1915,6 +1929,7 @@
                 appointmentTime: isAppt ? apptTimeVal : '',
                 specialistName: isAppt ? apptSpecialistVal : '',
                 serviceLocation: isAppt ? serviceLocation : 'IN_STORE',
+                clientDeclared18Plus: age18Ok, rxFolio: rxFolioVal,
                 mobilityRoute: cMob, items: sOrd.payloadItems,
                 visitorId: anonVisitorId, sourceChannel: trafficSource, deviceType
               })
@@ -1940,7 +1955,7 @@
           } catch {
             showToast('⚠️ Error de red; intenta de nuevo o usa WhatsApp');
           } finally {
-            btnSub.disabled = false; btnSub.textContent = '🚀 Enviar Pedido Directo a Caja (Tiempo Real)';
+            btnSub.disabled = false; btnSub.textContent = isAppt ? '📅 Confirmar Cita en Agenda (Tiempo Real)' : isMob ? '🚐 Solicitar Unidad Ahora (Tiempo Real)' : isHeavy ? '🚚 Enviar Pedido / Flete a Caja' : '🚀 Enviar Pedido Directo a Caja (Tiempo Real)';
           }
         };
 
