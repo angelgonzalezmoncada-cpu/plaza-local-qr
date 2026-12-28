@@ -2469,9 +2469,10 @@
             Object.keys(cart).forEach((k) => { delete cart[k]; });
             renderGrid(); renderBar();
             document.getElementById('checkoutModal').classList.remove('open');
+            const linkedTxt = res.linkedPlazaAccount ? ' · 🔗 Enlazado a tu cuenta Plaza' : '';
             showToast(isResHybrid
-              ? `✅ ¡Cita ${res.appointmentFolio} + Pedido ${res.physicalOrderFolio} confirmados! PIN: ${res.pickupCode}`
-              : `✅ ¡Confirmado ${res.folio}! PIN: ${res.pickupCode}`);
+              ? `✅ ¡Cita ${res.appointmentFolio} + Pedido ${res.physicalOrderFolio} confirmados! PIN: ${res.pickupCode}${linkedTxt}`
+              : `✅ ¡Confirmado ${res.folio}! PIN: ${res.pickupCode}${linkedTxt}`);
             if (sOrd.hasApptItems) fetchBusySlotsForDate(apptDateVal);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } catch {
