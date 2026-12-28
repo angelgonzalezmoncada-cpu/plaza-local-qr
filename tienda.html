@@ -804,6 +804,21 @@
         }
 
         const items = (Array.isArray(data.items) ? data.items : []).filter((p) => p && p.available !== false && Number(p.effective_stock ?? 1) > 0);
+        // HF202: Clasificacion Hibrida Real por Articulo (Servicios de Cita vs Productos Fisicos en el mismo negocio)
+        const APPT_UNIT_SET = new Set(['cita', 'servicio', 'sesion', 'sesión', 'consulta', 'turno', 'hora']);
+        const PHYS_UNIT_SET = new Set(['pza', 'pieza', 'kg', 'g', 'gr', 'lt', 'l', 'ml', 'caja', 'bolsa', 'paquete', 'frasco', 'tubo', 'botella', 'par', 'kit', 'set', 'bulto', 'saco', 'garrafon', 'garrafón', 'm', 'm2', 'rollo', 'lote']);
+        const isAppointmentItem = (it) => {
+          const u = String(it?.unit || '').trim().toLowerCase();
+          if (APPT_UNIT_SET.has(u)) return true;
+          if (PHYS_UNIT_SET.has(u)) return false;
+          if (!isAppt) return false;
+          const catLow = String(it?.category || '').toLowerCase();
+          if (/producto|cuidado|tienda|venta|accesorio|shampoo|aceite|crema|kit|alimento|croqueta|refacci/.test(catLow)) return false;
+          return true;
+        };
+        const hasAnyApptInCatalog = items.some((it) => isAppointmentItem(it));
+        const hasAnyPhysInCatalog = items.some((it) => !isAppointmentItem(it));
+        const isHybridCatalog = hasAnyApptInCatalog && hasAnyPhysInCatalog;
         const promos = Array.isArray(data.promotions) ? data.promotions : [];
         const stories = Array.isArray(data.stories) ? data.stories : [];
         const weatherAlerts = Array.isArray(data.weatherAlerts) ? data.weatherAlerts : [];
@@ -930,7 +945,7 @@
                 <input id="searchBox" class="search" type="search" placeholder="${isAppt ? 'Buscar servicio o tratamiento...' : isMob ? 'Buscar destino o tarifa...' : `Buscar en ${esc(biz.business_name)}...`}" />
               </div>
               <div class="ue-hdr-actions">
-                <button id="btnMyOrders" type="button" class="tbtn">📦 Pedidos ${orderHist.length > 0 ? `<span class="tbtn-badge" id="ordHistBadge">${orderHist.length}</span>` : '<span class="tbtn-badge" id="ordHistBadge" style="display:none;">0</span>'}</button>
+                <button id="btnMyOrders" type="button" class="tbtn">${isAppt ? '📅 Mis Citas' : isMob ? '🚐 Mis Viajes' : '📦 Pedidos'} ${orderHist.length > 0 ? `<span class="tbtn-badge" id="ordHistBadge">${orderHist.length}</span>` : '<span class="tbtn-badge" id="ordHistBadge" style="display:none;">0</span>'}</button>
                 <button id="btnSchedule" type="button" class="tbtn">🕒 Horarios</button>
                 <button id="btnShowQr" type="button" class="tbtn">📱 QR</button>
                 <button id="btnThemeMode" type="button" class="tbtn" title="Cambiar modo claro u oscuro">🌙</button>
@@ -1280,7 +1295,7 @@
           document.getElementById('hdrPickBtn').onclick = () => { deliveryMode = 'PICKUP'; syncHdrMode(); renderBar(); };
         }
 
-        // LIVE 5-STAGE FLEET TRACKER + DRIVER TELEMETRY + CANCEL + POST-DELIVERY RATING
+        // HF200: SEGUIMIENTO INTELIGENTE POR ARQUETIPO (CITAS AGENDA / RECOGER EN LOCAL / MOVILIDAD / FLOTILLA DELIVERY)
         const STATUS_MAP = {
           PENDING_STORE:    { idx: 0, label: 'Recibido en Caja' },
           PREPARING:        { idx: 1, label: 'En Preparación' },
@@ -1289,6 +1304,51 @@
           IN_TRANSIT:       { idx: 3, label: 'Repartidor en camino a tu domicilio' },
           DELIVERED:        { idx: 4, label: 'Entregado' },
           CANCELLED:        { idx: -1, label: 'Cancelado' }
+        };
+        const PICKUP_STATUS_MAP = {
+          PENDING_STORE:    { idx: 0, label: 'Recibido en Caja' },
+          PREPARING:        { idx: 1, label: 'Preparando tu pedido' },
+          READY_FOR_PICKUP: { idx: 2, label: '🛍️ ¡Listo para recoger en mostrador!' },
+          DELIVERED:        { idx: 3, label: 'Entregado en local' },
+          CANCELLED:        { idx: -1, label: 'Cancelado' }
+        };
+        const APPT_STATUS_MAP = {
+          PENDING:          { idx: 0, label: 'Cita solicitada · Por confirmar en agenda' },
+          PENDING_STORE:    { idx: 0, label: 'Cita solicitada · Por confirmar en agenda' },
+          CONFIRMED:        { idx: 1, label: '✅ Cita confirmada en agenda' },
+          PREPARING:        { idx: 1, label: '✅ Cita confirmada en agenda' },
+          IN_PROGRESS:      { idx: 2, label: '💅 En atención ahora' },
+          READY_FOR_PICKUP: { idx: 2, label: '💅 En atención / Lista en estudio' },
+          COMPLETED:        { idx: 3, label: '🎉 Cita completada' },
+          DELIVERED:        { idx: 3, label: '🎉 Cita completada' },
+          NO_SHOW:          { idx: -1, label: 'No asistió' },
+          CANCELLED:        { idx: -1, label: 'Cita cancelada' }
+        };
+        const MOB_STATUS_MAP = {
+          PENDING_STORE:    { idx: 0, label: 'Solicitud recibida en base' },
+          PREPARING:        { idx: 1, label: 'Asignando unidad / chofer' },
+          READY_FOR_PICKUP: { idx: 1, label: 'Unidad asignada' },
+          ASSIGNED_PICKUP:  { idx: 2, label: 'Unidad en camino al punto' },
+          IN_TRANSIT:       { idx: 2, label: 'Viaje / servicio en curso' },
+          DELIVERED:        { idx: 3, label: 'Servicio finalizado' },
+          CANCELLED:        { idx: -1, label: 'Solicitud cancelada' }
+        };
+        const resolveTrackedKind = (ord) => {
+          const fol = String(ord?.folio || '').toUpperCase();
+          if (ord?.kind === 'APPOINTMENT' || ord?.kind === 'HYBRID' || fol.startsWith('CITA-') || ord?.appointment_date || ord?.industry_meta_json?.appointmentSlot) return 'APPOINTMENT';
+          if (ord?.kind === 'DELIVERY' || String(ord?.delivery_type || '').toUpperCase() === 'DELIVERY') return 'DELIVERY';
+          if (ord?.kind === 'PICKUP' || String(ord?.delivery_type || '').toUpperCase() === 'PICKUP') return 'PICKUP';
+          if (isMob || ord?.kind === 'MOBILITY') return 'MOBILITY';
+          if (isAppt) return 'APPOINTMENT';
+          return 'DELIVERY';
+        };
+        const getTrackedStatusInfo = (ord) => {
+          const kind = resolveTrackedKind(ord);
+          const code = String(ord?.status || (kind === 'APPOINTMENT' ? 'PENDING' : 'PENDING_STORE')).toUpperCase();
+          if (kind === 'APPOINTMENT') return { kind, code, st: APPT_STATUS_MAP[code] || APPT_STATUS_MAP.PENDING, steps: ['1. Solicitada', '2. Confirmada', '3. En Atención', '4. Completada'] };
+          if (kind === 'MOBILITY') return { kind, code, st: MOB_STATUS_MAP[code] || MOB_STATUS_MAP.PENDING_STORE, steps: ['1. Recibida', '2. Unidad Asignada', '3. En Camino', '4. Finalizada'] };
+          if (kind === 'PICKUP') return { kind, code, st: PICKUP_STATUS_MAP[code] || PICKUP_STATUS_MAP.PENDING_STORE, steps: ['1. Recibido', '2. Preparando', '3. Listo en Local', '4. Entregado'] };
+          return { kind: 'DELIVERY', code, st: STATUS_MAP[code] || STATUS_MAP.PENDING_STORE, steps: ['1. Recibido', '2. Preparando', '3. Listo', '4. En Camino', '5. Entregado'] };
         };
         let activeTrackedOrder = null;
 
@@ -1332,10 +1392,28 @@
           activeTrackedOrder = ord;
           const box = document.getElementById('liveTracker');
           if (!box || !ord || !ord.folio) return;
-          const stCode = String(ord.status || 'PENDING_STORE').toUpperCase();
-          const st = STATUS_MAP[stCode] || STATUS_MAP.PENDING_STORE;
-          const stepLabels = ['1. Recibido', '2. Preparando', '3. Listo', '4. En Camino', '5. Entregado'];
-          const drv = ord.driver || (ord.assigned_driver_name ? { name: ord.assigned_driver_name } : null);
+          const { kind, code: stCode, st, steps: stepLabels } = getTrackedStatusInfo(ord);
+          const isApptTrk = kind === 'APPOINTMENT';
+          const isPickupTrk = kind === 'PICKUP';
+          const isMobTrk = kind === 'MOBILITY';
+          const trkTitle = isApptTrk
+            ? '📅 SEGUIMIENTO DE TU CITA EN VIVO'
+            : isMobTrk
+              ? '🚐 SOLICITUD DE MOVILIDAD EN VIVO'
+              : isPickupTrk
+                ? '🛍️ PEDIDO PARA RECOGER EN LOCAL'
+                : '📡 SEGUIMIENTO FLOTILLA EN VIVO';
+          const apptWhenTxt = ord.appointment_date
+            ? `${ord.appointment_date}${ord.appointment_time ? ` · ${ord.appointment_time}` : ''}`
+            : String(ord.industry_meta_json?.appointmentSlot || '').trim();
+          const apptLocLabel = ord.service_location === 'AT_HOME' ? '🚗 A Domicilio' : '🏠 En Estudio';
+          const canCancelNow = isApptTrk
+            ? ['PENDING', 'CONFIRMED', 'PENDING_STORE'].includes(stCode)
+            : stCode === 'PENDING_STORE';
+          const canRateNow = isApptTrk
+            ? ['COMPLETED', 'DELIVERED'].includes(stCode)
+            : stCode === 'DELIVERED';
+          const drv = !isApptTrk && !isPickupTrk ? (ord.driver || (ord.assigned_driver_name ? { name: ord.assigned_driver_name } : null)) : null;
           const mapCoords = drv?.lat && drv?.lng
             ? `https://www.google.com/maps/search/?api=1&query=${drv.lat},${drv.lng}`
             : (ord.storeCoords?.lat && ord.storeCoords?.lng ? `https://www.google.com/maps/search/?api=1&query=${ord.storeCoords.lat},${ord.storeCoords.lng}` : '');
@@ -1343,14 +1421,19 @@
           box.innerHTML = `
             <div class="trk-top">
               <div>
-                <div style="font-size:11.5px;font-weight:900;color:#059669;text-transform:uppercase;">📡 SEGUIMIENTO FLOTILLA EN VIVO · FOLIO <span style="font-family:monospace;color:var(--ink);">${esc(ord.folio)}</span></div>
+                <div style="font-size:11.5px;font-weight:900;color:${isApptTrk ? 'var(--brand)' : '#059669'};text-transform:uppercase;">${trkTitle} · FOLIO <span style="font-family:monospace;color:var(--ink);">${esc(ord.folio)}</span></div>
                 <div style="font-size:14px;font-weight:800;color:var(--ink);margin-top:3px;">${esc(st.label)}</div>
+                ${isApptTrk && (apptWhenTxt || ord.items_summary) ? `<div style="font-size:12px;color:var(--muted);margin-top:3px;font-weight:700;">${apptWhenTxt ? `🗓️ ${esc(apptWhenTxt)} · ${apptLocLabel}` : apptLocLabel}${ord.specialist_name ? ` · 👤 ${esc(ord.specialist_name)}` : ''}${ord.items_summary ? ` · ${esc(ord.items_summary)}` : ''}</div>` : ''}
               </div>
               <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                ${ord.etaMinutes ? `<span class="eta-pill">⏱️ ETA ~${Number(ord.etaMinutes)} min</span>` : ''}
-                ${ord.pickup_code ? `<span style="padding:6px 11px;border-radius:10px;background:#FEF3C7;color:#92400E;font-family:monospace;font-weight:900;font-size:13px;">PIN: ${esc(ord.pickup_code)}</span>` : ''}
-                ${stCode === 'PENDING_STORE' ? `<button type="button" id="btnCancelOrd" class="tbtn" style="border-color:#DC2626;color:#DC2626;">✕ Cancelar</button>` : ''}
-                ${stCode === 'DELIVERED' ? `<button type="button" id="btnRateOrd" class="tbtn pri">⭐ Calificar</button>` : ''}
+                ${!isApptTrk && ord.etaMinutes ? `<span class="eta-pill">⏱️ ${isPickupTrk ? 'Listo en' : 'ETA'} ~${Number(ord.etaMinutes)} min</span>` : ''}
+                ${isApptTrk && apptWhenTxt ? `<span class="eta-pill" style="background:rgba(219,39,119,.18);color:#F9A8D4;border-color:rgba(219,39,119,.45);">🗓️ ${esc(apptWhenTxt)}</span>` : ''}
+                ${ord.pickup_code ? `<span style="padding:6px 11px;border-radius:10px;background:#FEF3C7;color:#92400E;font-family:monospace;font-weight:900;font-size:13px;">${isApptTrk ? 'CÓD' : 'PIN'}: ${esc(ord.pickup_code)}</span>` : ''}
+                ${canCancelNow ? `<button type="button" id="btnCancelOrd" class="tbtn" style="border-color:#DC2626;color:#DC2626;">✕ ${isApptTrk ? 'Cancelar Cita' : 'Cancelar'}</button>` : ''}
+                ${canRateNow ? `<button type="button" id="btnRateOrd" class="tbtn pri">⭐ Calificar</button>` : ''}
+                ${isApptTrk && mapCoords && ord.service_location !== 'AT_HOME' ? `<a href="${esc(mapCoords)}" target="_blank" rel="noopener" class="tbtn">📍 Cómo llegar</a>` : ''}
+                ${ord.linkedPhysicalOrder?.folio ? `<button type="button" id="btnSwitchLinkedPhys" class="tbtn pri">🛍️ Pedido ${esc(ord.linkedPhysicalOrder.folio)}</button>` : ''}
+                ${ord.linkedAppointmentOrder?.folio ? `<button type="button" id="btnSwitchLinkedAppt" class="tbtn pri">📅 Cita ${esc(ord.linkedAppointmentOrder.folio)}</button>` : ''}
                 <button type="button" id="btnHideTrk" class="tbtn">Ocultar</button>
               </div>
             </div>
@@ -1372,6 +1455,22 @@
             ` : ''}
           `;
           document.getElementById('btnHideTrk').onclick = () => { try { localStorage.removeItem(TRK_KEY); } catch {} box.classList.remove('show'); };
+          const btnSwP = document.getElementById('btnSwitchLinkedPhys');
+          if (btnSwP && ord.linkedPhysicalOrder) {
+            btnSwP.onclick = () => {
+              const tgt = { ...ord.linkedPhysicalOrder, linkedAppointmentOrder: { ...ord, linkedPhysicalOrder: null } };
+              try { localStorage.setItem(TRK_KEY, JSON.stringify(tgt)); } catch {}
+              renderTracker(tgt); pollSavedOrder();
+            };
+          }
+          const btnSwA = document.getElementById('btnSwitchLinkedAppt');
+          if (btnSwA && ord.linkedAppointmentOrder) {
+            btnSwA.onclick = () => {
+              const tgt = { ...ord.linkedAppointmentOrder, linkedPhysicalOrder: { ...ord, linkedAppointmentOrder: null } };
+              try { localStorage.setItem(TRK_KEY, JSON.stringify(tgt)); } catch {}
+              renderTracker(tgt); pollSavedOrder();
+            };
+          }
           const btnC = document.getElementById('btnCancelOrd');
           if (btnC) {
             btnC.onclick = async () => {
@@ -1415,14 +1514,14 @@
         document.getElementById('btnMyOrders').onclick = () => {
           const oc = document.getElementById('ordersContent');
           oc.innerHTML = `
-            <div class="modal-head"><h3 style="font-size:15.5px;font-weight:900;">📦 Mis Pedidos en ${esc(biz.business_name)}</h3><button type="button" class="modal-close" id="ordClose">✕</button></div>
+            <div class="modal-head"><h3 style="font-size:15.5px;font-weight:900;">${isAppt ? '📅 Mis Citas' : isMob ? '🚐 Mis Viajes' : '📦 Mis Pedidos'} en ${esc(biz.business_name)}</h3><button type="button" class="modal-close" id="ordClose">✕</button></div>
             ${orderHist.length === 0
               ? '<div style="text-align:center;padding:28px 10px;color:var(--muted);font-size:13px;">Aún no tienes pedidos registrados desde este dispositivo.</div>'
               : orderHist.map((o, i) => `
                 <div class="sum-box" style="margin-bottom:10px;">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
                     <strong style="font-family:monospace;color:var(--brand);">${esc(o.folio)}</strong>
-                    <span class="hbadge">${esc(STATUS_MAP[String(o.status || '').toUpperCase()]?.label || o.status || 'Enviado')}</span>
+                    <span class="hbadge">${esc(getTrackedStatusInfo(o).st.label || o.status || 'Enviado')}</span>
                   </div>
                   <div style="font-size:12px;color:var(--ink2);margin:6px 0;">${esc(o.items_summary || `${o.item_count || 1} artículo(s)`)}</div>
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px;">
@@ -1513,21 +1612,39 @@
         // ORDER SUMMARY & PRICING ENGINE
         const buildOrderSummary = () => {
           const entries = Object.entries(cart).filter(([, q]) => q > 0);
-          let sub = 0, cnt = 0; const lines = []; const payloadItems = [];
+          let sub = 0, cnt = 0, apptCount = 0, physCount = 0;
+          const lines = []; const payloadItems = [];
           entries.forEach(([id, q]) => {
             const it = items.find((x) => String(x.id) === String(id));
             if (!it) return;
+            const isItAppt = isAppointmentItem(it);
             cnt += q;
+            if (isItAppt) apptCount += q;
+            else physCount += q;
             const mods = Array.isArray(itemMods[id]) ? itemMods[id] : [];
             const modsPrice = mods.reduce((s, m) => s + Number(m.price || 0), 0);
             const lt = (Number(it.price || 0) + modsPrice) * q;
             sub += lt;
             const modsStr = mods.length ? ` [${mods.map((m) => m.name).join(', ')}]` : '';
             const nStr = itemNotes[id] ? ` (${itemNotes[id]})` : '';
-            lines.push(`${q}x ${it.name}${modsStr}${nStr} — ${fmt(lt)}`);
-            payloadItems.push({ id: it.id, name: it.name, qty: q, price: Number(it.price || 0), modifiers: mods, note: itemNotes[id] || '' });
+            const kindTag = isHybridCatalog ? (isItAppt ? '📅 ' : '🛍️ ') : '';
+            lines.push(`${kindTag}${q}x ${it.name}${modsStr}${nStr} — ${fmt(lt)}`);
+            payloadItems.push({
+              id: it.id, name: it.name, qty: q, unit: it.unit || '',
+              isAppointment: isItAppt, price: Number(it.price || 0),
+              modifiers: mods, note: itemNotes[id] || ''
+            });
           });
-          const fee = (!isAppt && !isMob && deliveryMode === 'DELIVERY') ? dynamicFee : 0;
+          const hasApptItems = apptCount > 0;
+          const hasPhysItems = physCount > 0;
+          const cartKind = (hasApptItems && hasPhysItems)
+            ? 'HYBRID'
+            : hasApptItems
+              ? 'APPOINTMENT'
+              : isMob
+                ? 'MOBILITY'
+                : 'ORDER';
+          const fee = (hasPhysItems && !isMob && deliveryMode === 'DELIVERY') ? dynamicFee : 0;
           let disc = 0;
           if (serverPromoDiscount != null) {
             disc = Math.min(sub + fee, Math.max(0, Number(serverPromoDiscount)));
@@ -1539,7 +1656,7 @@
             else disc = Math.min(sub, pval);
           }
           const total = Math.max(0, sub - disc + fee + tipAmount);
-          return { cnt, sub, disc, fee, tip: tipAmount, total, lines, payloadItems };
+          return { cnt, apptCount, physCount, hasApptItems, hasPhysItems, cartKind, sub, disc, fee, tip: tipAmount, total, lines, payloadItems };
         };
 
         const renderCats = () => {
@@ -1569,18 +1686,35 @@
         const renderBar = () => {
           const s = buildOrderSummary();
           const bar = document.getElementById('bar');
+          const barBtnEl = document.getElementById('btnOrder');
+          const dynCta = s.cartKind === 'HYBRID'
+            ? '📅 Confirmar Cita + Pedido'
+            : s.cartKind === 'APPOINTMENT'
+              ? '📅 Confirmar Cita'
+              : s.cartKind === 'MOBILITY'
+                ? '🚐 Solicitar Unidad'
+                : (isHeavy ? '🚚 Confirmar Pedido / Flete' : '🚀 Finalizar Pedido');
           if (s.cnt === 0) bar.style.display = 'none';
           else {
             bar.style.display = 'flex';
-            document.getElementById('barCount').textContent = `${s.cnt} ${isAppt ? 'servicio(s)' : 'artículo(s)'}`;
+            const cntLbl = s.cartKind === 'HYBRID'
+              ? `${s.apptCount} cita(s) + ${s.physCount} prod.`
+              : `${s.cnt} ${s.cartKind === 'APPOINTMENT' ? 'servicio(s)' : 'artículo(s)'}`;
+            document.getElementById('barCount').textContent = cntLbl;
             document.getElementById('barTotal').textContent = `${fmt(s.total)} MXN`;
+            if (barBtnEl) barBtnEl.textContent = dynCta;
           }
           const badge = document.getElementById('asideBadge');
           const abody = document.getElementById('asideBody');
           const atot = document.getElementById('asideTotals');
           const abtn = document.getElementById('asideCheckoutBtn');
+          if (abtn) abtn.textContent = dynCta;
+          const studioBox = document.getElementById('studioSlotsWrap');
+          if (studioBox && isAppt) {
+            studioBox.style.opacity = (s.cnt > 0 && !s.hasApptItems) ? '0.45' : '1';
+          }
           if (!abody) return;
-          badge.textContent = `${s.cnt} ${isAppt ? 'serv.' : 'art.'}`;
+          badge.textContent = s.cartKind === 'HYBRID' ? `${s.apptCount}c+${s.physCount}p` : `${s.cnt} ${s.cartKind === 'APPOINTMENT' ? 'serv.' : 'art.'}`;
           if (s.cnt === 0) {
             abody.innerHTML = `<div class="aside-empty">${isAppt ? '📅 Selecciona uno o más servicios y elige tu horario arriba.' : '🛍️ Tu carrito está vacío.<br/>Toca <strong>+</strong> en cualquier artículo para pedir directo a caja sin instalar app.'}</div>`;
             atot.innerHTML = ''; abtn.style.display = 'none';
@@ -1636,10 +1770,11 @@
           card.onclick = () => openDetail(it);
 
           const left = document.createElement('div'); left.className = 'card-left';
-          const stockHtml = (arch === 'retail' || arch === 'heavy')
-            ? `<span class="stock-pill">${Number(it.effective_stock || 0) > 0 && Number(it.effective_stock) < 999 ? `✓ ${it.effective_stock} disp.` : '✓ Disponible'}</span>`
+          const isItemAppt = isAppointmentItem(it);
+          const stockHtml = (!isItemAppt && (arch === 'retail' || arch === 'heavy' || isAppt))
+            ? `<span class="stock-pill">🛍️ Producto${Number(it.effective_stock || 0) > 0 && Number(it.effective_stock) < 999 ? ` · ${it.effective_stock} disp.` : ''}</span>`
             : '';
-          const durHtml = arch === 'studio' ? `<span class="dur-pill">⏱️ 45 min aprox.</span>` : '';
+          const durHtml = isItemAppt ? `<span class="dur-pill">📅 Cita · 45 min</span>` : '';
           left.innerHTML = `
             <div>
               ${stockHtml}${durHtml}
@@ -1756,8 +1891,21 @@
 
         const refreshCheckoutUi = () => {
           const s = buildOrderSummary();
-          document.getElementById('ckTitle').textContent = isAppt ? '📅 Confirmar Cita en Agenda' : isMob ? '🚐 Confirmar Solicitud de Movilidad' : isHeavy ? '🚚 Confirmar Pedido / Flete' : '🚀 Confirmar Pedido Directo';
-          const submitLabel = isAppt ? '📅 Confirmar Cita en Agenda (Tiempo Real)' : isMob ? '🚐 Solicitar Unidad Ahora (Tiempo Real)' : isHeavy ? '🚚 Enviar Pedido / Flete a Caja' : '🚀 Enviar Pedido Directo a Caja (Tiempo Real)';
+          const ckKind = s.cartKind;
+          document.getElementById('ckTitle').textContent = ckKind === 'HYBRID'
+            ? '📅 Confirmar Cita + 🛍️ Productos'
+            : ckKind === 'APPOINTMENT'
+              ? '📅 Confirmar Cita en Agenda'
+              : ckKind === 'MOBILITY'
+                ? '🚐 Confirmar Solicitud de Movilidad'
+                : isHeavy ? '🚚 Confirmar Pedido / Flete' : '🚀 Confirmar Pedido Directo';
+          const submitLabel = ckKind === 'HYBRID'
+            ? '📅 Confirmar Cita + Pedido (Tiempo Real)'
+            : ckKind === 'APPOINTMENT'
+              ? '📅 Confirmar Cita en Agenda (Tiempo Real)'
+              : ckKind === 'MOBILITY'
+                ? '🚐 Solicitar Unidad Ahora (Tiempo Real)'
+                : isHeavy ? '🚚 Enviar Pedido / Flete a Caja' : '🚀 Enviar Pedido Directo a Caja (Tiempo Real)';
           const subBtnEl = document.getElementById('ckSubmitDirect');
           if (subBtnEl && !subBtnEl.disabled) subBtnEl.textContent = submitLabel;
           const ageWrap = document.getElementById('ckAge18Wrap');
@@ -1769,14 +1917,23 @@
           const addrRow = document.getElementById('ckAddrRow');
           const apptInp = document.getElementById('ckAppt');
           const mobInp = document.getElementById('ckMobRoute');
-          if (isAppt) {
+          if (ckKind === 'APPOINTMENT') {
             seg.style.display = 'none'; locSeg.style.display = 'grid';
             document.getElementById('btnLocStore').className = 'seg-btn' + (serviceLocation === 'IN_STORE' ? ' act' : '');
             document.getElementById('btnLocHome').className = 'seg-btn' + (serviceLocation === 'AT_HOME' ? ' act' : '');
             addrRow.style.display = serviceLocation === 'AT_HOME' ? 'flex' : 'none';
             apptInp.style.display = 'block'; mobInp.style.display = 'none';
             if (apptTimeVal && !apptInp.value) apptInp.value = `${apptDateVal} ${apptTimeVal}${apptSpecialistVal ? ` · ${apptSpecialistVal}` : ''}`;
-          } else if (isMob) {
+          } else if (ckKind === 'HYBRID') {
+            seg.style.display = 'grid'; locSeg.style.display = 'grid';
+            document.getElementById('btnLocStore').className = 'seg-btn' + (serviceLocation === 'IN_STORE' ? ' act' : '');
+            document.getElementById('btnLocHome').className = 'seg-btn' + (serviceLocation === 'AT_HOME' ? ' act' : '');
+            document.getElementById('btnModeDel').className = 'seg-btn' + (deliveryMode === 'DELIVERY' ? ' act' : '');
+            document.getElementById('btnModePick').className = 'seg-btn' + (deliveryMode === 'PICKUP' ? ' act' : '');
+            addrRow.style.display = (deliveryMode === 'DELIVERY' || serviceLocation === 'AT_HOME') ? 'flex' : 'none';
+            apptInp.style.display = 'block'; mobInp.style.display = 'none';
+            if (apptTimeVal && !apptInp.value) apptInp.value = `${apptDateVal} ${apptTimeVal}${apptSpecialistVal ? ` · ${apptSpecialistVal}` : ''}`;
+          } else if (ckKind === 'MOBILITY') {
             seg.style.display = 'none'; locSeg.style.display = 'none'; addrRow.style.display = 'none'; apptInp.style.display = 'none'; mobInp.style.display = 'block';
           } else {
             seg.style.display = 'grid'; locSeg.style.display = 'none'; apptInp.style.display = 'none'; mobInp.style.display = 'none';
@@ -1905,8 +2062,9 @@
           const cPay = document.getElementById('ckPay').value || 'EFECTIVO';
           const cNote = (document.getElementById('ckNote').value || '').trim();
           if (cName.length < 2 || cPhone.length < 7) { showToast('⚠️ Escribe tu nombre y teléfono (mín. 7 dígitos)'); return; }
-          if (!isAppt && !isMob && deliveryMode === 'DELIVERY' && cAddr.length < 4) { showToast('⚠️ Escribe tu dirección de entrega'); return; }
-          if (isAppt && serviceLocation === 'AT_HOME' && cAddr.length < 4) { showToast('⚠️ Escribe tu domicilio para la cita'); return; }
+          if (sOrd.hasPhysItems && !isMob && deliveryMode === 'DELIVERY' && cAddr.length < 4) { showToast('⚠️ Escribe tu dirección de entrega para el envío'); return; }
+          if (sOrd.hasApptItems && (!apptDateVal || !apptTimeVal)) { showToast('📅 Elige fecha y horario disponible en la agenda para confirmar tu cita'); return; }
+          if (sOrd.hasApptItems && serviceLocation === 'AT_HOME' && cAddr.length < 4) { showToast('⚠️ Escribe tu domicilio para la cita'); return; }
           const age18Ok = Boolean(document.getElementById('ckAge18')?.checked);
           if (indCode === 'licoreria' && !age18Ok) { showToast('🔞 Confirma mayoría de edad (+18) para continuar'); return; }
           const rxFolioVal = (document.getElementById('ckRxFolio')?.value || '').trim();
@@ -1918,17 +2076,18 @@
               method: 'POST', headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
                 store: storeCode, customerName: cName, customerPhone: cPhone,
-                deliveryType: (isAppt || isMob) ? 'PICKUP' : deliveryMode,
+                bookingMode: sOrd.cartKind,
+                deliveryType: (sOrd.hasPhysItems && !isMob) ? deliveryMode : 'PICKUP',
                 deliveryAddress: cAddr || cMob, deliveryLat: userGps?.lat ?? null, deliveryLng: userGps?.lng ?? null,
                 paymentMethod: cPay, notes: cNote, promoCode: (appliedPromo?.coupon_code || document.getElementById('ckCoupon').value || '').trim().toUpperCase(),
                 discountAmount: sOrd.disc, deliveryFee: sOrd.fee, tipAmount: sOrd.tip,
                 includeCutlery: !(isFood && document.getElementById('chkCutlery') && !document.getElementById('chkCutlery').checked),
                 allergies: isFood ? (document.getElementById('inpAllergy')?.value || '').trim() : '',
-                appointmentSlot: cAppt,
-                appointmentDate: isAppt ? apptDateVal : '',
-                appointmentTime: isAppt ? apptTimeVal : '',
-                specialistName: isAppt ? apptSpecialistVal : '',
-                serviceLocation: isAppt ? serviceLocation : 'IN_STORE',
+                appointmentSlot: sOrd.hasApptItems ? cAppt : '',
+                appointmentDate: sOrd.hasApptItems ? apptDateVal : '',
+                appointmentTime: sOrd.hasApptItems ? apptTimeVal : '',
+                specialistName: sOrd.hasApptItems ? apptSpecialistVal : '',
+                serviceLocation: sOrd.hasApptItems ? serviceLocation : 'IN_STORE',
                 clientDeclared18Plus: age18Ok, rxFolio: rxFolioVal,
                 mobilityRoute: cMob, items: sOrd.payloadItems,
                 visitorId: anonVisitorId, sourceChannel: trafficSource, deviceType
@@ -1936,11 +2095,25 @@
             });
             const res = await r.json().catch(() => ({}));
             if (!r.ok || !res?.ok) { showToast(`⚠️ ${res?.error || 'No se pudo enviar directo a caja; puedes usar WhatsApp'}`); return; }
+            const isResHybrid = res.kind === 'HYBRID' && res.physicalOrder?.folio;
+            const isResAppt = res.kind === 'APPOINTMENT' || isResHybrid || String(res.folio || '').startsWith('CITA-');
             const ordSnap = {
-              folio: res.folio, status: res.status || 'PENDING_STORE', pickup_code: res.pickupCode,
+              folio: res.folio,
+              kind: res.kind || (isResAppt ? 'APPOINTMENT' : (isMob ? 'MOBILITY' : deliveryMode)),
+              delivery_type: isResAppt ? 'APPOINTMENT' : (res.physicalDeliveryType || (isMob ? 'MOBILITY' : deliveryMode)),
+              status: res.status || (isResAppt ? 'PENDING' : 'PENDING_STORE'),
+              pickup_code: res.pickupCode,
+              appointment_date: res.appointmentDate || (isResAppt ? apptDateVal : ''),
+              appointment_time: res.appointmentTime || (isResAppt ? apptTimeVal : ''),
+              specialist_name: res.specialistName || (isResAppt ? apptSpecialistVal : ''),
+              service_location: res.serviceLocation || (isResAppt ? serviceLocation : 'IN_STORE'),
               total_amount: res.totalAmount, item_count: sOrd.cnt,
-              items_summary: sOrd.lines.join(' · ').slice(0, 160), savedItems: sOrd.payloadItems
+              items_summary: sOrd.lines.join(' · ').slice(0, 160), savedItems: sOrd.payloadItems,
+              ...(isResHybrid ? { linkedPhysicalOrder: res.physicalOrder } : {})
             };
+            if (isResHybrid && res.physicalOrder) {
+              pushOrderHistory({ ...res.physicalOrder, linkedAppointmentOrder: { ...ordSnap, linkedPhysicalOrder: null } });
+            }
             try { localStorage.setItem(TRK_KEY, JSON.stringify(ordSnap)); } catch {}
             pushOrderHistory(ordSnap);
             const hb = document.getElementById('ordHistBadge');
@@ -1949,8 +2122,10 @@
             Object.keys(cart).forEach((k) => { delete cart[k]; });
             renderGrid(); renderBar();
             document.getElementById('checkoutModal').classList.remove('open');
-            showToast(`✅ ¡Confirmado ${res.folio}! PIN: ${res.pickupCode}`);
-            if (isAppt) fetchBusySlotsForDate(apptDateVal);
+            showToast(isResHybrid
+              ? `✅ ¡Cita ${res.appointmentFolio} + Pedido ${res.physicalOrderFolio} confirmados! PIN: ${res.pickupCode}`
+              : `✅ ¡Confirmado ${res.folio}! PIN: ${res.pickupCode}`);
+            if (sOrd.hasApptItems) fetchBusySlotsForDate(apptDateVal);
             window.scrollTo({ top: 0, behavior: 'smooth' });
           } catch {
             showToast('⚠️ Error de red; intenta de nuevo o usa WhatsApp');
