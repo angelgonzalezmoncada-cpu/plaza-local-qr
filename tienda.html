@@ -814,6 +814,82 @@
       body[data-arch="heavy"] .grid.grid-noimg { grid-template-columns: 1fr !important; }
     }
 
+
+    /* HF207: MOTOR CINEMATICO 60FPS DE HISTORIAS 24H EN TIENDA WEB */
+    @keyframes stRingPulse {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes stKenBurns {
+      0% { transform: scale(1) translate3d(0,0,0); }
+      100% { transform: scale(1.068) translate3d(0,-5px,0); }
+    }
+    @keyframes stSlideNext {
+      0% { opacity: .25; transform: translate3d(26px,0,0) scale(.975); }
+      100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+    }
+    @keyframes stSlidePrev {
+      0% { opacity: .25; transform: translate3d(-26px,0,0) scale(.975); }
+      100% { opacity: 1; transform: translate3d(0,0,0) scale(1); }
+    }
+    @keyframes stFloatEmo {
+      0% { opacity: .95; transform: translateY(0) scale(.75); }
+      45% { opacity: 1; transform: translateY(-68px) scale(1.25); }
+      100% { opacity: 0; transform: translateY(-145px) scale(.95); }
+    }
+    .story-pill {
+      position: relative;
+      transition: transform .22s cubic-bezier(.22,1,.36,1), box-shadow .22s ease;
+    }
+    .story-pill:hover { transform: translateY(-2px) scale(1.02); box-shadow: 0 8px 20px rgba(236,72,153,.22); }
+    .story-pill-ring {
+      width: 42px; height: 42px; border-radius: 999px; padding: 2px; flex-shrink: 0;
+      background: linear-gradient(135deg, #EC4899, #F59E0B, #06B6D4, #EC4899);
+      background-size: 220% 220%; animation: stRingPulse 3.2s ease-in-out infinite;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .story-pill-ring img { width: 100%; height: 100%; border-radius: 999px; object-fit: cover; background: #070D19; }
+    #storyModal .modal {
+      max-width: 430px; padding: 0 !important; border-radius: 28px; overflow: hidden;
+      background: #050A14; border: 1px solid rgba(255,255,255,.16);
+      height: 86vh; max-height: 780px; min-height: 520px; display: flex; flex-direction: column;
+      position: relative; touch-action: none;
+    }
+    .st-cinema-stage {
+      position: relative; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+      overflow: hidden; background: #050A14;
+    }
+    .st-bg-blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(26px); opacity: .52; transform: scale(1.22); pointer-events: none; }
+    .st-media-wrap {
+      position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 2;
+    }
+    .st-media-wrap.anim-next { animation: stSlideNext .28s cubic-bezier(.22,1,.36,1) both; }
+    .st-media-wrap.anim-prev { animation: stSlidePrev .28s cubic-bezier(.22,1,.36,1) both; }
+    .st-media-img { max-width: 100%; max-height: 78%; width: auto; height: auto; object-fit: contain; padding: 0 8px; animation: stKenBurns 6.5s ease-out forwards; will-change: transform; user-select: none; }
+    .st-media-img.paused { animation-play-state: paused; }
+    .st-vig-top { position: absolute; left: 0; right: 0; top: 0; height: 118px; background: linear-gradient(180deg, rgba(0,0,0,.82), transparent); z-index: 3; pointer-events: none; }
+    .st-vig-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(0deg, rgba(0,0,0,.95) 25%, transparent); z-index: 3; pointer-events: none; }
+    .st-hud { position: relative; z-index: 6; transition: opacity .2s ease; }
+    .st-hud.holding { opacity: .12; pointer-events: none; }
+    .st-bars { display: flex; gap: 4px; padding: 12px 14px 8px; }
+    .st-bar-track { flex: 1; height: 3.5px; border-radius: 999px; background: rgba(255,255,255,.26); overflow: hidden; }
+    .st-bar-fill { width: 100%; height: 100%; transform-origin: left center; will-change: transform; background: linear-gradient(90deg, #F472B6, #FBBF24, #38BDF8); }
+    .st-hdr { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 0 14px 8px; color: #FFFFFF; }
+    .st-foot { padding: 14px 16px 16px; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px; }
+    .st-reacts { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .st-emo-btn {
+      width: 36px; height: 36px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22);
+      background: rgba(0,0,0,.48); font-size: 16px; cursor: pointer; transition: transform .16s ease, border-color .16s ease;
+    }
+    .st-emo-btn:hover { transform: scale(1.14); border-color: #F472B6; }
+    .st-float-emo { position: absolute; bottom: 110px; z-index: 10; font-size: 28px; pointer-events: none; animation: stFloatEmo 1.05s cubic-bezier(.16,1,.3,1) forwards; }
+    .st-nav-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%); z-index: 7;
+      width: 36px; height: 36px; border-radius: 999px; border: 1px solid rgba(255,255,255,.24);
+      background: rgba(0,0,0,.52); color: #FFFFFF; font-weight: 900; cursor: pointer;
+    }
+
   </style>
 </head>
 <body>
@@ -1463,20 +1539,173 @@
           slot.appendChild(r);
         }
 
+        // HF207: Motor Cinematico 60fps de Historias 24h en Tienda Web (RAF 60fps + Swipe + Hold + Doble Toque + Reacciones)
+        let webStoryRaf = 0;
+        let webStoryIdx = 0;
+        let webStoryPaused = false;
+        let webStoryElapsed = 0;
+        let webStoryKeyHandler = null;
+        const closeWebStoryViewer = () => {
+          if (webStoryRaf) { cancelAnimationFrame(webStoryRaf); webStoryRaf = 0; }
+          if (webStoryKeyHandler) { window.removeEventListener('keydown', webStoryKeyHandler); webStoryKeyHandler = null; }
+          document.getElementById('storyModal')?.classList.remove('open');
+        };
+        const openWebStoryAt = (idxTarget, dir = 'open') => {
+          if (!stories.length) return;
+          if (idxTarget < 0 || idxTarget >= stories.length) { closeWebStoryViewer(); return; }
+          if (webStoryRaf) { cancelAnimationFrame(webStoryRaf); webStoryRaf = 0; }
+          webStoryIdx = idxTarget;
+          webStoryPaused = false;
+          webStoryElapsed = 0;
+          const st = stories[webStoryIdx];
+          const simg = safeImg(st.media_image_url);
+          // Precargar siguiente historia para cambio 0ms
+          if (stories[webStoryIdx + 1]) {
+            const nxtImg = safeImg(stories[webStoryIdx + 1].media_image_url);
+            if (nxtImg) { try { const im = new Image(); im.src = nxtImg; } catch {} }
+          }
+          const sc = document.getElementById('storyContent');
+          const animCls = dir === 'prev' ? 'anim-prev' : dir === 'next' ? 'anim-next' : '';
+          sc.innerHTML = `
+            <div class="st-cinema-stage" id="stCinemaStage">
+              ${simg ? `<img src="${esc(simg)}" alt="" aria-hidden="true" class="st-bg-blur" onerror="this.style.display='none'"/>` : ''}
+              <div class="st-media-wrap ${animCls}" id="stTapZone">
+                ${simg ? `<img src="${esc(simg)}" alt="${esc(st.title || '')}" id="stMediaImg" class="st-media-img" onerror="this.style.display='none'"/>` : '<div style="font-size:64px;">🔥</div>'}
+              </div>
+              <div class="st-vig-top"></div>
+              <div class="st-vig-bot"></div>
+              ${webStoryIdx > 0 ? '<button type="button" class="st-nav-arrow" id="stPrevBtn" style="left:10px;" aria-label="Anterior">◀</button>' : ''}
+              ${webStoryIdx < stories.length - 1 ? '<button type="button" class="st-nav-arrow" id="stNextBtn" style="right:10px;" aria-label="Siguiente">▶</button>' : ''}
+              <div class="st-hud" id="stHudTop">
+                <div class="st-bars">
+                  ${stories.map((_, i) => `<div class="st-bar-track"><div class="st-bar-fill" id="stBarFill_${i}" style="transform:scaleX(${i < webStoryIdx ? 1 : 0});${i < webStoryIdx ? 'background:#FFFFFF;' : ''}"></div></div>`).join('')}
+                </div>
+                <div class="st-hdr">
+                  <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                    <div class="story-pill-ring" style="width:34px;height:34px;">${logoUrl ? `<img src="${esc(logoUrl)}" alt=""/>` : '<span style="font-size:14px;">📸</span>'}</div>
+                    <div style="min-width:0;">
+                      <div style="font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(biz.business_name)}</div>
+                      <div style="font-size:10px;color:#FDE68A;font-weight:700;">Historia ${webStoryIdx + 1}/${stories.length} · 24h</div>
+                    </div>
+                  </div>
+                  <div style="display:flex;gap:6px;flex-shrink:0;">
+                    <button type="button" id="stPauseBtn" class="modal-close" style="background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.22);">⏸</button>
+                    <button type="button" id="stClose" class="modal-close" style="background:rgba(0,0,0,.55);color:#fff;border-color:rgba(255,255,255,.22);">✕</button>
+                  </div>
+                </div>
+              </div>
+              <div class="st-hud st-foot" id="stHudBot">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div style="min-width:0;">
+                    <div style="font-size:15.5px;font-weight:900;line-height:1.2;">${esc(st.title || biz.business_name)}</div>
+                    ${st.headline ? `<div style="font-size:12px;color:#E2E8F0;margin-top:3px;line-height:1.35;">${esc(st.headline)}</div>` : ''}
+                  </div>
+                  ${Number(st.cta_price_mxn || 0) > 0 ? `<span style="padding:4px 10px;border-radius:12px;background:rgba(16,185,129,.22);border:1px solid rgba(52,211,153,.55);color:#6EE7B7;font-weight:900;font-size:14px;flex-shrink:0;">${fmt(st.cta_price_mxn)}</span>` : ''}
+                </div>
+                <div class="st-reacts">
+                  <div style="display:flex;gap:6px;">
+                    ${['🔥','😍','😋','👏','❤️'].map((em) => `<button type="button" class="st-emo-btn" data-st-emo="${em}">${em}</button>`).join('')}
+                  </div>
+                  <button type="button" class="bar-btn" id="stCloseBtn" style="width:auto;padding:9px 16px;font-size:12.5px;">🛍️ Ver en catálogo</button>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById('storyModal').classList.add('open');
+
+          const stageEl = document.getElementById('stCinemaStage');
+          const fillEl = document.getElementById(`stBarFill_${webStoryIdx}`);
+          const imgEl = document.getElementById('stMediaImg');
+          const hudT = document.getElementById('stHudTop');
+          const hudB = document.getElementById('stHudBot');
+          const pauseBtn = document.getElementById('stPauseBtn');
+
+          const setPausedState = (p, hideHud = false) => {
+            webStoryPaused = p;
+            if (imgEl) imgEl.classList.toggle('paused', p);
+            if (pauseBtn) pauseBtn.textContent = p ? '▶' : '⏸';
+            if (hudT) hudT.classList.toggle('holding', hideHud);
+            if (hudB) hudB.classList.toggle('holding', hideHud);
+          };
+          const spawnWebEmo = (emo) => {
+            for (let k = 0; k < 3; k++) {
+              const sp = document.createElement('span');
+              sp.className = 'st-float-emo';
+              sp.textContent = emo;
+              sp.style.left = `${22 + Math.round(Math.random() * 56)}%`;
+              sp.style.animationDelay = `${k * 90}ms`;
+              stageEl.appendChild(sp);
+              setTimeout(() => sp.remove(), 1200);
+            }
+          };
+
+          sc.querySelectorAll('[data-st-emo]').forEach((b) => { b.onclick = (ev) => { ev.stopPropagation(); spawnWebEmo(b.getAttribute('data-st-emo') || '🔥'); }; });
+          document.getElementById('stClose').onclick = (ev) => { ev.stopPropagation(); closeWebStoryViewer(); };
+          document.getElementById('stCloseBtn').onclick = (ev) => { ev.stopPropagation(); closeWebStoryViewer(); };
+          pauseBtn.onclick = (ev) => { ev.stopPropagation(); setPausedState(!webStoryPaused, false); };
+          const pBtn = document.getElementById('stPrevBtn'); if (pBtn) pBtn.onclick = (ev) => { ev.stopPropagation(); openWebStoryAt(webStoryIdx - 1, 'prev'); };
+          const nBtn = document.getElementById('stNextBtn'); if (nBtn) nBtn.onclick = (ev) => { ev.stopPropagation(); openWebStoryAt(webStoryIdx + 1, 'next'); };
+
+          // Hold 180ms + Swipe + Tap izq/der + Doble toque ❤️
+          let holdTm = null, holdingNow = false, tX = 0, tY = 0, swiped = false, lastTapTs = 0;
+          const tapZ = document.getElementById('stTapZone');
+          tapZ.onpointerdown = () => { holdTm = setTimeout(() => { holdingNow = true; setPausedState(true, true); }, 180); };
+          tapZ.onpointerup = () => { if (holdTm) { clearTimeout(holdTm); holdTm = null; } if (holdingNow) { holdingNow = false; setPausedState(false, false); } };
+          tapZ.onpointercancel = tapZ.onpointerup;
+          stageEl.ontouchstart = (ev) => { const t = ev.touches?.[0]; if (t) { tX = t.clientX; tY = t.clientY; swiped = false; } };
+          stageEl.ontouchend = (ev) => {
+            const t = ev.changedTouches?.[0]; if (!t) return;
+            const dx = t.clientX - tX, dy = t.clientY - tY;
+            if (dy > 80 && Math.abs(dy) > Math.abs(dx) * 1.25) { swiped = true; closeWebStoryViewer(); }
+            else if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+              swiped = true;
+              if (dx < 0) openWebStoryAt(webStoryIdx + 1, 'next');
+              else if (webStoryIdx > 0) openWebStoryAt(webStoryIdx - 1, 'prev');
+            }
+          };
+          tapZ.onclick = (ev) => {
+            if (swiped || holdingNow) return;
+            const now = Date.now();
+            if (now - lastTapTs < 270) { lastTapTs = 0; spawnWebEmo('❤️'); return; }
+            lastTapTs = now;
+            const rc = tapZ.getBoundingClientRect();
+            const ratio = (ev.clientX - rc.left) / Math.max(1, rc.width);
+            if (ratio < 0.34 && webStoryIdx > 0) openWebStoryAt(webStoryIdx - 1, 'prev');
+            else if (ratio > 0.66) openWebStoryAt(webStoryIdx + 1, 'next');
+          };
+
+          if (webStoryKeyHandler) window.removeEventListener('keydown', webStoryKeyHandler);
+          webStoryKeyHandler = (ev) => {
+            if (ev.key === 'Escape') closeWebStoryViewer();
+            else if (ev.key === ' ') { ev.preventDefault(); setPausedState(!webStoryPaused, false); }
+            else if (ev.key === 'ArrowRight') openWebStoryAt(webStoryIdx + 1, 'next');
+            else if (ev.key === 'ArrowLeft' && webStoryIdx > 0) openWebStoryAt(webStoryIdx - 1, 'prev');
+          };
+          window.addEventListener('keydown', webStoryKeyHandler);
+
+          const DUR = 6500;
+          let lastF = performance.now();
+          const rafLoop = (nowF) => {
+            const dt = Math.min(120, Math.max(0, nowF - lastF));
+            lastF = nowF;
+            if (!webStoryPaused && !document.hidden) {
+              webStoryElapsed = Math.min(DUR, webStoryElapsed + dt);
+              if (fillEl) fillEl.style.transform = `scaleX(${(webStoryElapsed / DUR).toFixed(4)})`;
+              if (webStoryElapsed >= DUR) { openWebStoryAt(webStoryIdx + 1, 'next'); return; }
+            }
+            webStoryRaf = requestAnimationFrame(rafLoop);
+          };
+          webStoryRaf = requestAnimationFrame(rafLoop);
+        };
+
         // Compact Stories + Promos strip
         if (stories.length > 0 || promos.length > 0) {
           const cs = document.getElementById('compactStrip');
-          stories.forEach((st) => {
+          stories.forEach((st, stI) => {
             const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'story-pill';
             const simg = safeImg(st.media_image_url);
-            btn.innerHTML = `${simg ? `<img src="${esc(simg)}" alt="${esc(st.title)}" loading="lazy" onerror="this.style.display='none'"/>` : '<span style="font-size:20px;padding-left:6px;">📸</span>'}<div style="text-align:left;"><div style="font-size:9.5px;font-weight:800;color:#EC4899;text-transform:uppercase;">Historia 24h</div><div style="font-size:12.5px;font-weight:700;color:var(--ink);">${esc(String(st.title || 'Novedad').slice(0, 28))}</div></div>`;
-            btn.onclick = () => {
-              const sc = document.getElementById('storyContent');
-              sc.innerHTML = `<div class="modal-head"><strong style="color:#EC4899;font-size:14.5px;">📸 ${esc(st.title || biz.business_name)}</strong><button type="button" class="modal-close" id="stClose">✕</button></div>${simg ? `<img src="${esc(simg)}" style="width:100%;max-height:56vh;object-fit:contain;border-radius:14px;background:#070D19;margin-bottom:10px;" onerror="this.style.display='none'"/>` : ''}${st.headline ? `<p style="font-size:13px;color:var(--ink2);margin-bottom:10px;">${esc(st.headline)}</p>` : ''}${Number(st.cta_price_mxn || 0) > 0 ? `<div style="font-size:18px;font-weight:800;color:var(--brand);margin-bottom:10px;">${fmt(st.cta_price_mxn)} MXN</div>` : ''}<button type="button" class="bar-btn" id="stCloseBtn">Ver en catálogo</button>`;
-              document.getElementById('storyModal').classList.add('open');
-              document.getElementById('stClose').onclick = () => document.getElementById('storyModal').classList.remove('open');
-              document.getElementById('stCloseBtn').onclick = () => document.getElementById('storyModal').classList.remove('open');
-            };
+            btn.innerHTML = `<span class="story-pill-ring">${simg ? `<img src="${esc(simg)}" alt="${esc(st.title)}" loading="lazy" onerror="this.style.display='none'"/>` : '<span style="font-size:18px;">📸</span>'}</span><div style="text-align:left;"><div style="font-size:9.5px;font-weight:800;color:#EC4899;text-transform:uppercase;">Historia 24h</div><div style="font-size:12.5px;font-weight:700;color:var(--ink);">${esc(String(st.title || 'Novedad').slice(0, 28))}</div></div>`;
+            btn.onclick = () => openWebStoryAt(stI, 'open');
             cs.appendChild(btn);
           });
           promos.forEach((p) => {
@@ -2501,6 +2730,7 @@
 
         document.getElementById('searchBox').addEventListener('input', (e) => { query = e.target.value || ''; renderGrid(); });
         ['checkoutModal','detailModal','qrModal','storyModal','schedModal','ordersModal','reviewsModal','rateModal'].forEach((mid) => {
+          if (mid === 'storyModal') { const smEl = document.getElementById('storyModal'); if (smEl) smEl.onclick = (e) => { if (e.target === smEl) closeWebStoryViewer(); }; return; }
           const el = document.getElementById(mid);
           if (el) el.addEventListener('click', (ev) => { if (ev.target === el) el.classList.remove('open'); });
         });
