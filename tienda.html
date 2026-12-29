@@ -1005,6 +1005,7 @@
       const rawStoreQ = String(qs.get('store') || qs.get('tienda') || '').trim();
       const storeCode = rawStoreQ.split(/[\x5d\s\x28\/?#&]/)[0].replace(/[^A-Za-z0-9_-]/g, '').toUpperCase();
       const sharedTrackFolio = String(qs.get('track') || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 32);
+      const deepProductId = String(qs.get('product') || '').trim().slice(0, 80);
       const root = document.getElementById('app');
       const fmt = (n) => '$' + Number(n || 0).toFixed(2);
       const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -1559,6 +1560,10 @@
           webStoryElapsed = 0;
           const st = stories[webStoryIdx];
           const simg = safeImg(st.media_image_url);
+          const stPid = String(st.cta_product_id || '').trim();
+          const stNameNorm = String(st.cta_product_name || st.title || '').trim().toLowerCase();
+          const linkedStItem = items.find((x) => stPid && String(x.id) === stPid)
+            || (stNameNorm.length >= 3 ? items.find((x) => { const n = String(x.name || '').toLowerCase(); return n === stNameNorm || n.includes(stNameNorm) || stNameNorm.includes(n); }) : null);
           // Precargar siguiente historia para cambio 0ms
           if (stories[webStoryIdx + 1]) {
             const nxtImg = safeImg(stories[webStoryIdx + 1].media_image_url);
@@ -1585,7 +1590,7 @@
                     <div class="story-pill-ring" style="width:34px;height:34px;">${logoUrl ? `<img src="${esc(logoUrl)}" alt=""/>` : '<span style="font-size:14px;">📸</span>'}</div>
                     <div style="min-width:0;">
                       <div style="font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(biz.business_name)}</div>
-                      <div style="font-size:10px;color:#FDE68A;font-weight:700;">Historia ${webStoryIdx + 1}/${stories.length} · 24h</div>
+                      <div style="font-size:10px;color:#FDE68A;font-weight:700;">${gm[0]} ${esc(gm[1])} · ${biz.is_open !== false ? (isAppt ? '📅 Por Cita' : `🟢 ~${prepMin}m · 🛵 ${fmt(baseFee)}`) : '🔴 Cerrado'} · ${webStoryIdx + 1}/${stories.length}</div>
                     </div>
                   </div>
                   <div style="display:flex;gap:6px;flex-shrink:0;">
@@ -1606,7 +1611,7 @@
                   <div style="display:flex;gap:6px;">
                     ${['🔥','😍','😋','👏','❤️'].map((em) => `<button type="button" class="st-emo-btn" data-st-emo="${em}">${em}</button>`).join('')}
                   </div>
-                  <button type="button" class="bar-btn" id="stCloseBtn" style="width:auto;padding:9px 16px;font-size:12.5px;">🛍️ Ver en catálogo</button>
+                  <button type="button" class="bar-btn" id="stCloseBtn" style="width:auto;padding:9px 16px;font-size:12.5px;">${linkedStItem ? (isAppointmentItem(linkedStItem) ? `📅 Agendar (${fmt(linkedStItem.price)})` : `🛒 Agregar Promo (${fmt(linkedStItem.price)})`) : '🛍️ Ver en catálogo'}</button>
                 </div>
               </div>
             </div>
@@ -1641,7 +1646,16 @@
 
           sc.querySelectorAll('[data-st-emo]').forEach((b) => { b.onclick = (ev) => { ev.stopPropagation(); spawnWebEmo(b.getAttribute('data-st-emo') || '🔥'); }; });
           document.getElementById('stClose').onclick = (ev) => { ev.stopPropagation(); closeWebStoryViewer(); };
-          document.getElementById('stCloseBtn').onclick = (ev) => { ev.stopPropagation(); closeWebStoryViewer(); };
+          document.getElementById('stCloseBtn').onclick = (ev) => {
+            ev.stopPropagation();
+            closeWebStoryViewer();
+            if (linkedStItem) {
+              cart[linkedStItem.id] = (cart[linkedStItem.id] || 0) + 1;
+              renderGrid(); renderBar();
+              showToast(`🔥 +1 "${linkedStItem.name}" agregado directo desde la Historia`);
+              openDetail(linkedStItem);
+            }
+          };
           pauseBtn.onclick = (ev) => { ev.stopPropagation(); setPausedState(!webStoryPaused, false); };
           const pBtn = document.getElementById('stPrevBtn'); if (pBtn) pBtn.onclick = (ev) => { ev.stopPropagation(); openWebStoryAt(webStoryIdx - 1, 'prev'); };
           const nBtn = document.getElementById('stNextBtn'); if (nBtn) nBtn.onclick = (ev) => { ev.stopPropagation(); openWebStoryAt(webStoryIdx + 1, 'next'); };
@@ -1704,7 +1718,7 @@
           stories.forEach((st, stI) => {
             const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'story-pill';
             const simg = safeImg(st.media_image_url);
-            btn.innerHTML = `<span class="story-pill-ring">${simg ? `<img src="${esc(simg)}" alt="${esc(st.title)}" loading="lazy" onerror="this.style.display='none'"/>` : '<span style="font-size:18px;">📸</span>'}</span><div style="text-align:left;"><div style="font-size:9.5px;font-weight:800;color:#EC4899;text-transform:uppercase;">Historia 24h</div><div style="font-size:12.5px;font-weight:700;color:var(--ink);">${esc(String(st.title || 'Novedad').slice(0, 28))}</div></div>`;
+            btn.innerHTML = `<span class="story-pill-ring">${simg ? `<img src="${esc(simg)}" alt="${esc(st.title)}" loading="lazy" onerror="this.style.display='none'"/>` : '<span style="font-size:18px;">📸</span>'}</span><div style="text-align:left;"><div style="font-size:9.5px;font-weight:800;color:#EC4899;text-transform:uppercase;">Historia 24h${Number(st.cta_price_mxn || 0) > 0 ? ` · ${fmt(st.cta_price_mxn)}` : ''}</div><div style="font-size:12.5px;font-weight:700;color:var(--ink);">${esc(String(st.cta_product_name || st.title || 'Novedad').slice(0, 28))}</div></div>`;
             btn.onclick = () => openWebStoryAt(stI, 'open');
             cs.appendChild(btn);
           });
@@ -2736,6 +2750,10 @@
         });
 
         renderCats(); renderGrid(); renderBar();
+        if (deepProductId) {
+          const dp = items.find((x) => String(x.id) === deepProductId);
+          if (dp) setTimeout(() => openDetail(dp), 180);
+        }
       } catch (err) {
         root.innerHTML = `<div class="loader"><h2 style="color:#DC2626;margin-bottom:8px;">Error de conexión</h2><p style="margin-bottom:14px;">${esc(err?.message || err)}</p><button type="button" class="bar-btn" style="width:auto;padding:11px 22px;" onclick="location.reload()">🔄 Reintentar</button></div>`;
       }
