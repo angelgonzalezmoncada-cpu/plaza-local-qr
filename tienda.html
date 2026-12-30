@@ -1122,8 +1122,21 @@
         mandados_diligencias: ['🏃','Mandados & Diligencias','#059669','#0284C7']
       };
 
+      const chainParam = (qs.get('chain') || '').trim().toLowerCase();
+      if (!storeCode && chainParam) {
+        try {
+          const chR = await fetch(`${SB_BASE}/functions/v1/plaza-qr?chain=${encodeURIComponent(chainParam)}&format=json&_t=${Date.now()}`);
+          const chJ = await chR.json().catch(() => ({}));
+          if (chJ?.ok && chJ?.primaryStore) {
+            const uNext = new URL(window.location.href);
+            uNext.searchParams.set('store', chJ.primaryStore);
+            window.location.replace(uNext.toString());
+            return;
+          }
+        } catch {}
+      }
       if (!storeCode) {
-        root.innerHTML = '<div class="loader"><h2 style="margin-bottom:8px;">🏪 Tienda Web Oficial UNIKORA</h2><p>Agrega el código del negocio al enlace (ejemplo: <code>?store=DOGOS-MAIN</code>).</p></div>';
+        root.innerHTML = '<div class="loader"><h2 style="margin-bottom:8px;">🏪 Tienda Web Oficial UNIKORA</h2><p>Agrega el código del negocio o cadena al enlace (ejemplo: <code>?store=DOGOS-MAIN</code> o <code>?chain=mi-cadena</code>).</p></div>';
         return;
       }
 
@@ -1328,6 +1341,7 @@
                 <div class="hero-titles">
                   <div class="giro-kicker">${gm[0]} ${esc(gm[1])} · ${archTagLabel} · ${esc(biz.city_code || 'NCG')}</div>
                   <h1>${esc(biz.business_name || storeCode)}</h1>
+                  <div id="chainSwitcherSlot" style="margin-top:6px;"></div>
                   <div class="hero-sub">
                     <span class="status-dot ${biz.is_open !== false ? 'open' : 'closed'}">● ${biz.is_open !== false ? 'Abierto ahora' : 'Cerrado'}</span>
                     ${!isAppt && !isMob ? `<span>•</span><span>⏱️ ${prepMin} min</span><span>•</span><span>${isHeavy ? '🚚 Flete desde' : pricingMode === 'DYNAMIC_DISTANCE' ? '📡 Envío dinámico desde' : '🛵 Envío'} ${fmt(baseFee)}</span>` : ''}
@@ -1793,7 +1807,15 @@
             const dst = (document.getElementById('mobDest')?.value || '').trim();
             const ext = (document.getElementById('mobSeats')?.value || '').trim();
             if (!org || !dst) { showToast('⚠️ Escribe origen y destino para solicitar la unidad'); return; }
-            if (Object.keys(cart).length === 0 && items.length > 0) cart[items[0].id] = 1;
+            if (Object.keys(cart).length === 0) {
+              if (items.length > 0) {
+                cart[items[0].id] = 1;
+              } else {
+                const mobSvcId = `mob-svc-${indCode}`;
+                items.push({ id: mobSvcId, name: `🏃 Servicio ${gm[1]}`, price: Math.max(25, Number(biz.delivery_base_fee || 45)), unit: 'servicio', available: true, category: 'Servicio Directo' });
+                cart[mobSvcId] = 1;
+              }
+            }
             const mr = document.getElementById('ckMobRoute');
             if (mr) mr.value = `${org} → ${dst}${ext ? ` (${ext})` : ''}`;
             renderGrid(); renderBar();
@@ -2061,7 +2083,7 @@
             const raw = localStorage.getItem(TRK_KEY); if (!raw) return;
             const saved = JSON.parse(raw); if (!saved?.folio) return;
             renderTracker(saved);
-            const r = await fetch(`${SB_BASE}/functions/v1/plaza-qr?order_status=${encodeURIComponent(saved.folio)}&store=${encodeURIComponent(storeCode)}&_t=${Date.now()}`, { cache: 'no-store' });
+            const r = await fetch(`${SB_BASE}/functions/v1/plaza-qr?order_status=${encodeURIComponent(saved.folio)}&store=${encodeURIComponent(storeCode)}${saved.pickup_code ? `&pin=${encodeURIComponent(saved.pickup_code)}` : ''}&_t=${Date.now()}`, { cache: 'no-store' });
             const j = await r.json().catch(() => null);
             if (j?.ok && j.order) {
               const merged = { ...saved, ...j.order };
@@ -2750,6 +2772,23 @@
         });
 
         renderCats(); renderGrid(); renderBar();
+        // HF225 FIX #17: Selector de sucursales en Tienda Web usando data.chainBranches de plaza-qr (sin llave publica)
+        try {
+          const slot = document.getElementById('chainSwitcherSlot');
+          const peers = Array.isArray(data.chainBranches) ? data.chainBranches : [];
+          if (slot && peers.length >= 2) {
+            const chainLabel = esc(peers[0]?.org_name || 'Cadena');
+            slot.innerHTML = `<div style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px;background:rgba(124,58,237,.18);border:1px solid rgba(167,139,250,.55);padding:4px 8px;border-radius:10px;font-size:11px;font-weight:800;color:#E9D5FF;"><span>🏢 ${chainLabel} (${peers.length} sucursales):</span><select id="webChainBranchSel" style="background:#0F172A;color:#FFF;border:1px solid rgba(167,139,250,.65);border-radius:8px;padding:3px 8px;font-size:11px;font-weight:800;">${peers.map((p) => `<option value="${esc(p.tenant_code)}" ${String(p.tenant_code).toUpperCase() === String(storeCode).toUpperCase() ? 'selected' : ''}>${p.is_open ? '🟢' : '🔴'} ${esc(p.branch_label || p.business_name)}</option>`).join('')}</select></div>`;
+            const sel = document.getElementById('webChainBranchSel');
+            if (sel) sel.addEventListener('change', (ev) => {
+              const nxt = String(ev.target.value || '').trim();
+              if (!nxt || nxt.toUpperCase() === String(storeCode).toUpperCase()) return;
+              const uNext = new URL(window.location.href);
+              uNext.searchParams.set('store', nxt);
+              window.location.href = uNext.toString();
+            });
+          }
+        } catch {}
         if (deepProductId) {
           const dp = items.find((x) => String(x.id) === deepProductId);
           if (dp) setTimeout(() => openDetail(dp), 180);
